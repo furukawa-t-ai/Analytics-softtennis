@@ -1546,6 +1546,13 @@ const App = {
     State.me = null;
     App.stopData();
     if (!user) { App.showAuth('login'); return; }
+    // 旧バージョンの匿名ログインなど、メールアドレスのないセッションは破棄してログイン画面へ
+    if (!user.email) {
+      State.user = null;
+      signOut(auth).catch(() => {});
+      App.showAuth('login');
+      return;
+    }
 
     App.showAuth('checking', '部員登録を確認しています...');
     const email = App.myEmail();
