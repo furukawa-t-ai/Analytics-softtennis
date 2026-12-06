@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>ST-ANALYTICS | プロ仕様分析ツール</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Tailwind CSS（本番用ビルド済み）。tw:start ～ tw:end の間はビルドスクリプトが自動生成するため手で編集しない -->
+<style id="tailwind-css">
+/* tw:start */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-2{top:-.5rem}.-top-4{top:-1rem}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[9000\]{z-index:9000}.z-\[9999\]{z-index:9999}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[44px\]{height:44px}.h-\[55vh\]{height:55vh}.h-full{height:100%}.max-h-20{max-height:5rem}.max-h-32{max-height:8rem}.max-h-48{max-height:12rem}.min-h-\[500px\]{min-height:500px}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[44px\]{width:44px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[120px\]{min-width:120px}.min-w-\[16px\]{min-width:16px}.max-w-4xl{max-width:56rem}.max-w-\[160px\]{max-width:160px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-100{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.scale-105,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.625rem*var(--tw-space-y-reverse));margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-50{--tw-border-opacity:1;border-color:rgb(239 246 255/var(--tw-border-opacity,1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-50{--tw-border-opacity:1;border-color:rgb(254 242 242/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138/var(--tw-border-opacity,1))}.border-yellow-300{--tw-border-opacity:1;border-color:rgb(253 224 71/var(--tw-border-opacity,1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-t-blue-600{--tw-border-opacity:1;border-top-color:rgb(37 99 235/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/50{background-color:rgba(239,246,255,.5)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-50\/50{background-color:hsla(0,86%,97%,.5)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-700\/50{background-color:rgba(51,65,85,.5)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-yellow-500{--tw-gradient-from:#eab308 var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-4{padding-bottom:1rem;padding-top:1rem}.py-5{padding-bottom:1.25rem;padding-top:1.25rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-yellow-500\/30{--tw-shadow-color:rgba(234,179,8,.3);--tw-shadow:var(--tw-shadow-colored)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-red-700:hover{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:text-slate-600:active{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.active\:text-slate-700:active{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.active\:opacity-50:active{opacity:.5}.disabled\:opacity-20:disabled{opacity:.2}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-50:disabled{opacity:.5}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:.5rem}.sm\:gap-4{gap:1rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:py-3{padding-bottom:.75rem;padding-top:.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tw:end */
+</style>
 <style>
 .custom-scrollbar::-webkit-scrollbar { width: 4px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
@@ -14,13 +19,23 @@
 .btn-active { border-color: #2563eb !important; background-color: #eff6ff !important; color: #1d4ed8 !important; }
 </style>
 <script>
-// ★ キャンバス環境のセキュリティ変数をモジュール実行前に「確実に」キャッチして保存する最重要処理
+// キャンバス環境のセキュリティ変数をモジュール実行前に確実に退避する
 window.ENV_FIREBASE_CONFIG = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
 window.ENV_APP_ID = typeof __app_id !== 'undefined' ? __app_id : null;
 window.ENV_AUTH_TOKEN = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-window.addEventListener('error', function(e) {
-const errBox = document.getElementById('error-box');
-if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【システムエラー】' + e.message + '<br>'; }
+// エラー表示（textContent を使い、メッセージ内のHTMLは解釈しない）
+window.showAppError = function(msg) {
+  var box = document.getElementById('error-box');
+  if (!box) return;
+  box.classList.remove('hidden');
+  var line = document.createElement('div');
+  line.textContent = msg;
+  box.appendChild(line);
+};
+window.addEventListener('error', function(e) { window.showAppError('【システムエラー】' + e.message); });
+window.addEventListener('unhandledrejection', function(e) {
+  var r = e.reason;
+  window.showAppError('【システムエラー】' + ((r && (r.message || r.code)) || r));
 });
 </script>
 </head>
@@ -35,8 +50,51 @@ if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【シス�
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-yellow-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
 <h1 class="text-xl font-black italic tracking-tighter">ST-ANALYTICS</h1>
 </div>
-<span id="uid-display" class="text-[8px] opacity-40 font-mono">Loading...</span>
+<div class="flex items-center gap-2 min-w-0">
+<span id="user-display" class="text-[10px] opacity-70 font-bold truncate max-w-[160px]"></span>
+<button id="btn-logout" class="hidden shrink-0 text-[10px] font-black bg-white/10 hover:bg-white/20 px-2 py-1 rounded-lg active:scale-95">ログアウト</button>
+</div>
 </header>
+<!-- ログイン画面（部員専用） -->
+<div id="auth-screen" class="fixed inset-0 bg-slate-50 z-[9000] flex items-center justify-center p-6">
+<div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-xl text-center border">
+<div class="w-14 h-14 bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-8 h-8 text-yellow-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+</div>
+<h2 class="text-xl font-black italic tracking-tighter text-blue-900 mb-1">ST-ANALYTICS</h2>
+<p class="text-[10px] font-bold text-slate-400 mb-6">部員専用 スコア記録・分析</p>
+<p id="auth-message" class="text-xs font-bold text-slate-500 mb-6 whitespace-pre-line">ログイン状態を確認しています...</p>
+<button id="btn-login" class="hidden w-full flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-700 py-4 rounded-2xl font-black text-sm shadow-sm active:scale-95 transition-transform hover:bg-slate-50">
+<svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+Googleでログイン
+</button>
+<!-- 新規登録フォーム（未登録のGoogleアカウントでログインしたとき） -->
+<form id="register-form" class="hidden text-left space-y-3">
+<div>
+<label class="text-[10px] font-black text-slate-400 block mb-1">メールアドレス（ログイン中のGoogleアカウント）</label>
+<div id="reg-email" class="text-xs font-bold text-slate-600 bg-slate-50 border rounded-xl p-3 break-all"></div>
+</div>
+<div>
+<label for="reg-name" class="text-[10px] font-black text-slate-400 block mb-1">氏名（姓と名の間にスペース）</label>
+<input id="reg-name" type="text" maxlength="30" autocomplete="name" placeholder="例：大阪 太郎" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
+</div>
+<div>
+<label for="reg-enroll" class="text-[10px] font-black text-slate-400 block mb-1">入学年度（学年は毎年4月に自動で進級します）</label>
+<select id="reg-enroll" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700"></select>
+</div>
+<div>
+<label for="reg-kind" class="text-[10px] font-black text-slate-400 block mb-1">区分</label>
+<select id="reg-kind" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
+<option value="player">選手</option>
+<option value="staff">マネージャー・スタッフ</option>
+</select>
+</div>
+<button id="btn-register" type="submit" class="w-full bg-blue-700 text-white py-4 rounded-2xl font-black text-sm shadow-md active:scale-95 transition-transform disabled:opacity-50">登録を申請する</button>
+</form>
+<button id="btn-cancel-application" class="hidden w-full mt-3 py-3 bg-slate-100 text-slate-600 rounded-2xl font-black text-xs active:scale-95">申請を取り消して入力し直す</button>
+<button id="btn-switch-account" class="hidden w-full mt-3 py-3 text-slate-500 font-bold text-xs underline active:text-slate-700">別のアカウントでログインする</button>
+</div>
+</div>
 <main class="max-w-4xl mx-auto p-4">
 <!-- ===== 1. 入力画面 ===== -->
 <div id="view-input">
@@ -47,16 +105,16 @@ if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【シス�
 <div>
 <label class="text-[10px] font-bold text-slate-400 block mb-1">種目</label>
 <div class="flex gap-2">
-<button id="btn-type-doubles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold btn-active" data-val="doubles">ダブルス</button>
-<button id="btn-type-singles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold text-slate-400" data-val="singles">シングルス</button>
+<button id="btn-type-doubles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold transition-colors btn-active" data-val="doubles">ダブルス</button>
+<button id="btn-type-singles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="singles">シングルス</button>
 </div>
 </div>
 <div>
 <label class="text-[10px] font-bold text-slate-400 block mb-1">ゲーム数</label>
 <div class="flex gap-2">
-<button id="btn-gc-5" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold text-slate-400" data-val="5">5回戦</button>
-<button id="btn-gc-7" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold btn-active" data-val="7">7回戦</button>
-<button id="btn-gc-9" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold text-slate-400" data-val="9">9回戦</button>
+<button id="btn-gc-5" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="5">5回戦</button>
+<button id="btn-gc-7" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors btn-active" data-val="7">7回戦</button>
+<button id="btn-gc-9" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="9">9回戦</button>
 </div>
 </div>
 <div>
@@ -68,12 +126,12 @@ if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【シス�
 <select id="in-t" class="w-full bg-slate-50 border p-4 rounded-xl font-bold text-slate-600">
 <option value="">大会名を選択</option>
 <option value="関西学生シングルス">関西学生シングルス</option>
-<option value="令和8年度関西学生ソフトテニス春季リーグ">令和8年度関西学生ソフトテニス春季リーグ</option>
-<option value="令和8年度関西学生ソフトテニス春季リーグ 入替戦">令和8年度関西学生ソフトテニス春季リーグ 入替戦</option>
+<option value="令和9年度関西学生ソフトテニス春季リーグ">令和9年度関西学生ソフトテニス春季リーグ</option>
+<option value="令和9年度関西学生ソフトテニス春季リーグ 入替戦">令和9年度関西学生ソフトテニス春季リーグ 入替戦</option>
 <option value="関西学生ダブルス">関西学生ダブルス</option>
 <option value="大阪学生選手権大会">大阪学生選手権大会</option>
 <option value="西日本学生ソフトテニス 選手権大会">西日本学生ソフトテニス 選手権大会</option>
-<option value="大阪学生チーム対抗大会">大阪学生チーム対抗大会</option>                            
+<option value="大阪学生チーム対抗大会">大阪学生チーム対抗大会</option>
 <option value="練習試合（対外戦）">練習試合（対外戦）</option>
 <option value="練習試合（対内戦）">練習試合（対内戦）</option>
 <option value="その他">その他</option>
@@ -166,6 +224,10 @@ if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【シス�
 <div id="disp-p2" class="inline-block self-center px-6 py-1 bg-red-600 rounded-full text-lg font-black">0</div>
 </div>
 </div>
+<div id="server-bar" class="flex items-center justify-between bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-2 shadow-sm">
+<div class="text-xs font-black text-slate-600 min-w-0 truncate">🎾 サーバー：<span id="server-name" class="text-sm text-slate-900"></span> <span id="server-side" class="text-[10px] font-bold"></span></div>
+<button id="btn-swap-server" class="shrink-0 ml-2 bg-white border-2 border-yellow-300 text-yellow-700 px-3 py-1.5 rounded-lg text-xs font-black active:scale-95 transition-transform">⇄ サーバー交代</button>
+</div>
 <div class="flex justify-between gap-3">
 <button id="btn-undo" disabled class="flex-1 flex justify-center items-center gap-2 bg-slate-200 text-slate-700 px-4 py-4 rounded-xl text-sm font-black disabled:opacity-30 active:scale-95 transition-transform shadow-md hover:bg-slate-300">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
@@ -221,7 +283,7 @@ if(errBox) { errBox.classList.remove('hidden'); errBox.innerHTML += '【シス�
 </div>
 </div>
 </div>
-<!-- ★ リアルタイム分析セクション -->
+<!-- リアルタイム分析セクション -->
 <div class="bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl mt-6 border border-slate-700">
 <h3 class="text-[11px] font-black text-white flex items-center gap-1 mb-3">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-emerald-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
@@ -248,7 +310,8 @@ LIVE ANALYTICS <span class="text-[9px] text-slate-400 font-bold ml-1">リアル�
 <div id="sum-opp-g" class="text-6xl font-black text-red-600">0</div>
 </div>
 </div>
-<button id="btn-save" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-lg shadow-xl active:scale-95 transition-transform">データを保存して終了</button>
+<button id="btn-save" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-lg shadow-xl active:scale-95 transition-transform disabled:opacity-50">データを保存して終了</button>
+<button id="btn-sum-undo" class="w-full mt-3 bg-slate-100 text-slate-600 py-3 rounded-2xl font-black text-sm active:scale-95 transition-transform">最後のポイントを訂正する</button>
 </div>
 </div>
 <!-- 選手選択モーダル (自チーム・相手チーム共通) -->
@@ -294,7 +357,7 @@ LIVE ANALYTICS <span class="text-[9px] text-slate-400 font-bold ml-1">リアル�
 </div>
 </div>
 </div>
-<div id="player-stats" class="hidden"></div>
+<div id="player-stats" class="hidden space-y-4"></div>
 </div>
 <!-- ===== 2.5 対戦相手分析画面 ===== -->
 <div id="view-opponent" class="hidden space-y-6">
@@ -315,7 +378,7 @@ LIVE ANALYTICS <span class="text-[9px] text-slate-400 font-bold ml-1">リアル�
 </div>
 </div>
 </div>
-<div id="opponent-stats" class="hidden"></div>
+<div id="opponent-stats" class="hidden space-y-4"></div>
 </div>
 <!-- ===== 3. チーム画面 ===== -->
 <div id="view-team" class="hidden space-y-4">
@@ -326,10 +389,16 @@ LIVE ANALYTICS <span class="text-[9px] text-slate-400 font-bold ml-1">リアル�
 <option value="ALL">通算（すべて）</option>
 </select>
 </div>
-<button id="btn-csv" class="flex items-center gap-1 text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-2 rounded-lg hover:bg-blue-100 shadow-sm active:scale-95">
+<div class="flex flex-col sm:flex-row gap-2">
+<button id="btn-csv-matches" class="flex items-center gap-1 text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-2 rounded-lg hover:bg-blue-100 shadow-sm active:scale-95">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-CSV
+試合一覧CSV
 </button>
+<button id="btn-csv-points" class="flex items-center gap-1 text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-2 rounded-lg hover:bg-blue-100 shadow-sm active:scale-95">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+ポイント明細CSV
+</button>
+</div>
 </div>
 <div id="team-stats" class="grid grid-cols-2 gap-3 hidden">
 <div class="bg-slate-800 text-white p-4 rounded-2xl shadow-md">
@@ -347,36 +416,7 @@ CSV
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
 部内全体の戦術傾向（対内外すべてのデータ）
 </h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-<h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">📈 展開別 得点シェア</h4>
-<div id="team-pts-share"></div>
-</div>
-<div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-<h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">⚠️ 展開別 ミスシェア</h4>
-<div id="team-miss-share"></div>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-<h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">🎯 種類別 得点シェア</h4>
-<div id="team-pts-code-share"></div>
-</div>
-<div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-<h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">🚨 種類別 ミスシェア</h4>
-<div id="team-miss-code-share"></div>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-<div>
-<h4 class="text-[10px] font-black text-blue-600 mb-2 uppercase tracking-wider flex items-center gap-1">⚔️ 展開 × 種類別 得点ランキング</h4>
-<div id="team-pts-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-</div>
-<div>
-<h4 class="text-[10px] font-black text-red-600 mb-2 uppercase tracking-wider flex items-center gap-1">💥 展開 × 種類別 ミスランキング</h4>
-<div id="team-miss-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-</div>
-</div>
+<div id="team-tactics" class="space-y-5"></div>
 </div>
 <!-- ペア別勝率＆対戦校勝率のコンテナ -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden" id="team-rank-container">
@@ -394,7 +434,56 @@ CSV
 </div>
 <div id="team-list" class="space-y-4"></div>
 </div>
+<!-- ===== 4. 部員管理画面（管理者のみ） ===== -->
+<div id="view-members" class="hidden space-y-4">
+<div class="bg-white p-5 rounded-2xl border shadow-sm">
+<h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-2">📝 承認待ちの申請 <span id="pending-count" class="text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full"></span></h3>
+<div id="pending-list" class="space-y-3"></div>
+</div>
+<div class="bg-white p-5 rounded-2xl border shadow-sm">
+<h3 class="text-xs font-black text-slate-700 mb-1">👥 部員一覧</h3>
+<p id="members-nendo" class="text-[10px] font-bold text-slate-400 mb-3"></p>
+<div id="member-list" class="space-y-4"></div>
+</div>
+</div>
 </main>
+<!-- 部員情報の編集モーダル（管理者） -->
+<div id="modal-member-edit" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-3">
+<p class="text-sm font-black text-slate-800">部員情報の編集</p>
+<p id="edit-email" class="text-[10px] font-bold text-slate-400 break-all"></p>
+<div>
+<label for="edit-name" class="text-[10px] font-black text-slate-400 block mb-1">氏名</label>
+<input id="edit-name" type="text" maxlength="30" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
+<p class="text-[9px] font-bold text-amber-600 mt-1">※氏名を変えると、旧氏名で記録された過去の試合とは別人として集計されます</p>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label for="edit-enroll" class="text-[10px] font-black text-slate-400 block mb-1">入学年度</label>
+<select id="edit-enroll" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm"></select>
+</div>
+<div>
+<label for="edit-kind" class="text-[10px] font-black text-slate-400 block mb-1">区分</label>
+<select id="edit-kind" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm">
+<option value="player">選手</option>
+<option value="staff">スタッフ</option>
+</select>
+</div>
+</div>
+<div>
+<label for="edit-role" class="text-[10px] font-black text-slate-400 block mb-1">権限</label>
+<select id="edit-role" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm">
+<option value="member">一般部員</option>
+<option value="admin">管理者</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<button id="btn-edit-save" class="bg-blue-600 text-white p-3 rounded-xl font-black text-sm active:scale-95 transition-transform">保存</button>
+<button id="btn-edit-cancel" class="bg-slate-100 text-slate-600 p-3 rounded-xl font-black text-sm active:scale-95 transition-transform">キャンセル</button>
+</div>
+<button id="btn-edit-delete" class="w-full pt-2 text-xs text-red-500 font-bold underline">この部員の登録を削除</button>
+</div>
+</div>
 <!-- ナビゲーションバー -->
 <nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-2 pb-6 flex justify-around shadow-2xl z-50">
 <button id="nav-input" class="nav-btn flex flex-col items-center p-2 rounded-xl transition-all text-blue-600 bg-blue-50 scale-105" data-val="input">
@@ -413,26 +502,23 @@ CSV
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
 <span class="text-[10px] mt-1 font-bold">チーム</span>
 </button>
+<button id="nav-members" class="nav-btn hidden relative flex flex-col items-center p-2 rounded-xl transition-all text-slate-400" data-val="members">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<span class="text-[10px] mt-1 font-bold">部員管理</span>
+<span id="nav-members-badge" class="hidden absolute top-0 right-0 bg-red-500 text-white text-[9px] font-black rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center"></span>
+</button>
 </nav>
 <!-- アプリケーション・ロジック -->
 <script type="module">
-// 1) imports (先頭)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged }
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, collection, onSnapshot, addDoc, doc, deleteDoc, getDoc, setLogLevel }
+import { getFirestore, collection, onSnapshot, addDoc, doc, deleteDoc, setDoc, updateDoc }
   from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-// 統合された ENV / Firebase 初期化ブロック
-//
-// ★修正ポイント★
-// 元のコードは Canvas 環境が自動注入する `__firebase_config` を前提にしており、
-// 一般的なホスティング環境ではこの変数が存在しないため window.ENV_FIREBASE_CONFIG が
-// null になり、apiKey: "..." というダミー値のフォールバックが使われてしまっていました。
-// これが「auth/api-key-not-valid」エラーの直接原因です。
-//
-// → Firebaseコンソール（プロジェクト設定 > 全般 > マイアプリ > SDK の設定と構成）
-//    から実際の値をコピーして、下記オブジェクトに直接入力してください。
+// =====================================================================
+// Firebase 設定・初期化
+// =====================================================================
 const REAL_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCP4fUJBAKU7TaZ8jIRWxHzRMLLoE_T-wE",
   authDomain: "softtennis-data.firebaseapp.com",
@@ -443,1297 +529,1602 @@ const REAL_FIREBASE_CONFIG = {
   measurementId: "G-N9EYK4ZNSR"
 };
 
-const envConfigStr = (typeof window.ENV_FIREBASE_CONFIG !== 'undefined') ? window.ENV_FIREBASE_CONFIG : null;
-let firebaseConfig;
-if (envConfigStr) {
-  try {
-    // ENV_FIREBASE_CONFIG が文字列で渡される想定だが、オブジェクトの場合も対応
-    firebaseConfig = (typeof envConfigStr === 'string') ? JSON.parse(envConfigStr) : envConfigStr;
-  } catch (e) {
-    console.error('[ENV] Invalid ENV_FIREBASE_CONFIG, using fallback', e);
-    firebaseConfig = REAL_FIREBASE_CONFIG;
+function resolveFirebaseConfig() {
+  const env = window.ENV_FIREBASE_CONFIG;
+  if (env) {
+    try { return typeof env === 'string' ? JSON.parse(env) : env; }
+    catch (e) { console.error('[ENV] ENV_FIREBASE_CONFIG が不正なため既定の設定を使用します', e); }
   }
-} else {
-  // Canvas環境外（通常のホスティング）ではここに来る。実際のconfigを使用する。
-  firebaseConfig = REAL_FIREBASE_CONFIG;
+  return REAL_FIREBASE_CONFIG;
 }
 
-// apiKeyが未設定のプレースホルダーのままだと分かりやすいエラーを出す
-if (!firebaseConfig.apiKey || firebaseConfig.apiKey.includes('*') || firebaseConfig.apiKey === '...') {
-  console.error('[ENV] firebaseConfig.apiKey が未設定です。Firebaseコンソールから実際の値を設定してください。');
-  const errBox = document.getElementById('error-box');
-  if (errBox) {
-    errBox.classList.remove('hidden');
-    errBox.innerHTML += '【設定エラー】Firebaseの設定(apiKey等)が未入力です。コード内のREAL_FIREBASE_CONFIGを実際の値に置き換えてください。<br>';
-  }
-}
+const firebaseConfig = resolveFirebaseConfig();
+const appId = window.ENV_APP_ID ? String(window.ENV_APP_ID) : 'soft-tennis-v1';
 
-const initialAuthToken = (typeof window.ENV_AUTH_TOKEN !== 'undefined') ? window.ENV_AUTH_TOKEN : null;
-const appId = (window.ENV_APP_ID != null && String(window.ENV_APP_ID).length > 0) ? String(window.ENV_APP_ID) : "soft-tennis-v1";
-const safeAppId = (appId != null && String(appId).length > 0) ? String(appId) : 'soft-tennis-v1';
-
-// Firebase 初期化（ここで一度だけ）
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// （必要なら）デバッグログ — initialAuthToken を参照する場合はここ以降で
-console.log('[ENV] firebaseConfig.projectId:', firebaseConfig.projectId);
-console.log('[ENV] initialAuthToken present:', !!initialAuthToken); 
+// 保存・読込・削除で必ず同じパスを使うため、ここで一元管理する
+const MATCH_PATH = ['artifacts', appId, 'public', 'data', 'matches'];
+const matchesCol = () => collection(db, ...MATCH_PATH);
+const matchDoc = (id) => doc(db, ...MATCH_PATH, id);
 
-// 3) デバッグ（db 初期化直後に置く）
-try {
-  if (typeof setLogLevel === 'function') setLogLevel('debug');
-} catch (e) {
-  console.warn('[DBG] setLogLevel error', e);
-}
+// =====================================================================
+// 定数
+// =====================================================================
+const INTERNAL_MATCH = '練習試合（対内戦）';
+// 自チームの選手一覧は、Firestore の members（部員の自己登録＋管理者承認）から自動生成する
+const MEMBER_KINDS = { player: '選手', staff: 'スタッフ' };
+const GRADES = ['1年', '2年', '3年', '4年', '社会人'];
+const FORMATIONS = [
+  { id: 'cross_left', label: '正クロス' },
+  { id: 'straight', label: 'ストレート' },
+  { id: 'cross_right', label: '逆クロス' },
+  { id: 'none', label: '展開なし' }
+];
+const COLORS = {
+  fm: { cross_left: '#3b82f6', straight: '#10b981', cross_right: '#a855f7', none: '#94a3b8' },
+  palette: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#84cc16', '#64748b']
+};
+const POINT_TYPES = ['FP', 'BP', 'FV', 'BV', 'FR', 'BR', 'SM', 'SA', 'FL', 'BL'];
+const MISS_GROUPS = {
+  'ネット': ['FPN', 'BPN', 'FVN', 'BVN', 'SMN', 'FRN'],
+  'バック': ['FPB', 'BPB', 'FLB', 'BLB', 'FVB', 'BVB', 'SMB', 'FRB', 'BRB'],
+  'サイド': ['FPS', 'BPS', 'FLS', 'BLS', 'FVS', 'BVS', 'FRS', 'BRS', 'SMS']
+};
+const DF_CODE = 'W';
+const DRAFT_KEY = `st-analytics-draft-${appId}`;
+// 記録途中の試合として端末に一時保存する項目
+const MATCH_FIELDS = ['type', 'gc', 'date', 't', 'p1', 'p1_grade', 'p2', 'p2_grade',
+  'opp', 'opp_p1', 'opp_p1_grade', 'opp_p2', 'opp_p2_grade', 'pts', 'sc', 'his', 'isUsSrv', 'srvIdx', 'firstSrv'];
+const initialServeState = () => ({ srvIdx: { us: 0, opp: 0 }, firstSrv: { us: 0, opp: 0 } });
 
-console.log('[ENV] firebaseConfig.projectId:', firebaseConfig.projectId);
-console.log('[ENV] initialAuthToken present:', !!initialAuthToken);
+// =====================================================================
+// State
+// =====================================================================
+const State = {
+  view: 'input', type: 'doubles', gc: 7,
+  date: '', t: '', p1: '', p1_grade: '', p2: '', p2_grade: '',
+  opp: '', opp_p1: '', opp_p1_grade: '', opp_p2: '', opp_p2_grade: '',
+  pts: [],
+  sc: { p1: 0, p2: 0, g1: 0, g2: 0 },
+  his: [],          // 訂正用の履歴 { sc, isUsSrv, srvIdx, firstSrv }
+  isUsSrv: true,
+  // ダブルスのサーバー管理：srvIdx = 各ペアで今サーブを打つ選手(0=選手1, 1=選手2)
+  //                          firstSrv = 各ペアがサービスゲームで最初に打つ選手
+  ...initialServeState(),
+  st: null, fm: null,
+  pendingPoint: null, pendingCandidates: [],
+  user: null, role: null,  // role: 'admin' | 'member'（Firestore の members コレクションで管理）
+  me: null, unsubMe: null,           // 自分の部員登録
+  members: [], unsubMembers: null,   // 部員一覧（承認済み部員のみ閲覧可）
+  editingMember: null,
+  matches: [], unsubMatches: null, saving: false
+};
 
-function startMatchesListener(uid) {
-  console.log('[DB] startMatchesListener — uid:', uid, 'appId:', safeAppId);
+// =====================================================================
+// Utils
+// =====================================================================
+const $ = (id) => document.getElementById(id);
+const showError = (msg) => window.showAppError(msg);
 
-  if (!safeAppId) {
-    console.warn('[DB] safeAppId is empty, aborting listener');
-    return;
+// ユーザー入力をHTMLに埋め込む前に必ず通す
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// 端末のローカル日付（toISOString は UTC のため、日本の朝9時前は前日になってしまう）
+const todayLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const isInternal = (m) => m.t === INTERNAL_MATCH;
+// ダブルフォルト(W)は保存形式上 type:'point' だが、分析上は「サーブ側のミス」として扱う
+const isMissPoint = (p) => p.type === 'miss' || p.code === DF_CODE;
+const byCountDesc = (a, b) => b.count - a.count;
+
+const Utils = {
+  getNendo: (dateStr) => {
+    if (!dateStr) return null;
+    const [y, m] = String(dateStr).slice(0, 10).split('-').map(Number);
+    if (!y || !m) return null;
+    return m < 4 ? y - 1 : y;
+  },
+  fmLabel: (fm) => (FORMATIONS.find(f => f.id === fm) || { label: '不明' }).label,
+  codeLabel: (c) => c === DF_CODE ? 'ダブルフォルト' : c,
+  fmtDate: (m) => m.date ? m.date.replace(/-/g, '/') : (m.createdAt ? new Date(m.createdAt).toLocaleDateString() : ''),
+  usNames: (m) => m.p1 + (m.type === 'doubles' && m.p2 ? ' / ' + m.p2 : ''),
+  oppDisplay: (m) => {
+    let s = m.opp || '';
+    if (m.opp_p1) {
+      s += '：' + m.opp_p1;
+      if (m.type === 'doubles' && m.opp_p2) s += ' / ' + m.opp_p2;
+    }
+    return s;
   }
+};
 
-  try {
-    // 正しいネストされたコレクション参照：apps/{safeAppId}/matches
-    const colRef = collection(db, 'artifacts', safeAppId, 'public', 'data', 'matches');
+// =====================================================================
+// 部員（自己登録＋管理者承認）
+// =====================================================================
+const Members = {
+  currentNendo: () => Utils.getNendo(todayLocal()),
+  // 学年 = 年度 − 入学年度 + 1（4月に自動で進級）
+  gradeOf: (m, nendo = Members.currentNendo()) => {
+    const y = Number(m?.enrollYear);
+    return y ? nendo - y + 1 : null;
+  },
+  gradeLabel: (g) => g == null ? '' : g < 1 ? '入学前' : g <= 4 ? `${g}年` : '卒業',
+  statusOf: (m) => m?.status || 'approved',  // status 未設定（コンソールで手動登録）は承認済み扱い
+  normalizeName: (s) => String(s || '').replace(/　/g, ' ').replace(/\s+/g, ' ').trim(),
 
-    // 既にリスナーがあれば外す（多重登録防止）
-    if (window._matchesUnsub) {
-      try { window._matchesUnsub(); } catch (e) { /* ignore */ }
-      window._matchesUnsub = null;
+  approved: () => State.members.filter(m => Members.statusOf(m) === 'approved'),
+  pending: () => State.members.filter(m => Members.statusOf(m) === 'pending'),
+
+  // 指定年度に在籍している選手（1〜4年・区分が選手）。上級生から順に並べる
+  players(nendo = Members.currentNendo()) {
+    return Members.approved()
+      .filter(m => m.name && (m.kind || 'player') === 'player')
+      .map(m => ({ ...m, grade: Members.gradeOf(m, nendo) }))
+      .filter(m => m.grade >= 1 && m.grade <= 4)
+      .sort((a, b) => b.grade - a.grade || a.name.localeCompare(b.name, 'ja'));
+  },
+
+  byName: (name) => Members.approved().find(m => m.name === name),
+
+  // 入学年度の選択肢（来年度入学予定〜6年前）
+  enrollOptions(selected) {
+    const now = Members.currentNendo();
+    const years = [];
+    for (let y = now + 1; y >= now - 5; y--) years.push(y);
+    if (selected && !years.includes(Number(selected))) years.push(Number(selected));
+    return years.map(y => {
+      const g = now - y + 1;
+      const note = g < 1 ? '入学予定' : g <= 4 ? `今年度 ${g}年` : '卒業';
+      return `<option value="${y}" ${Number(selected) === y ? 'selected' : ''}>${y}年度入学（${note}）</option>`;
+    }).join('');
+  }
+};
+
+// ---------- 集計ヘルパー ----------
+const newTally = () => ({ total: 0, fm: {}, code: {}, cross: {} });
+const addTally = (t, p) => {
+  const fm = p.formation || 'none';
+  const key = `${fm}|${p.code}`;
+  t.total++;
+  t.fm[fm] = (t.fm[fm] || 0) + 1;
+  t.code[p.code] = (t.code[p.code] || 0) + 1;
+  t.cross[key] = (t.cross[key] || 0) + 1;
+};
+const bumpWL = (obj, key, win) => {
+  if (!obj[key]) obj[key] = { w: 0, t: 0 };
+  obj[key].t++;
+  if (win) obj[key].w++;
+};
+
+// ---------- HTML 生成ヘルパー ----------
+const Charts = {
+  fmData: (fmCounts) => FORMATIONS
+    .map(f => ({ label: f.label, count: fmCounts[f.id] || 0, color: COLORS.fm[f.id] }))
+    .filter(d => d.count > 0).sort(byCountDesc),
+
+  codeData: (codeCounts) => Object.entries(codeCounts)
+    .map(([c, n]) => ({ label: Utils.codeLabel(c), count: n }))
+    .sort(byCountDesc)
+    .map((d, i) => ({ ...d, color: COLORS.palette[i % COLORS.palette.length] })),
+
+  pie: (dataArr, total) => {
+    if (!total || dataArr.length === 0) return '<p class="text-xs text-slate-400 font-bold mt-2">データがありません</p>';
+    let cur = 0;
+    const stops = [];
+    const legend = dataArr.map(d => {
+      const pct = d.count / total * 100;
+      stops.push(`${d.color} ${cur}% ${cur + pct}%`);
+      cur += pct;
+      return `
+        <div class="flex items-center justify-between text-[9px] mb-1.5 border-b border-slate-100 pb-1">
+          <div class="flex items-center gap-1.5 truncate">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.color}"></span>
+            <span class="font-bold text-slate-700 truncate">${esc(d.label)}</span>
+          </div>
+          <span class="text-slate-600 font-mono shrink-0 ml-2">${pct.toFixed(1)}% <span class="text-[8px] text-slate-400">(${d.count})</span></span>
+        </div>`;
+    }).join('');
+    return `
+      <div class="flex items-center gap-4 mt-2">
+        <div class="relative w-20 h-20 rounded-full shrink-0 shadow-md border border-white" style="background: conic-gradient(${stops.join(', ')});">
+          <div class="absolute inset-0 m-auto w-[44px] h-[44px] bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
+            <span class="text-[7px] font-black text-slate-400 leading-none mb-0.5">TOTAL</span>
+            <span class="text-xs font-black text-slate-700 leading-none">${total}</span>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto max-h-20 custom-scrollbar pr-1 min-w-0">${legend}</div>
+      </div>`;
+  },
+
+  crossRank: (crossObj, total, barClass, textClass) => Object.entries(crossObj)
+    .map(([k, count]) => {
+      const [fm, c] = k.split('|');
+      return { fm: fm || 'none', label: Utils.codeLabel(c), count, r: (count / total * 100).toFixed(1) };
+    })
+    .sort(byCountDesc)
+    .map(p => `
+      <div><div class="flex justify-between text-[9px] font-bold text-slate-700 mb-1"><span>[${esc(Utils.fmLabel(p.fm))}] ${esc(p.label)}</span><span class="${textClass}">${p.r}% (${p.count})</span></div>
+      <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="${barClass} h-full rounded-full" style="width: ${p.r}%"></div></div></div>`)
+    .join('') || '<p class="text-[10px] text-slate-400 font-bold">データがありません</p>',
+
+  // 勝率ランキング（ペア・対戦校・相手選手で共通）
+  winRateRank: (obj) => Object.entries(obj)
+    .map(([k, v]) => ({ k, wr: v.w / v.t, t: v.t, w: v.w }))
+    .filter(p => p.t > 0)
+    .sort((a, b) => b.wr - a.wr || b.t - a.t)
+    .map((p, idx) => `
+      <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xs font-black text-slate-400 w-4">${idx + 1}.</span>
+          <span class="text-sm font-black text-slate-700 truncate">${esc(p.k)}</span>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-xs font-black ${p.wr >= 0.5 ? 'text-blue-600' : 'text-red-500'}">${(p.wr * 100).toFixed(1)}%</span>
+          <span class="text-[10px] text-slate-400 ml-1">(${p.w}勝${p.t - p.w}敗/${p.t}試合)</span>
+        </div>
+      </div>`)
+    .join('') || '<p class="text-xs text-slate-400">データなし</p>',
+
+  // 戦術傾向セクション（チーム・個人・スカウティングで共通）
+  tactics: (pts, miss) => {
+    const panel = (color, title, body) => color === 'blue'
+      ? `<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50"><h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">${title}</h4>${body}</div>`
+      : `<div class="bg-red-50/50 p-3 rounded-xl border border-red-50"><h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">${title}</h4>${body}</div>`;
+    const row = (inner) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">${inner}</div>`;
+    return [
+      row(panel('blue', '📈 展開別 得点シェア', Charts.pie(Charts.fmData(pts.fm), pts.total)) +
+          panel('red', '⚠️ 展開別 ミスシェア', Charts.pie(Charts.fmData(miss.fm), miss.total))),
+      row(panel('blue', '🎯 種類別 得点シェア', Charts.pie(Charts.codeData(pts.code), pts.total)) +
+          panel('red', '🚨 種類別 ミスシェア', Charts.pie(Charts.codeData(miss.code), miss.total))),
+      row(`<div><h4 class="text-[10px] font-black text-blue-600 mb-2 uppercase tracking-wider flex items-center gap-1">⚔️ 展開 × 種類別 得点ランキング</h4>
+             <div class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(pts.cross, pts.total, 'bg-blue-500', 'text-blue-600')}</div></div>
+           <div><h4 class="text-[10px] font-black text-red-600 mb-2 uppercase tracking-wider flex items-center gap-1">💥 展開 × 種類別 ミスランキング</h4>
+             <div class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(miss.cross, miss.total, 'bg-red-500', 'text-red-600')}</div></div>`)
+    ].join('');
+  },
+
+  // サーブ詳細パネル（個人・スカウティング共通）
+  serveDetail: (s) => {
+    const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '-';
+    const item = (label, val, sub) => `
+      <div class="bg-slate-50 rounded-xl p-3 border">
+        <div class="text-[9px] font-black text-slate-400 mb-1">${label}</div>
+        <div class="text-lg font-black text-slate-800 leading-tight">${val}</div>
+        <div class="text-[9px] font-bold text-slate-400">${sub}</div>
+      </div>`;
+    const note = s.skipped
+      ? `<p class="text-[9px] font-bold text-amber-600 mt-2">※サーバー未記録のダブルス旧データ ${s.skipped} 試合はサーブ統計から除外しています</p>`
+      : '';
+    return `
+      <div class="bg-white p-5 rounded-3xl border shadow-sm">
+        <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">🎾 サーブ詳細</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          ${item('サーブ本数（ポイント数）', s.tot, `1st ${s.in1} 本成功 / 2nd ${s.att2} 本`)}
+          ${item('ダブルフォルト', s.df, `DF率 ${pct(s.df, s.tot)}`)}
+          ${item('1stサーブ時の得点率', pct(s.won1, s.in1), `${s.won1} / ${s.in1} ポイント`)}
+          ${item('2ndサーブ時の得点率', pct(s.won2, s.att2 - s.df), `${s.won2} / ${s.att2 - s.df} ポイント`)}
+        </div>
+        ${note}
+      </div>`;
+  },
+
+  serveCards: (s, winRate) => {
+    const pct = (a, b) => b ? (a / b * 100).toFixed(1) : '-';
+    const card = (bg, label, icon, val) =>
+      `<div class="${bg} text-white p-4 rounded-2xl shadow-lg"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">${label}</span>${icon}</div><p class="text-3xl font-black">${val}${val === '-' ? '' : '%'}</p></div>`;
+    // サーブ成功率 = 入ったサーブ本数 ÷ 打ったサーブ本数（1st＋2nd）
+    const hit = s.tot + s.att2, inn = s.in1 + (s.att2 - s.df);
+    return `
+      <div class="grid grid-cols-2 gap-3">
+        ${winRate === null ? '' : card('bg-blue-600', '試合勝率', '🏆', winRate)}
+        ${card('bg-emerald-600', 'サーブ成功率', '🎯', pct(inn, hit))}
+        ${card('bg-indigo-600', '1stサーブ', '⚡', pct(s.in1, s.tot))}
+        ${card('bg-teal-600', '2ndサーブ', '✔️', pct(s.att2 - s.df, s.att2))}
+      </div>`;
+  },
+
+  options: (items, placeholder) =>
+    (placeholder ? `<option value="${esc(placeholder.value)}">${esc(placeholder.label)}</option>` : '') +
+    items.map(it => `<option value="${esc(it.value)}">${esc(it.label)}</option>`).join('')
+};
+
+const TACTICS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>';
+
+// =====================================================================
+// 端末内の一時保存（記録途中の試合をリロード・スリープから守る）
+// =====================================================================
+const Draft = {
+  save(step) {
+    try {
+      const d = { step, savedAt: Date.now() };
+      MATCH_FIELDS.forEach(k => { d[k] = State[k]; });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) { console.warn('[Draft] 一時保存に失敗しました', e); }
+  },
+  load() {
+    try {
+      const s = localStorage.getItem(DRAFT_KEY);
+      const d = s ? JSON.parse(s) : null;
+      return (d && Array.isArray(d.pts) && d.sc) ? d : null;
+    } catch (e) { return null; }
+  },
+  clear() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+  }
+};
+
+// =====================================================================
+// Logic（スコア計算）
+// =====================================================================
+const Logic = {
+  // 1ポイント加算後のスコア・サーブ権・サーバー・試合終了判定を返す（引数は変更しない）
+  // s = { sc, isUsSrv, srvIdx, firstSrv }
+  nextScore(s, wSide, gc, doubles) {
+    let { p1, p2, g1, g2 } = s.sc;
+    let isUsSrv = s.isUsSrv;
+    const srvIdx = { us: 0, opp: 0, ...s.srvIdx };
+    const firstSrv = { us: 0, opp: 0, ...s.firstSrv };
+    const srvTeam = () => (isUsSrv ? 'us' : 'opp');
+
+    if (wSide === 1) p1++; else p2++;
+    const isFinalGame = (g1 + g2 === gc - 1);
+    const target = isFinalGame ? 7 : 4;
+    let gameWonBy = 0;
+    if (p1 >= target && p1 - p2 >= 2) gameWonBy = 1;
+    else if (p2 >= target && p2 - p1 >= 2) gameWonBy = 2;
+    const total = p1 + p2;
+
+    if (isFinalGame) {
+      // ファイナルゲーム：最初から最後まで2ポイントごとにサーブ側が交代
+      // 交代時、サーブを終えたペアは次回パートナーがサーブする
+      if (total % 2 === 0) {
+        if (doubles) srvIdx[srvTeam()] ^= 1;
+        isUsSrv = !isUsSrv;
+      }
+    } else if (doubles && !gameWonBy && total % 2 === 0) {
+      // 通常ゲーム：ペア内で2本ずつサーバー交代
+      srvIdx[srvTeam()] ^= 1;
     }
 
-    const unsub = onSnapshot(colRef, snap => {
-      console.log('[DB] onSnapshot snapshot received, size:', snap.size);
-      // ここで既存の snapshot -> State.matches の処理を呼ぶ
-      // 例: handleMatchesSnapshot(snap);
-    }, err => {
-      console.error('[DB] onSnapshot ERROR', err.code || err.message || err);
+    if (gameWonBy) {
+      if (gameWonBy === 1) g1++; else g2++;
+      p1 = 0; p2 = 0;
+      if (!isFinalGame) {
+        isUsSrv = !isUsSrv;
+        // 新しいゲームは各ペアの「最初のサーバー」から
+        srvIdx.us = firstSrv.us;
+        srvIdx.opp = firstSrv.opp;
+      }
+    }
+    const need = Math.ceil(gc / 2);
+    return { sc: { p1, p2, g1, g2 }, isUsSrv, srvIdx, firstSrv, finished: g1 >= need || g2 >= need };
+  },
+
+  // 既存の試合データを先頭から再生し、各ポイント直前のスコアを返す（CSV出力用）
+  replay(m) {
+    let s = { sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, isUsSrv: true, ...initialServeState() };
+    const gc = Number(m.gc) || 7;
+    return (m.pts || []).map(p => {
+      const before = { ...s.sc, isFinal: s.sc.g1 + s.sc.g2 === gc - 1 };
+      s = Logic.nextScore({ ...s, isUsSrv: p.isOurServe }, p.winnerSide, gc, m.type === 'doubles');
+      return before;
+    });
+  },
+
+  // 指定選手のサーブ統計
+  // サーバー未記録の旧データ：シングルスはサーブ側から特定できるので集計、ダブルスは特定できないので除外
+  serveStats(matches, name) {
+    const s = { tot: 0, in1: 0, att2: 0, df: 0, won1: 0, won2: 0, skipped: 0 };
+    matches.forEach(m => {
+      let skipped = false;
+      (m.pts || []).forEach(p => {
+        let server = p.server;
+        if (server === undefined) {
+          if (m.type === 'singles') server = p.isOurServe ? m.p1 : m.opp_p1;
+          else { skipped = true; return; }
+        }
+        if (server !== name) return;
+        const srvSide = p.isOurServe ? 1 : 2;
+        s.tot++;
+        if (p.serveStatus === 1) {
+          s.in1++;
+          if (p.winnerSide === srvSide) s.won1++;
+        } else if (p.serveStatus === 2) {
+          s.att2++;
+          if (p.code === DF_CODE) s.df++;
+          else if (p.winnerSide === srvSide) s.won2++;
+        }
+      });
+      if (skipped) s.skipped++;
+    });
+    return s;
+  }
+};
+
+// =====================================================================
+// UI
+// =====================================================================
+const UI = {
+  initDropdowns() {
+    const gradeOpts = Charts.options(GRADES.map(g => ({ value: g, label: g })));
+    ['in-p1-grade', 'in-p2-grade', 'in-opp-p1-grade', 'in-opp-p2-grade', 'in-opp-p1-grade-internal', 'in-opp-p2-grade-internal']
+      .forEach(id => $(id).insertAdjacentHTML('beforeend', gradeOpts));
+    UI.refreshPlayerOptions();
+  },
+
+  // 自チーム選手のプルダウン → 学年プルダウンの対応
+  PLAYER_SELECTS: [
+    ['in-p1', 'in-p1-grade'], ['in-p2', 'in-p2-grade'],
+    ['in-opp-p1-internal', 'in-opp-p1-grade-internal'], ['in-opp-p2-internal', 'in-opp-p2-grade-internal']
+  ],
+
+  // 試合日の年度に在籍している選手でプルダウンを作り直す（選択中の値は保持）
+  refreshPlayerOptions() {
+    const nendo = Utils.getNendo($('in-date').value) || Members.currentNendo();
+    const players = Members.players(nendo);
+    UI.PLAYER_SELECTS.forEach(([selId]) => {
+      const sel = $(selId);
+      const current = sel.value;
+      const items = players.map(m => ({ value: m.name, label: `${m.name}（${Members.gradeLabel(m.grade)}）` }));
+      if (current && !items.some(it => it.value === current)) items.push({ value: current, label: current });
+      sel.innerHTML = Charts.options(items, { value: '', label: players.length ? '選手を選択' : '選手を選択（登録部員なし）' });
+      sel.value = current;
+    });
+  },
+
+  // 選手を選んだら学年を自動入力（試合日の年度で計算。手動で変更も可）
+  autofillGrade(selId) {
+    const pair = UI.PLAYER_SELECTS.find(([s]) => s === selId);
+    if (!pair) return;
+    const m = Members.byName($(selId).value);
+    if (!m) return;
+    const nendo = Utils.getNendo($('in-date').value) || Members.currentNendo();
+    const label = Members.gradeLabel(Members.gradeOf(m, nendo));
+    if (GRADES.includes(label)) $(pair[1]).value = label;
+  },
+
+  // ---------- 部員管理（管理者） ----------
+  renderMembers() {
+    if (State.role !== 'admin') return;
+    const nendo = Members.currentNendo();
+    const pending = Members.pending();
+    const approved = Members.approved();
+    $('pending-count').textContent = pending.length || '';
+    $('pending-count').classList.toggle('hidden', !pending.length);
+    $('members-nendo').textContent = `${nendo}年度の学年で表示しています（毎年4月に自動で進級）`;
+
+    $('pending-list').innerHTML = pending.map(m => {
+      const g = Members.gradeOf(m);
+      const dup = approved.some(a => a.name === m.name);
+      return `
+        <div class="border border-amber-200 bg-amber-50 rounded-xl p-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="min-w-0">
+              <p class="text-sm font-black text-slate-800">${esc(m.name)} <span class="text-[10px] text-slate-500">${esc(Members.gradeLabel(g))}・${esc(MEMBER_KINDS[m.kind] || '選手')}</span></p>
+              <p class="text-[10px] font-bold text-slate-500 break-all">${esc(m.email)}</p>
+              <p class="text-[9px] font-bold text-slate-400">${esc(m.enrollYear)}年度入学 / 申請 ${esc(Utils.fmtDate({ createdAt: m.createdAt }))}</p>
+              ${dup ? '<p class="text-[9px] font-black text-red-600 mt-1">⚠ 同じ氏名の部員が既に登録されています（本人確認のうえ承認してください）</p>' : ''}
+            </div>
+            <div class="flex flex-col gap-1 shrink-0">
+              <button data-approve="${esc(m.email)}" class="bg-blue-600 text-white px-3 py-2 rounded-lg text-xs font-black active:scale-95">承認</button>
+              <button data-reject="${esc(m.email)}" class="bg-white border text-slate-500 px-3 py-1.5 rounded-lg text-[10px] font-black active:scale-95">却下</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('') || '<p class="text-xs font-bold text-slate-400">承認待ちの申請はありません</p>';
+
+    const groups = [
+      { title: '現役 選手', list: approved.filter(m => (m.kind || 'player') === 'player' && Members.gradeOf(m) >= 1 && Members.gradeOf(m) <= 4) },
+      { title: 'スタッフ・指導者', list: approved.filter(m => m.kind === 'staff' || !m.enrollYear) },
+      { title: '入学予定', list: approved.filter(m => m.enrollYear && m.kind !== 'staff' && Members.gradeOf(m) < 1) },
+      { title: '卒業生', list: approved.filter(m => m.enrollYear && m.kind !== 'staff' && Members.gradeOf(m) > 4) }
+    ];
+    const row = (m) => {
+      const g = Members.gradeOf(m);
+      return `
+        <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border gap-2">
+          <div class="min-w-0">
+            <p class="text-sm font-black text-slate-700 truncate">${esc(m.name || '（氏名未設定）')}
+              <span class="text-[10px] text-slate-500">${esc(Members.gradeLabel(g))}</span>
+              ${m.role === 'admin' ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.5 rounded">管理者</span>' : ''}</p>
+            <p class="text-[9px] font-bold text-slate-400 truncate">${esc(m.email)}</p>
+          </div>
+          <button data-edit="${esc(m.email)}" class="shrink-0 text-[10px] font-black text-blue-600 bg-white border px-3 py-1.5 rounded-lg active:scale-95">編集</button>
+        </div>`;
+    };
+    const sortFn = (a, b) => (Members.gradeOf(b) || 0) - (Members.gradeOf(a) || 0) || (a.name || '').localeCompare(b.name || '', 'ja');
+    $('member-list').innerHTML = groups.filter(gp => gp.list.length).map(gp => `
+      <div>
+        <p class="text-[10px] font-black text-slate-500 mb-2">${gp.title}（${gp.list.length}名）</p>
+        <div class="space-y-2">${[...gp.list].sort(sortFn).map(row).join('')}</div>
+      </div>`).join('') || '<p class="text-xs font-bold text-slate-400">登録済みの部員はいません</p>';
+  },
+
+  openMemberEdit(email) {
+    const m = State.members.find(x => x.email === email);
+    if (!m) return;
+    State.editingMember = email;
+    $('edit-email').textContent = email;
+    $('edit-name').value = m.name || '';
+    $('edit-enroll').innerHTML = '<option value="">（なし：指導者など）</option>' + Members.enrollOptions(m.enrollYear);
+    $('edit-enroll').value = m.enrollYear ? String(m.enrollYear) : '';
+    $('edit-kind').value = m.kind || 'player';
+    $('edit-role').value = m.role === 'admin' ? 'admin' : 'member';
+    $('modal-member-edit').classList.remove('hidden');
+  },
+
+  updateMembersBadge() {
+    const n = State.role === 'admin' ? Members.pending().length : 0;
+    $('nav-members-badge').textContent = n;
+    $('nav-members-badge').classList.toggle('hidden', !n);
+  },
+
+  initPointsButtons() {
+    const ptBtn = (side, code) => `<button class="pt-btn py-2 sm:py-3 ${side === 1 ? 'bg-blue-700' : 'bg-red-700'} text-white text-xs sm:text-sm font-black rounded-lg shadow-md active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="${side}" data-type="point" data-code="${code}">${code}</button>`;
+    const missBtn = (side, code) => `<button class="pt-btn py-2 sm:py-3 bg-white border-2 border-slate-200 text-slate-800 text-xs sm:text-sm font-black rounded-lg shadow-sm active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="${side}" data-type="miss" data-code="${code}">${code}</button>`;
+    const missBlock = (side) => Object.entries(MISS_GROUPS).map(([g, codes]) => `
+      <div class="mb-3"><div class="text-[10px] font-black text-slate-500 bg-slate-200 px-2 py-0.5 rounded-sm inline-block mb-1">${g}</div>
+      <div class="grid grid-cols-2 gap-1 sm:gap-2">${codes.map(c => missBtn(side, c)).join('')}</div></div>`).join('');
+
+    $('us-pts').innerHTML = POINT_TYPES.map(c => ptBtn(1, c)).join('');
+    $('opp-pts').innerHTML = POINT_TYPES.map(c => ptBtn(2, c)).join('');
+    $('us-miss').innerHTML = missBlock(1);   // 相手のミス → 自チームの得点
+    $('opp-miss').innerHTML = missBlock(2);  // 自チームのミス → 相手の得点
+  },
+
+  switchNav(v) {
+    if (v === 'members' && State.role !== 'admin') v = 'input';
+    ['input', 'player', 'opponent', 'team', 'members'].forEach(id => {
+      $('view-' + id).classList.toggle('hidden', id !== v);
+      const nav = $('nav-' + id);
+      const on = id === v;
+      nav.classList.toggle('text-blue-600', on);
+      nav.classList.toggle('bg-blue-50', on);
+      nav.classList.toggle('scale-105', on);
+      nav.classList.toggle('text-slate-400', !on);
+    });
+    State.view = v;
+    UI.renderCurrentView();
+  },
+
+  renderCurrentView() {
+    if (State.view === 'team') UI.renderTeam();
+    if (State.view === 'player') UI.renderPlayerSelect();
+    if (State.view === 'opponent') UI.renderOpponentSelect();
+    if (State.view === 'members') UI.renderMembers();
+  },
+
+  setActive(selector, isOn, offClass) {
+    document.querySelectorAll(selector).forEach(b => {
+      const on = isOn(b.dataset.val);
+      b.classList.toggle('btn-active', on);
+      b.classList.toggle(offClass, !on);
+    });
+  },
+
+  updateType() {
+    UI.setActive('.btn-type', v => v === State.type, 'text-slate-400');
+    const show = State.type === 'doubles' ? 'block' : 'none';
+    ['area-p2', 'area-opp-p2', 'area-opp-p2-internal'].forEach(id => { $(id).style.display = show; });
+  },
+
+  updateGC() {
+    UI.setActive('.btn-gc', v => Number(v) === State.gc, 'text-slate-400');
+  },
+
+  toggleInnerMatchUI() {
+    const internal = $('in-t').value === INTERNAL_MATCH;
+    $('opp-external').classList.toggle('hidden', internal);
+    $('opp-internal').classList.toggle('hidden', !internal);
+    $('in-opp').classList.toggle('hidden', internal);
+    $('lbl-opp-team').textContent = internal
+      ? '相手チーム・選手情報（対内戦のため自チーム選手から選択）'
+      : '相手チーム・選手情報';
+  },
+
+  updateScoreBoard() {
+    const isFinal = (State.sc.g1 + State.sc.g2 === State.gc - 1);
+    const board = $('sc-board');
+    board.classList.toggle('border-4', isFinal);
+    board.classList.toggle('border-yellow-500', isFinal);
+    board.classList.toggle('shadow-yellow-500/30', isFinal);
+    // .hidden は !important のため style.display では表示できない → class で切り替える
+    $('badge-final').classList.toggle('hidden', !isFinal);
+    $('badge-normal').classList.toggle('hidden', isFinal);
+
+    $('disp-us-names').textContent = Utils.usNames(State);
+    $('disp-opp-name').textContent = Utils.oppDisplay(State);
+    $('disp-g1').textContent = State.sc.g1;
+    $('disp-p1').textContent = State.sc.p1;
+    $('disp-g2').textContent = State.sc.g2;
+    $('disp-p2').textContent = State.sc.p2;
+    $('srv-us').classList.toggle('hidden', !State.isUsSrv);
+    $('srv-opp').classList.toggle('hidden', State.isUsSrv);
+    $('server-name').textContent = App.currentServer();
+    $('server-side').textContent = State.isUsSrv ? '（自チーム）' : '（相手）';
+    $('server-side').className = `text-[10px] font-bold ${State.isUsSrv ? 'text-blue-600' : 'text-red-600'}`;
+    $('btn-swap-server').classList.toggle('hidden', State.type !== 'doubles');
+
+    const canRecord = State.st !== null && State.fm !== null;
+    document.querySelectorAll('.pt-btn').forEach(b => { b.disabled = !canRecord; });
+    UI.setActive('.btn-st', v => Number(v) === State.st, 'text-slate-300');
+    UI.setActive('.btn-fm', v => v === State.fm, 'text-slate-400');
+
+    $('btn-undo').disabled = State.his.length === 0;
+    UI.renderLiveStats();
+  },
+
+  renderLiveStats() {
+    const container = $('live-stats-container');
+    if (State.pts.length === 0) {
+      container.innerHTML = '<p class="text-xs text-slate-500 font-bold text-center py-4">ポイントが記録されると表示されます</p>';
+      return;
+    }
+    let ptsCount = 0, missCount = 0;
+    State.pts.forEach(p => {
+      const miss = isMissPoint(p);
+      if (!miss && p.winnerSide === 1) ptsCount++;
+      if (miss && p.winnerSide === 2) missCount++;
+    });
+    container.innerHTML = `
+      <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded-xl border border-slate-600">
+        <div class="text-center flex-1 border-r border-slate-600">
+          <div class="text-[10px] text-emerald-400 font-bold mb-1">自チーム自力得点</div>
+          <div class="text-2xl font-black text-white">${ptsCount}</div>
+        </div>
+        <div class="text-center flex-1">
+          <div class="text-[10px] text-red-400 font-bold mb-1">自チームミス失点</div>
+          <div class="text-2xl font-black text-white">${missCount}</div>
+        </div>
+      </div>`;
+  },
+
+  showStep(step) {
+    ['meta', 'rec', 'sum'].forEach(s => $('step-' + s).classList.toggle('hidden', s !== step));
+  },
+
+  showSummary() {
+    UI.showStep('sum');
+    $('sum-t').textContent = State.t;
+    $('sum-us-n').textContent = Utils.usNames(State);
+    $('sum-us-g').textContent = State.sc.g1;
+    $('sum-opp-n').textContent = Utils.oppDisplay(State);
+    $('sum-opp-g').textContent = State.sc.g2;
+  },
+
+  resetToMeta() {
+    UI.showStep('meta');
+    Object.assign(State, {
+      sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, pts: [], his: [],
+      st: null, fm: null, isUsSrv: true, pendingPoint: null, pendingCandidates: [],
+      ...initialServeState()
+    });
+    ['in-t', 'in-p1', 'in-p1-grade', 'in-p2', 'in-p2-grade', 'in-opp-p1-grade', 'in-opp-p2-grade',
+     'in-opp-p1-internal', 'in-opp-p1-grade-internal', 'in-opp-p2-internal', 'in-opp-p2-grade-internal']
+      .forEach(id => { $(id).selectedIndex = 0; });
+    ['in-opp', 'in-opp-p1', 'in-opp-p2'].forEach(id => { $(id).value = ''; });
+    $('in-date').value = todayLocal();
+    UI.refreshPlayerOptions();
+    UI.toggleInnerMatchUI();
+    Draft.clear();
+  },
+
+  // ---------- チーム ----------
+  updateTeamFilterOptions() {
+    const sel = $('sel-team-period');
+    const current = sel.value;
+    const nendos = [...new Set(State.matches.map(m => Utils.getNendo(m.date || m.createdAt)).filter(Boolean))]
+      .sort((a, b) => b - a);
+    sel.innerHTML = Charts.options(nendos.map(n => ({ value: n, label: `${n}年度` })), { value: 'ALL', label: '通算（すべて）' });
+    if (nendos.map(String).includes(current)) sel.value = current;
+  },
+
+  // チーム画面で選択中の期間の試合（画面表示とCSV出力で共通）
+  teamFilteredMatches() {
+    const period = $('sel-team-period').value;
+    return period === 'ALL'
+      ? State.matches
+      : State.matches.filter(m => String(Utils.getNendo(m.date || m.createdAt)) === period);
+  },
+
+  renderTeam() {
+    UI.updateTeamFilterOptions();
+    const filtered = UI.teamFilteredMatches();
+
+    $('team-list').innerHTML = filtered.map(m => {
+      const p1Text = m.p1 + (m.p1_grade ? `(${m.p1_grade})` : '');
+      const p2Text = m.p2 ? ' / ' + m.p2 + (m.p2_grade ? `(${m.p2_grade})` : '') : '';
+      const oppText = (isInternal(m) && m.opp_p1) ? m.opp_p1 + (m.opp_p2 ? ' / ' + m.opp_p2 : '') : m.opp;
+      const win = m.winner === 1;
+      return `
+        <div class="bg-white p-5 rounded-2xl border shadow-sm flex justify-between items-center">
+          <div class="flex-1">
+            <p class="text-[8px] font-bold text-slate-300 uppercase tracking-widest mb-1">${esc(Utils.fmtDate(m))} ${esc(m.t || '交流戦')}</p>
+            <p class="text-sm font-black text-slate-800">${esc(p1Text + p2Text)}</p>
+            <p class="text-[10px] font-bold text-red-500 mb-1">vs ${esc(oppText)}</p>
+          </div>
+          <div class="flex flex-col items-end gap-1">
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] px-2 py-0.5 rounded-md font-black text-white ${win ? 'bg-emerald-500' : 'bg-red-500'}">${win ? 'WIN' : 'LOSE'}</span>
+              <span class="font-black text-2xl font-mono text-slate-900">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
+            </div>
+            ${App.canDelete(m) ? `<button data-delete-id="${esc(m.id)}" class="text-[9px] text-slate-400 underline mt-2 hover:text-slate-600">削除</button>` : ''}
+          </div>
+        </div>`;
+    }).join('') || '<div class="py-10 text-center text-slate-300 font-black">該当する試合はありません</div>';
+
+    ['team-stats', 'team-rank-container', 'team-common-stats'].forEach(id => $(id).classList.remove('hidden'));
+
+    // 勝率・試合数は対外戦のみ
+    const official = filtered.filter(m => !isInternal(m));
+    const wins = official.filter(m => m.winner === 1).length;
+    $('team-wr').textContent = official.length ? (wins / official.length * 100).toFixed(1) + '%' : '-';
+    $('team-total-matches').textContent = official.length;
+    const thisMonth = todayLocal().slice(0, 7);
+    $('team-month-matches').textContent = official.filter(m => m.date && m.date.startsWith(thisMonth)).length;
+
+    // 戦術傾向は対内外すべて（対内戦は両サイドとも自チームとして集計）
+    const pts = newTally(), miss = newTally();
+    filtered.forEach(m => {
+      const internal = isInternal(m);
+      (m.pts || []).forEach(p => {
+        if (isMissPoint(p)) { if (p.winnerSide === 2 || internal) addTally(miss, p); }
+        else if (p.winnerSide === 1 || internal) addTally(pts, p);
+      });
+    });
+    $('team-tactics').innerHTML = Charts.tactics(pts, miss);
+
+    const pairs = {}, schools = {};
+    official.forEach(m => {
+      const key = m.type === 'singles' ? m.p1 : [m.p1, m.p2].sort().join('・');
+      bumpWL(pairs, key, m.winner === 1);
+      if (m.opp) bumpWL(schools, m.opp, m.winner === 1);
+    });
+    $('pair-list').innerHTML = Charts.winRateRank(pairs);
+    $('school-list').innerHTML = Charts.winRateRank(schools);
+  },
+
+  // ---------- 個人（自チーム）分析 ----------
+  playerMatches(name) {
+    return State.matches.filter(m => m.p1 === name || m.p2 === name || m.opp_p1 === name || m.opp_p2 === name);
+  },
+
+  renderPlayerSelect() {
+    const sel = $('sel-player');
+    const current = sel.value;
+    const players = [...new Set(State.matches.flatMap(m =>
+      (isInternal(m) ? [m.p1, m.p2, m.opp_p1, m.opp_p2] : [m.p1, m.p2]).filter(Boolean)
+    ))].sort();
+    sel.innerHTML = Charts.options(players.map(p => ({ value: p, label: p })), { value: '', label: '-- 選択 --' });
+    if (players.includes(current)) sel.value = current;
+    UI.updatePlayerMatchSelect();
+  },
+
+  updatePlayerMatchSelect() {
+    const selP = $('sel-player').value;
+    const selM = $('sel-player-match');
+    const currentM = selM.value;
+    const pm = selP ? UI.playerMatches(selP) : [];
+    selM.disabled = !selP;
+    selM.innerHTML = Charts.options(
+      pm.map(m => ({ value: m.id, label: `${Utils.fmtDate(m)} ${m.t || '名称未設定'} (vs ${m.opp})` })),
+      { value: 'ALL', label: '全ての試合' });
+    selM.value = pm.some(m => m.id === currentM) ? currentM : 'ALL';
+    UI.renderPlayerStats();
+  },
+
+  renderPlayerStats() {
+    const selP = $('sel-player').value;
+    const selM = $('sel-player-match').value;
+    const container = $('player-stats');
+    $('player-match-action').classList.toggle('hidden', !selP || selM === 'ALL' || !App.canDelete(State.matches.find(m => m.id === selM)));
+    if (!selP) { container.classList.add('hidden'); return; }
+
+    let pm = UI.playerMatches(selP);
+    if (selM !== 'ALL') pm = pm.filter(m => m.id === selM);
+
+    let w = 0;
+    const pts = newTally(), miss = newTally();
+    const extOpp = {}, intOpp = {};
+
+    pm.forEach(m => {
+      const isUs = m.p1 === selP || m.p2 === selP;
+      const isWin = isUs ? m.winner === 1 : m.winner === 2;
+      const internal = isInternal(m);
+      if (isWin) w++;
+
+      const opponents = isUs
+        ? [m.opp_p1, m.opp_p2].filter(Boolean).map(o => internal ? o : `${o} (${m.opp})`)
+        : [m.p1, m.p2].filter(Boolean);
+      opponents.forEach(o => bumpWL(internal ? intOpp : extOpp, o, isWin));
+
+      const mySide = isUs ? 1 : 2;
+      (m.pts || []).forEach(p => {
+        if (p.hitter !== selP) return;
+        if (p.winnerSide === mySide) addTally(pts, p);
+        else addTally(miss, p);
+      });
     });
 
-    window._matchesUnsub = unsub;
-    return unsub;
-  } catch (err) {
-    console.error('[DB] startMatchesListener thrown', err);
+    const srv = Logic.serveStats(pm, selP);
+    container.innerHTML = `
+      ${Charts.serveCards(srv, pm.length ? (w / pm.length * 100).toFixed(1) : '-')}
+      ${Charts.serveDetail(srv)}
+      <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
+        <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">${TACTICS_ICON} 個人の戦術傾向</h3>
+        ${Charts.tactics(pts, miss)}
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-3xl border shadow-sm">
+          <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">⚔️ 相手選手 相性ランキング（対外戦）</h3>
+          <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${Charts.winRateRank(extOpp)}</div>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border shadow-sm">
+          <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">🤝 相手選手 相性ランキング（部内戦）</h3>
+          <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${Charts.winRateRank(intOpp)}</div>
+        </div>
+      </div>`;
+    container.classList.remove('hidden');
+  },
+
+  // ---------- 対戦相手（スカウティング）分析 ----------
+  // 選択値は「選手名 + 所属校」の組。同姓同名の別校選手を混同しない
+  opponentKey: (name, school) => JSON.stringify([name, school || '']),
+  parseOpponentKey: (key) => { try { return JSON.parse(key); } catch (e) { return ['', '']; } },
+  opponentMatches(name, school) {
+    return State.matches.filter(m => !isInternal(m) && (m.opp || '') === school && (m.opp_p1 === name || m.opp_p2 === name));
+  },
+
+  renderOpponentSelect() {
+    const sel = $('sel-opponent');
+    const current = sel.value;
+    const map = new Map();
+    State.matches.filter(m => !isInternal(m)).forEach(m => {
+      [m.opp_p1, m.opp_p2].filter(Boolean).forEach(name => {
+        map.set(UI.opponentKey(name, m.opp), `${name} (${m.opp || ''})`);
+      });
+    });
+    const items = [...map].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label, 'ja'));
+    sel.innerHTML = Charts.options(items, { value: '', label: '-- 選択 --' });
+    if (map.has(current)) sel.value = current;
+    UI.updateOpponentMatchSelect();
+  },
+
+  updateOpponentMatchSelect() {
+    const selP = $('sel-opponent').value;
+    const selM = $('sel-opponent-match');
+    const currentM = selM.value;
+    const pm = selP ? UI.opponentMatches(...UI.parseOpponentKey(selP)) : [];
+    selM.disabled = !selP;
+    selM.innerHTML = Charts.options(
+      pm.map(m => ({ value: m.id, label: `${Utils.fmtDate(m)} ${m.t || '名称未設定'} (vs ${m.p1}${m.p2 ? ' / ' + m.p2 : ''})` })),
+      { value: 'ALL', label: '全ての試合' });
+    selM.value = pm.some(m => m.id === currentM) ? currentM : 'ALL';
+    UI.renderOpponentStats();
+  },
+
+  renderOpponentStats() {
+    const selP = $('sel-opponent').value;
+    const selM = $('sel-opponent-match').value;
+    const container = $('opponent-stats');
+    $('opponent-match-action').classList.toggle('hidden', !selP || selM === 'ALL' || !App.canDelete(State.matches.find(m => m.id === selM)));
+    if (!selP) { container.classList.add('hidden'); return; }
+
+    const [name, school] = UI.parseOpponentKey(selP);
+    let pm = UI.opponentMatches(name, school);
+    if (selM !== 'ALL') pm = pm.filter(m => m.id === selM);
+
+    const pts = newTally(), miss = newTally();
+    pm.forEach(m => (m.pts || []).forEach(p => {
+      if (p.hitter !== name) return;
+      if (p.winnerSide === 2) addTally(pts, p);
+      else if (p.winnerSide === 1) addTally(miss, p);
+    }));
+
+    const srv = Logic.serveStats(pm, name);
+    container.innerHTML = `
+      ${Charts.serveCards(srv, null)}
+      ${Charts.serveDetail(srv)}
+      <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
+        <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">${TACTICS_ICON} 相手選手の戦術傾向</h3>
+        ${Charts.tactics(pts, miss)}
+      </div>`;
+    container.classList.remove('hidden');
   }
-}
-    
-// 認証フロー: custom token を試し、失敗したら匿名でフォールバック
-if (initialAuthToken && String(initialAuthToken).length > 0) {
-  console.log('[AUTH] trying signInWithCustomToken');
-  signInWithCustomToken(auth, initialAuthToken).catch(err => {
-    console.error('[AUTH] signInWithCustomToken failed', err.code, err.message);
-    console.log('[AUTH] falling back to anonymous sign-in');
-    signInAnonymously(auth).catch(e => console.error('[AUTH] signInAnonymously failed', e));
-  });
-} else {
-  console.log('[AUTH] no initial token, using signInAnonymously');
-  signInAnonymously(auth).catch(e => console.error('[AUTH] signInAnonymously failed', e));
-}
-
-onAuthStateChanged(auth, user => {
-  console.log('[AUTH] onAuthStateChanged', user ? { uid: user.uid, isAnonymous: user.isAnonymous } : null);
-  if (user) {
-    State.user = user;
-    const uidEl = document.getElementById('uid-display');
-    if(uidEl) uidEl.textContent = user.uid;
-    if (!window._matchesUnsub) startMatchesListener(user.uid);
-  } else {
-    console.log('[AUTH] no user yet');
-  }
-});
-
-// --- Constants ---
-const TEAM_PLAYERS = ['小田原 耕生', '女夫池 来希', '曽我 祥帆', '岩本 夕槻', '竹原 歩夢', '牧 大夢', '髙木 晧喜', '安田 龍吾', '竹原 歩夢', '麻生 康二', '長田 幸大', '西川 結', '佐藤 実', '福島 有彩', '森松 瑠菜', '谷川 柚季', '野田 結愛', '岩田 悠聖', '清見 悠仁', '小保 怜太', '河村 蛍音', '松尾 俐音', '新谷 彩夏', '原田 柊', '島袋 礼惟真', '中塚 善晴', '濱川 豪', '堀 百々華', '松林 由和', '市川 夏麻', '松本 穂里', '加藤 颯', '眞田 心晴', '森田 優夢']; 
-const GRADES = ['1年', '2年', '3年', '4年', '社会人'];
-const COLORS = {
-    fm: { 'cross_left': '#3b82f6', 'straight': '#10b981', 'cross_right': '#a855f7', 'none': '#94a3b8' },
-    palette: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#84cc16', '#64748b']
 };
 
-// --- State ---
-const State = {
-    view: 'input', step: 'meta', type: 'doubles', gc: 7, 
-    date: '', t: '', p1: '', p1_grade: '', p2: '', p2_grade: '', opp: '', opp_p1: '', opp_p1_grade: '', opp_p2: '', opp_p2_grade: '', pts: [],
-    sc: { p1: 0, p2: 0, g1: 0, g2: 0 },
-    st: null, fm: null, his: [], isUsSrv: true,
-    user: null, matches: [],
-    pendingPoint: null, 
-    pendingTargetTeam: '', 
-    PT: [ 
-        { id: 'FP', label: 'FP' }, { id: 'BP', label: 'BP' }, 
-        { id: 'FV', label: 'FV' }, { id: 'BV', label: 'BV' }, 
-        { id: 'FR', label: 'FR' }, { id: 'BR', label: 'BR' }, 
-        { id: 'SM', label: 'SM' }, { id: 'SA', label: 'SA' }, 
-        { id: 'FL', label: 'FL' }, { id: 'BL', label: 'BL' } 
-    ],
-    MT: [ 
-        { id: 'FPN', label: 'FPN', g: 'ネット' }, { id: 'BPN', label: 'BPN', g: 'ネット' }, 
-        { id: 'FVN', label: 'FVN', g: 'ネット' }, { id: 'BVN', label: 'BVN', g: 'ネット' }, 
-        { id: 'SMN', label: 'SMN', g: 'ネット' }, { id: 'FRN', label: 'FRN', g: 'ネット' },
-        { id: 'FPB', label: 'FPB', g: 'バック' }, { id: 'BPB', label: 'BPB', g: 'バック' }, 
-        { id: 'FLB', label: 'FLB', g: 'バック' }, { id: 'BLB', label: 'BLB', g: 'バック' }, 
-        { id: 'FVB', label: 'FVB', g: 'バック' }, { id: 'BVB', label: 'BVB', g: 'バック' }, 
-        { id: 'SMB', label: 'SMB', g: 'バック' }, { id: 'FRB', label: 'FRB', g: 'バック' },
-        { id: 'BRB', label: 'BRB', g: 'バック' },
-        { id: 'FPS', label: 'FPS', g: 'サイド' }, { id: 'BPS', label: 'BPS', g: 'サイド' }, 
-        { id: 'FLS', label: 'FLS', g: 'サイド' }, { id: 'BLS', label: 'BLS', g: 'サイド' }, 
-        { id: 'FVS', label: 'FVS', g: 'サイド' }, { id: 'BVS', label: 'BVS', g: 'サイド' },
-        { id: 'FRS', label: 'FRS', g: 'サイド' }, { id: 'BRS', label: 'BRS', g: 'サイド' },
-        { id: 'SMS', label: 'SMS', g: 'サイド' } 
-    ],
-    MG: ['ネット', 'バック', 'サイド']
-};
-
-// --- Utils ---
-const Utils = {
-    getNendo: (dateStr) => {
-        if (!dateStr) return null;
-        const d = new Date(dateStr);
-        return d.getMonth() < 3 ? d.getFullYear() - 1 : d.getFullYear(); 
-    },
-    fmLabel: (fm) => {
-        if(fm==='cross_left') return '正クロス';
-        if(fm==='cross_right') return '逆クロス';
-        if(fm==='straight') return 'ストレート';
-        if(fm==='none') return '展開なし';
-        return '不明';
-    },
-    codeLabel: (c) => {
-        if (c === 'W') return 'ダブルフォルト';
-        const pt = State.PT.find(t => t.id === c);
-        if (pt) return pt.label;
-        const mt = State.MT.find(t => t.id === c);
-        if (mt) return mt.label;
-        return c; 
-    },
-    genPieChart: (dataArr, total) => {
-        if(total === 0 || dataArr.length === 0) return '<p class="text-xs text-slate-400 font-bold mt-2">データがありません</p>';
-        let conicStr = '';
-        let currentPct = 0;
-        let legendHtml = '';
-        dataArr.forEach((d) => {
-            const pct = ((d.count / total) * 100);
-            if (pct === 0) return;
-            const nextPct = currentPct + pct;
-            conicStr += `${d.color} ${currentPct}% ${nextPct}%, `;
-            currentPct = nextPct;
-            legendHtml += `
-                <div class="flex items-center justify-between text-[9px] mb-1.5 border-b border-slate-100 pb-1">
-                    <div class="flex items-center gap-1.5 truncate">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.color}"></span>
-                        <span class="font-bold text-slate-700 truncate">${d.label}</span>
-                    </div>
-                    <span class="text-slate-600 font-mono shrink-0 ml-2">${pct.toFixed(1)}% <span class="text-[8px] text-slate-400">(${d.count})</span></span>
-                </div>
-            `;
-        });
-        conicStr = conicStr.slice(0, -2);
-        return `
-            <div class="flex items-center gap-4 mt-2">
-                <div class="relative w-20 h-20 rounded-full shrink-0 shadow-md border border-white" style="background: conic-gradient(${conicStr});">
-                    <div class="absolute inset-0 m-auto w-[44px] h-[44px] bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
-                        <span class="text-[7px] font-black text-slate-400 leading-none mb-0.5">TOTAL</span>
-                        <span class="text-xs font-black text-slate-700 leading-none">${total}</span>
-                    </div>
-                </div>
-                <div class="flex-1 overflow-y-auto max-h-20 custom-scrollbar pr-1 min-w-0">
-                    ${legendHtml}
-                </div>
-            </div>
-        `;
-    },
-    genCrossRankHtml: (crossDataObj, total, colorClass, textClass) => {
-        return Object.keys(crossDataObj).map(k => {
-            const [fm, c] = k.split('|');
-            return { fm: fm || 'none', code: c, l: Utils.codeLabel(c), count: crossDataObj[k], r: ((crossDataObj[k]/total)*100).toFixed(1) };
-        }).sort((a,b)=>b.count-a.count).map(p => `
-            <div><div class="flex justify-between text-[9px] font-bold text-slate-700 mb-1"><span>[${Utils.fmLabel(p.fm)}] ${p.l}</span><span class="${textClass}">${p.r}% (${p.count})</span></div>
-            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="${colorClass} h-full rounded-full" style="width: ${p.r}%"></div></div></div>
-        `).join('') || '<p class="text-[10px] text-slate-400 font-bold">データがありません</p>';
-    }
-};
-
-// --- Logic ---
-const Logic = {
-    calcNextScore: function(wSide) {
-        let p1 = State.sc.p1, p2 = State.sc.p2, g1 = State.sc.g1, g2 = State.sc.g2;
-        if (wSide === 1) p1++; else p2++;
-        let gameWonBy = 0;
-        const isFinalGame = (g1 + g2 === State.gc - 1);
-        
-        if (isFinalGame) {
-            if (p1 >= 7 && p1 - p2 >= 2) gameWonBy = 1;
-            else if (p2 >= 7 && p2 - p1 >= 2) gameWonBy = 2;
-            if ((p1 + p2) % 2 === 1) State.isUsSrv = !State.isUsSrv;
-        } else {
-            if (p1 >= 4 && p1 - p2 >= 2) gameWonBy = 1;
-            else if (p2 >= 4 && p2 - p1 >= 2) gameWonBy = 2;
-        }
-        
-        if (gameWonBy !== 0) {
-            if (gameWonBy === 1) g1++; else g2++;
-            p1 = 0; p2 = 0;
-            if (!isFinalGame) State.isUsSrv = !State.isUsSrv;
-        }
-        State.sc = { p1, p2, g1, g2 };
-        State.st = null; 
-        State.fm = null;
-        return (g1 >= Math.ceil(State.gc/2) || g2 >= Math.ceil(State.gc/2));
-    }
-};
-
-// --- UI ---
-const UI = {
-    initDropdowns: function() {
-        const playerSelectIds = ['in-p1', 'in-p2', 'in-opp-p1-internal', 'in-opp-p2-internal'];
-        playerSelectIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                TEAM_PLAYERS.forEach(player => {
-                    el.insertAdjacentHTML('beforeend', `<option value="${player}">${player}</option>`);
-                });
-            }
-        });
-        const gradeSelectIds = ['in-p1-grade', 'in-p2-grade', 'in-opp-p1-grade', 'in-opp-p2-grade', 'in-opp-p1-grade-internal', 'in-opp-p2-grade-internal'];
-        gradeSelectIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                GRADES.forEach(grade => {
-                    el.insertAdjacentHTML('beforeend', `<option value="${grade}">${grade}</option>`);
-                });
-            }
-        });
-    },
-    initPointsButtons: function() {
-        const usPts = document.getElementById('us-pts');
-        const oppPts = document.getElementById('opp-pts');
-        const usMiss = document.getElementById('us-miss');
-        const oppMiss = document.getElementById('opp-miss');
-        State.PT.forEach(p => {
-            usPts.insertAdjacentHTML('beforeend', `<button class="pt-btn py-2 sm:py-3 bg-blue-700 text-white text-xs sm:text-sm font-black rounded-lg shadow-md active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="1" data-lbl="US" data-type="point" data-code="${p.id}">${p.label}</button>`);
-            oppPts.insertAdjacentHTML('beforeend', `<button class="pt-btn py-2 sm:py-3 bg-red-700 text-white text-xs sm:text-sm font-black rounded-lg shadow-md active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="2" data-lbl="OPP" data-type="point" data-code="${p.id}">${p.label}</button>`);
-        });
-        State.MG.forEach(g => {
-            let h1 = `<div class="mb-3"><div class="text-[10px] font-black text-slate-500 bg-slate-200 px-2 py-0.5 rounded-sm inline-block mb-1">${g}</div><div class="grid grid-cols-2 gap-1 sm:gap-2">`;
-            State.MT.filter(m => m.g === g).forEach(m => {
-                h1 += `<button class="pt-btn py-2 sm:py-3 bg-white border-2 border-slate-200 text-slate-800 text-xs sm:text-sm font-black rounded-lg shadow-sm active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="1" data-lbl="OPP" data-type="miss" data-code="${m.id}">${m.label}</button>`;
-            });
-            h1 += `</div></div>`;
-            usMiss.insertAdjacentHTML('beforeend', h1);
-            
-            let h2 = `<div class="mb-3"><div class="text-[10px] font-black text-slate-500 bg-slate-200 px-2 py-0.5 rounded-sm inline-block mb-1">${g}</div><div class="grid grid-cols-2 gap-1 sm:gap-2">`;
-            State.MT.filter(m => m.g === g).forEach(m => {
-                h2 += `<button class="pt-btn py-2 sm:py-3 bg-white border-2 border-slate-200 text-slate-800 text-xs sm:text-sm font-black rounded-lg shadow-sm active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="2" data-lbl="US" data-type="miss" data-code="${m.id}">${m.label}</button>`;
-            });
-            h2 += `</div></div>`;
-            oppMiss.insertAdjacentHTML('beforeend', h2);
-        });
-    },
-    switchNav: function(v) {
-        ['input', 'player', 'opponent', 'team'].forEach(id => {
-            document.getElementById('view-' + id).classList.add('hidden');
-            const nav = document.getElementById('nav-' + id);
-            if (nav) {
-                nav.classList.remove('text-blue-600', 'bg-blue-50', 'scale-105');
-                nav.classList.add('text-slate-400');
-            }
-        });
-        document.getElementById('view-' + v).classList.remove('hidden');
-        const activeNav = document.getElementById('nav-' + v);
-        if (activeNav) {
-            activeNav.classList.remove('text-slate-400');
-            activeNav.classList.add('text-blue-600', 'bg-blue-50', 'scale-105');
-        }
-        State.view = v;
-        if (v === 'team') UI.renderTeam();
-        if (v === 'player') UI.renderPlayerSelect();
-        if (v === 'opponent') UI.renderOpponentSelect();
-    },
-    updateType: function() {
-        document.getElementById('btn-type-doubles').className = `btn-type flex-1 py-3 rounded-xl border-2 font-bold transition-colors ${State.type === 'doubles' ? 'btn-active' : 'text-slate-400'}`;
-        document.getElementById('btn-type-singles').className = `btn-type flex-1 py-3 rounded-xl border-2 font-bold ${State.type === 'singles' ? 'btn-active' : 'text-slate-400'}`;
-        document.getElementById('area-p2').style.display = State.type === 'doubles' ? 'block' : 'none';
-        document.getElementById('area-opp-p2').style.display = State.type === 'doubles' ? 'block' : 'none';
-        if(document.getElementById('area-opp-p2-internal')) {
-            document.getElementById('area-opp-p2-internal').style.display = State.type === 'doubles' ? 'block' : 'none';
-        }
-    },
-    updateGC: function() {
-        [5,7,9].forEach(n => {
-            document.getElementById('btn-gc-' + n).className = `btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors ${State.gc == n ? 'btn-active' : 'text-slate-400'}`;
-        });
-    },
-    toggleInnerMatchUI: function() {
-        const isInternal = document.getElementById('in-t').value === '練習試合（対内戦）';
-        if (isInternal) {
-            document.getElementById('opp-external').classList.add('hidden');
-            document.getElementById('opp-internal').classList.remove('hidden');
-            document.getElementById('in-opp').classList.add('hidden');
-            document.getElementById('lbl-opp-team').textContent = '相手チーム・選手情報（対内戦のため自チーム選手から選択）';
-        } else {
-            document.getElementById('opp-external').classList.remove('hidden');
-            document.getElementById('opp-internal').classList.add('hidden');
-            document.getElementById('in-opp').classList.remove('hidden');
-            document.getElementById('lbl-opp-team').textContent = '相手チーム・選手情報';
-        }
-    },
-    updateScoreBoard: function() {
-        const isFinal = (State.sc.g1 + State.sc.g2 === State.gc - 1);
-        document.getElementById('sc-board').className = `bg-slate-900 text-white p-6 rounded-3xl shadow-xl flex justify-between relative items-stretch transition-all mt-4 ${isFinal ? 'border-4 border-yellow-500 shadow-yellow-500/30' : ''}`;
-        document.getElementById('badge-final').style.display = isFinal ? 'block' : 'none';
-        document.getElementById('badge-normal').style.display = isFinal ? 'none' : 'block';
-        
-        document.getElementById('disp-us-names').textContent = State.p1 + (State.type === 'doubles' && State.p2 ? ' / ' + State.p2 : '');
-        let oppDisp = State.opp;
-        if (State.opp_p1) {
-            oppDisp += '：' + State.opp_p1;
-            if (State.type === 'doubles' && State.opp_p2) {
-                oppDisp += ' / ' + State.opp_p2;
-            }
-        }
-        document.getElementById('disp-opp-name').textContent = oppDisp;
-        
-        document.getElementById('disp-g1').textContent = State.sc.g1;
-        document.getElementById('disp-p1').textContent = State.sc.p1;
-        document.getElementById('disp-g2').textContent = State.sc.g2;
-        document.getElementById('disp-p2').textContent = State.sc.p2;
-        
-        document.getElementById('srv-us').classList.toggle('hidden', !State.isUsSrv);
-        document.getElementById('srv-opp').classList.toggle('hidden', State.isUsSrv);
-        
-        const canRecord = (State.st !== null && State.fm !== null);
-        document.querySelectorAll('.pt-btn').forEach(b => b.disabled = !canRecord);
-        
-        [1,2].forEach(i => {
-            const btn = document.getElementById('btn-st-'+i);
-            if(btn) btn.className = `btn-st flex-1 rounded-xl border-2 font-black text-2xl transition-colors ${State.st == i ? 'btn-active' : 'text-slate-300'}`;
-        });
-        
-        ['cross_left','straight','cross_right'].forEach(i => {
-            const btn = document.getElementById('btn-fm-'+i);
-            if(btn) {
-                if(State.fm === i) {
-                    btn.className = "btn-fm flex-1 rounded-xl border-2 flex flex-col items-center justify-center btn-active transition-colors";
-                    btn.querySelector('svg').classList.add('text-blue-600'); btn.querySelector('svg').classList.remove('text-slate-400');
-                } else {
-                    btn.className = "btn-fm flex-1 rounded-xl border-2 flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 transition-colors";
-                    btn.querySelector('svg').classList.remove('text-blue-600'); btn.querySelector('svg').classList.add('text-slate-400');
-                }
-            }
-        });
-        
-        document.getElementById('btn-undo').disabled = (State.his.length === 0);
-        UI.renderLiveStats();
-    },
-    renderLiveStats: function() {
-        const container = document.getElementById('live-stats-container');
-        if (State.pts.length === 0) {
-            container.innerHTML = '<p class="text-xs text-slate-500 font-bold text-center py-4">ポイントが記録されると表示されます</p>';
-            return;
-        }
-        let ptsCount = 0; let missCount = 0;
-        State.pts.forEach(p => {
-            if (p.type === 'point' && p.winnerSide === 1) ptsCount++;
-            if (p.type === 'miss' && p.winnerSide === 2) missCount++; 
-        });
-        container.innerHTML = `
-            <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded-xl border border-slate-600">
-                <div class="text-center flex-1 border-r border-slate-600">
-                    <div class="text-[10px] text-emerald-400 font-bold mb-1">自チーム自力得点</div>
-                    <div class="text-2xl font-black text-white">${ptsCount}</div>
-                </div>
-                <div class="text-center flex-1">
-                    <div class="text-[10px] text-red-400 font-bold mb-1">自チームミス失点</div>
-                    <div class="text-2xl font-black text-white">${missCount}</div>
-                </div>
-            </div>
-        `;
-    },
-    showSummary: function() {
-        document.getElementById('step-rec').classList.add('hidden');
-        document.getElementById('step-sum').classList.remove('hidden');
-        document.getElementById('sum-t').textContent = State.t;
-        document.getElementById('sum-us-n').textContent = State.p1 + (State.type === 'doubles' && State.p2 ? ' / ' + State.p2 : '');
-        document.getElementById('sum-us-g').textContent = State.sc.g1;
-        let oppDisp = State.opp;
-        if (State.opp_p1) {
-            oppDisp += '：' + State.opp_p1;
-            if (State.type === 'doubles' && State.opp_p2) {
-                oppDisp += ' / ' + State.opp_p2;
-            }
-        }
-        document.getElementById('sum-opp-n').textContent = oppDisp;
-        document.getElementById('sum-opp-g').textContent = State.sc.g2;
-    },
-    resetToMeta: function() {
-        document.getElementById('step-sum').classList.add('hidden');
-        document.getElementById('step-rec').classList.add('hidden');
-        document.getElementById('step-meta').classList.remove('hidden');
-        State.sc = {p1:0,p2:0,g1:0,g2:0}; State.pts = []; State.his = [];
-        document.getElementById('in-t').selectedIndex = 0;
-        document.getElementById('in-p1').selectedIndex = 0; 
-        document.getElementById('in-p1-grade').selectedIndex = 0; 
-        document.getElementById('in-p2').selectedIndex = 0; 
-        document.getElementById('in-p2-grade').selectedIndex = 0; 
-        document.getElementById('in-opp').value = '';
-        document.getElementById('in-opp-p1').value = '';
-        document.getElementById('in-opp-p1-grade').selectedIndex = 0;
-        document.getElementById('in-opp-p2').value = '';
-        document.getElementById('in-opp-p2-grade').selectedIndex = 0;
-        document.getElementById('in-opp-p1-internal').selectedIndex = 0;
-        document.getElementById('in-opp-p1-grade-internal').selectedIndex = 0;
-        document.getElementById('in-opp-p2-internal').selectedIndex = 0;
-        document.getElementById('in-opp-p2-grade-internal').selectedIndex = 0;
-        UI.toggleInnerMatchUI();
-        const today = new Date().toISOString().split('T')[0];
-        const dateInput = document.getElementById('in-date');
-        if (dateInput) dateInput.value = today;
-    },
-    updateTeamFilterOptions: function() {
-        const sel = document.getElementById('sel-team-period');
-        const current = sel.value;
-        const nendos = new Set();
-        State.matches.forEach(m => {
-            const nd = Utils.getNendo(m.date || m.createdAt);
-            if(nd) nendos.add(nd);
-        });
-        let html = '<option value="ALL">通算（すべて）</option>';
-        Array.from(nendos).sort((a,b)=>b-a).forEach(n => {
-            html += `<option value="${n}">${n}年度</option>`;
-        });
-        sel.innerHTML = html;
-        if(Array.from(nendos).map(String).includes(current)) sel.value = current;
-    },
-    renderTeam: function() {
-        UI.updateTeamFilterOptions();
-        const period = document.getElementById('sel-team-period').value;
-        let filteredMatches = State.matches;
-        if(period !== "ALL") {
-            filteredMatches = State.matches.filter(m => String(Utils.getNendo(m.date || m.createdAt)) === period);
-        }
-        
-        const list = document.getElementById('team-list');
-        list.innerHTML = filteredMatches.map(m => {
-            const p1Text = m.p1 + (m.p1_grade ? `(${m.p1_grade})` : '');
-            const p2Text = m.p2 ? ' / ' + m.p2 + (m.p2_grade ? `(${m.p2_grade})` : '') : '';
-            const dateText = m.date ? m.date.replace(/-/g, '/') : (m.createdAt ? new Date(m.createdAt).toLocaleDateString() : '');
-            let oppText = m.opp;
-            if (m.t === '練習試合（対内戦）' && m.opp_p1) {
-                oppText = m.opp_p1 + (m.opp_p2 ? ' / ' + m.opp_p2 : '');
-            }
-            return `
-                <div class="bg-white p-5 rounded-2xl border shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
-                        <p class="text-[8px] font-bold text-slate-300 uppercase tracking-widest mb-1">${dateText} ${m.t || '交流戦'}</p>
-                        <p class="text-sm font-black text-slate-800">${p1Text}${p2Text}</p>
-                        <p class="text-[10px] font-bold text-red-50 mb-1">vs ${oppText}</p>
-                    </div>
-                    <div class="flex flex-col items-end gap-1">
-                        <div class="flex items-center gap-3">
-                            <span class="text-[10px] px-2 py-0.5 rounded-md font-black text-white ${m.winner===1?'bg-emerald-500':'bg-red-500'}">${m.winner===1?'WIN':'LOSE'}</span>
-                            <span class="font-black text-2xl font-mono text-slate-900">${m.finalScore?.g1 || 0}-${m.finalScore?.g2 || 0}</span>
-                        </div>
-                        <button onclick="window.deleteMatch('${m.id}')" class="text-[9px] text-slate-400 underline mt-2 hover:text-slate-600">削除</button>
-                    </div>
-                </div>
-            `;
-        }).join('') || '<div class="py-10 text-center text-slate-300 font-black">該当する試合はありません</div>';
-        
-        document.getElementById('team-stats').classList.remove('hidden');
-        document.getElementById('team-rank-container').classList.remove('hidden');
-        document.getElementById('team-common-stats').classList.remove('hidden');
-        
-        const statsMatches = filteredMatches.filter(m => m.t !== '練習試合（対内戦）');
-        const totalM = statsMatches.length;
-        const wins = statsMatches.filter(m => m.winner===1).length;
-        document.getElementById('team-wr').textContent = totalM ? ((wins/totalM)*100).toFixed(1) + '%' : '-';
-        document.getElementById('team-total-matches').textContent = totalM;
-        
-        const now = new Date();
-        const currentMonth = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
-        const mMatches = statsMatches.filter(m => {
-            if(!m.date) return false;
-            return m.date.startsWith(currentMonth);
-        }).length;
-        document.getElementById('team-month-matches').textContent = mMatches;
-        
-        let totalPts = 0, totalMisses = 0;
-        let ptsFm = { cross_left: 0, straight: 0, cross_right: 0, none: 0 };
-        let missFm = { cross_left: 0, straight: 0, cross_right: 0, none: 0 };
-        let ptsCode = {};
-        let missCode = {};
-        let ptsCross = {};
-        let missCross = {};
-        
-        filteredMatches.forEach(m => {
-            if (m.pts) {
-                m.pts.forEach(p => {
-                    const isInternal = (m.t === '練習試合（対内戦）');
-                    const fm = p.formation || 'none';
-                    const isUsPoint = p.winnerSide === 1;
-                    
-                    if (p.type === 'point') {
-                        if (isUsPoint || isInternal) {
-                            ptsFm[fm] = (ptsFm[fm] || 0) + 1;
-                            ptsCode[p.code] = (ptsCode[p.code] || 0) + 1;
-                            const crossKey = `${fm}|${p.code}`;
-                            ptsCross[crossKey] = (ptsCross[crossKey] || 0) + 1;
-                            totalPts++;
-                        }
-                    }
-                    if (p.type === 'miss') {
-                        if (!isUsPoint || isInternal) {
-                            missFm[fm] = (missFm[fm] || 0) + 1;
-                            missCode[p.code] = (missCode[p.code] || 0) + 1;
-                            const crossKey = `${fm}|${p.code}`;
-                            missCross[crossKey] = (missCross[crossKey] || 0) + 1;
-                            totalMisses++;
-                        }
-                    }
-                });
-            }
-        });
-        
-        const ptsFmArr = [
-            { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' },
-            { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' }
-        ].map(fmObj => ({ label: fmObj.label, count: ptsFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] }))
-        .filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        
-        const missFmArr = [
-            { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' },
-            { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' }
-        ].map(fmObj => ({ label: fmObj.label, count: missFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] }))
-        .filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        
-        document.getElementById('team-pts-share').innerHTML = Utils.genPieChart(ptsFmArr, totalPts);
-        document.getElementById('team-miss-share').innerHTML = Utils.genPieChart(missFmArr, totalMisses);
-        
-        const ptsCodeArr = Object.keys(ptsCode)
-            .map(c => ({ label: Utils.codeLabel(c), count: ptsCode[c] }))
-            .sort((a,b)=>b.count-a.count)
-            .map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-            
-        const missCodeArr = Object.keys(missCode)
-            .map(c => ({ label: Utils.codeLabel(c), count: missCode[c] }))
-            .sort((a,b)=>b.count-a.count)
-            .map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-            
-        document.getElementById('team-pts-code-share').innerHTML = Utils.genPieChart(ptsCodeArr, totalPts);
-        document.getElementById('team-miss-code-share').innerHTML = Utils.genPieChart(missCodeArr, totalMisses);
-        
-        document.getElementById('team-pts-cross-share').innerHTML = Utils.genCrossRankHtml(ptsCross, totalPts, 'bg-blue-500', 'text-blue-600');
-        document.getElementById('team-miss-cross-share').innerHTML = Utils.genCrossRankHtml(missCross, totalMisses, 'bg-red-500', 'text-red-600');
-        
-        const pairs = {};
-        statsMatches.forEach(m => {
-            const key = m.type === 'singles' ? m.p1 : [m.p1, m.p2].sort().join('・');
-            if(!pairs[key]) pairs[key] = { w:0, t:0 };
-            pairs[key].t++;
-            if(m.winner===1) pairs[key].w++;
-        });
-        
-        const rankHtml = Object.keys(pairs).map(k => ({k, wr: pairs[k].w/pairs[k].t, t: pairs[k].t, w: pairs[k].w}))
-            .filter(p => p.t > 0)
-            .sort((a,b) => b.wr - a.wr || b.t - a.t)
-            .map((p, idx) => `
-                <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-black text-slate-400 w-4">${idx+1}.</span>
-                        <span class="text-sm font-black text-slate-700">${p.k}</span>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-xs font-black ${p.wr >= 0.5 ? 'text-blue-600' : 'text-red-500'}">${(p.wr*100).toFixed(1)}%</span>
-                        <span class="text-[10px] text-slate-400 ml-1">(${p.w}勝${p.t-p.w}敗/${p.t}試合)</span>
-                    </div>
-                </div>
-            `).join('') || '<p class="text-xs text-slate-400">データなし</p>';
-        document.getElementById('pair-list').innerHTML = rankHtml;
-        
-        const schools = {};
-        statsMatches.forEach(m => {
-            if(!m.opp) return;
-            if(!schools[m.opp]) schools[m.opp] = { w:0, t:0 };
-            schools[m.opp].t++;
-            if(m.winner===1) schools[m.opp].w++;
-        });
-        
-        const schoolRankHtml = Object.keys(schools).map(k => ({k, wr: schools[k].w/schools[k].t, t: schools[k].t, w: schools[k].w}))
-            .sort((a,b) => b.wr - a.wr || b.t - a.t)
-            .map((p, idx) => `
-                <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-black text-slate-400 w-4">${idx+1}.</span>
-                        <span class="text-sm font-black text-slate-700">${p.k}</span>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-xs font-black ${p.wr >= 0.5 ? 'text-blue-600' : 'text-red-500'}">${(p.wr*100).toFixed(1)}%</span>
-                        <span class="text-[10px] text-slate-400 ml-1">(${p.w}勝${p.t-p.w}敗/${p.t}試合)</span>
-                    </div>
-                </div>
-            `).join('') || '<p class="text-xs text-slate-400">データなし</p>';
-        document.getElementById('school-list').innerHTML = schoolRankHtml;
-    },
-    
-    // --- 個人（自チーム）分析 ---
-    renderPlayerSelect: function() {
-        const sel = document.getElementById('sel-player');
-        const current = sel.value;
-        const players = Array.from(new Set(State.matches.flatMap(m => {
-            if (m.t === '練習試合（対内戦）') {
-                return [m.p1, m.p2, m.opp_p1, m.opp_p2].filter(Boolean);
-            }
-            return [m.p1, m.p2].filter(Boolean);
-        }))).sort();
-        
-        sel.innerHTML = '<option value="">-- 選択 --</option>';
-        players.forEach(p => sel.innerHTML += `<option value="${p}">${p}</option>`);
-        if (players.includes(current)) sel.value = current;
-        UI.updatePlayerMatchSelect();
-    },
-    updatePlayerMatchSelect: function() {
-        const selP = document.getElementById('sel-player').value;
-        const selM = document.getElementById('sel-player-match');
-        if(!selP) {
-            selM.innerHTML = '<option value="ALL">全ての試合</option>';
-            selM.disabled = true;
-            UI.renderPlayerStats();
-            return;
-        }
-        selM.disabled = false;
-        const currentM = selM.value;
-        const pm = State.matches.filter(m => m.p1 === selP || m.p2 === selP || m.opp_p1 === selP || m.opp_p2 === selP);
-        
-        let html = '<option value="ALL">全ての試合</option>';
-        pm.forEach(m => {
-            const dateText = m.date ? m.date.replace(/-/g, '/') : '';
-            html += `<option value="${m.id}">${dateText} ${m.t||'名称未設定'} (vs ${m.opp})</option>`;
-        });
-        selM.innerHTML = html;
-        if(pm.find(m => m.id === currentM)) selM.value = currentM;
-        else selM.value = 'ALL';
-        
-        UI.renderPlayerStats();
-    },
-    renderPlayerStats: function() {
-        const selP = document.getElementById('sel-player').value;
-        const selM = document.getElementById('sel-player-match').value;
-        const container = document.getElementById('player-stats');
-        const actionContainer = document.getElementById('player-match-action');
-        
-        if (!selP) { 
-            container.classList.add('hidden'); 
-            if(actionContainer) actionContainer.classList.add('hidden');
-            return; 
-        }
-        
-        if (selM !== 'ALL' && actionContainer) {
-            actionContainer.classList.remove('hidden');
-        } else if (actionContainer) {
-            actionContainer.classList.add('hidden');
-        }
-        
-        let pm = State.matches.filter(m => m.p1 === selP || m.p2 === selP || m.opp_p1 === selP || m.opp_p2 === selP);
-        if (selM !== 'ALL') pm = pm.filter(m => m.id === selM);
-        
-        let w = 0, srvTot = 0, s1in = 0, s2in = 0, df = 0, totalPts = 0, totalMisses = 0;
-        let ptsFm = { cross_left:0, straight:0, cross_right:0, none:0 };
-        let missFm = { cross_left:0, straight:0, cross_right:0, none:0 };
-        let ptsCode = {};
-        let missCode = {};
-        let ptsCross = {};
-        let missCross = {};
-        let extOpp = {};
-        let intOpp = {};
-        
-        pm.forEach(m => {
-            const isUs = (m.p1 === selP || m.p2 === selP);
-            const isWin = (isUs && m.winner === 1) || (!isUs && m.winner === 2);
-            if(isWin) w++;
-            
-            let opponents = [];
-            if (isUs) {
-                if (m.t !== '練習試合（対内戦）') {
-                    if (m.opp_p1) opponents.push(`${m.opp_p1} (${m.opp})`);
-                    if (m.opp_p2) opponents.push(`${m.opp_p2} (${m.opp})`);
-                } else {
-                    if (m.opp_p1) opponents.push(m.opp_p1);
-                    if (m.opp_p2) opponents.push(m.opp_p2);
-                }
-            } else {
-                if (m.p1) opponents.push(m.p1);
-                if (m.p2) opponents.push(m.p2);
-            }
-            
-            if (m.t !== '練習試合（対内戦）') {
-                opponents.forEach(o => {
-                    if (!extOpp[o]) extOpp[o] = { w: 0, t: 0 };
-                    extOpp[o].t++;
-                    if (isWin) extOpp[o].w++;
-                });
-            } else {
-                opponents.forEach(o => {
-                    if (!intOpp[o]) intOpp[o] = { w: 0, t: 0 };
-                    intOpp[o].t++;
-                    if (isWin) intOpp[o].w++;
-                });
-            }
-            
-            if(m.pts) m.pts.forEach(p => {
-                const isServing = isUs ? p.isOurServe : !p.isOurServe;
-                if(isServing && p.hitter === selP) { 
-                    srvTot++; 
-                    if(p.serveStatus===1) s1in++; 
-                    if(p.serveStatus===2) { s2in++; if(p.code==='W') df++; } 
-                }
-                const fm = p.formation || 'none';
-                const scoredPoint = isUs ? (p.winnerSide === 1) : (p.winnerSide === 2);
-                
-                if(scoredPoint && p.hitter === selP) { 
-                    totalPts++; 
-                    ptsFm[fm] = (ptsFm[fm] || 0) + 1;
-                    ptsCode[p.code] = (ptsCode[p.code] || 0) + 1;
-                    const crossKey = `${fm}|${p.code}`;
-                    ptsCross[crossKey] = (ptsCross[crossKey] || 0) + 1;
-                }
-                
-                const lostPoint = isUs ? (p.winnerSide === 2) : (p.winnerSide === 1);
-                if(lostPoint && p.hitter === selP) { 
-                    totalMisses++; 
-                    missFm[fm] = (missFm[fm] || 0) + 1;
-                    missCode[p.code] = (missCode[p.code] || 0) + 1;
-                    const crossKey = `${fm}|${p.code}`;
-                    missCross[crossKey] = (missCross[crossKey] || 0) + 1;
-                }
-            });
-        });
-        
-        const sHit = srvTot + s2in; const sIn = s1in + (s2in - df);
-        const wr = pm.length ? (w/pm.length*100).toFixed(1) : 0;
-        const sT = sHit ? (sIn/sHit*100).toFixed(1) : 0;
-        const s1 = srvTot ? (s1in/srvTot*100).toFixed(1) : 0;
-        const s2 = s2in ? ((s2in-df)/s2in*100).toFixed(1) : 0;
-        
-        const genRankHtml = (oppObj) => {
-            return Object.keys(oppObj).map(k => ({ k, wr: oppObj[k].w / oppObj[k].t, t: oppObj[k].t, w: oppObj[k].w }))
-                .sort((a,b) => b.wr - a.wr || b.t - a.t)
-                .map((p, idx) => `
-                    <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="text-xs font-black text-slate-400 w-4">${idx+1}.</span>
-                            <span class="text-sm font-black text-slate-700 truncate">${p.k}</span>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="text-xs font-black ${p.wr >= 0.5 ? 'text-blue-600' : 'text-red-500'}">${(p.wr*100).toFixed(1)}%</span>
-                            <span class="text-[10px] text-slate-400 ml-1">(${p.w}勝${p.t-p.w}敗/${p.t}試合)</span>
-                        </div>
-                    </div>
-                `).join('') || '<p class="text-xs text-slate-400">データなし</p>';
-        };
-        
-        container.innerHTML = `
-            <div class="grid grid-cols-2 gap-3">
-                <div class="bg-blue-600 text-white p-4 rounded-2xl shadow-lg stat-card"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">試合勝率</span>🏆</div><p class="text-3xl font-black">${wr}%</p></div>
-                <div class="bg-emerald-600 text-white p-4 rounded-2xl shadow-lg stat-card"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">サーブ成功率</span>🎯</div><p class="text-3xl font-black">${sT}%</p></div>
-                <div class="bg-indigo-600 text-white p-4 rounded-2xl shadow-lg stat-card"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">1stサーブ</span>⚡</div><p class="text-3xl font-black">${s1}%</p></div>
-                <div class="bg-teal-600 text-white p-4 rounded-2xl shadow-lg stat-card"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">2ndサーブ</span>✔️</div><p class="text-3xl font-black">${s2}%</p></div>
-            </div>
-            <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
-                <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                    個人の戦術傾向
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-                        <h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">📈 展開別 得点シェア</h4>
-                        <div id="player-pts-share"></div>
-                    </div>
-                    <div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-                        <h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">⚠️ 展開別 ミスシェア</h4>
-                        <div id="player-miss-share"></div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-                        <h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">🎯 種類別 得点シェア</h4>
-                        <div id="player-pts-code-share"></div>
-                    </div>
-                    <div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-                        <h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">🚨 種類別 ミスシェア</h4>
-                        <div id="player-miss-code-share"></div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div>
-                        <h4 class="text-[10px] font-black text-blue-600 mb-2 uppercase tracking-wider flex items-center gap-1">⚔️ 展開 × 種類別 得点ランキング</h4>
-                        <div id="player-pts-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-                    </div>
-                    <div>
-                        <h4 class="text-[10px] font-black text-red-600 mb-2 uppercase tracking-wider flex items-center gap-1">💥 展開 × 種類別 ミスランキング</h4>
-                        <div id="player-miss-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                <div class="bg-white p-5 rounded-3xl border shadow-sm">
-                    <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">⚔️ 相手選手 相性ランキング（対外戦）</h3>
-                    <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${genRankHtml(extOpp)}</div>
-                </div>
-                <div class="bg-white p-5 rounded-3xl border shadow-sm">
-                    <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">🤝 相手選手 相性ランキング（部内戦）</h3>
-                    <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${genRankHtml(intOpp)}</div>
-                </div>
-            </div>
-        `;
-        
-        container.classList.remove('hidden');
-        
-        const ptsFmArr = [ { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' }, { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' } ].map(fmObj => ({ label: fmObj.label, count: ptsFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] })).filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        const missFmArr = [ { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' }, { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' } ].map(fmObj => ({ label: fmObj.label, count: missFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] })).filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        
-        document.getElementById('player-pts-share').innerHTML = Utils.genPieChart(ptsFmArr, totalPts);
-        document.getElementById('player-miss-share').innerHTML = Utils.genPieChart(missFmArr, totalMisses);
-        
-        const ptsCodeArr = Object.keys(ptsCode).map(c => ({ label: Utils.codeLabel(c), count: ptsCode[c] })).sort((a,b)=>b.count-a.count).map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-        const missCodeArr = Object.keys(missCode).map(c => ({ label: Utils.codeLabel(c), count: missCode[c] })).sort((a,b)=>b.count-a.count).map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-        
-        document.getElementById('player-pts-code-share').innerHTML = Utils.genPieChart(ptsCodeArr, totalPts);
-        document.getElementById('player-miss-code-share').innerHTML = Utils.genPieChart(missCodeArr, totalMisses);
-        
-        document.getElementById('player-pts-cross-share').innerHTML = Utils.genCrossRankHtml(ptsCross, totalPts, 'bg-blue-500', 'text-blue-600');
-        document.getElementById('player-miss-cross-share').innerHTML = Utils.genCrossRankHtml(missCross, totalMisses, 'bg-red-500', 'text-red-600');
-    },
-
-    // --- 対戦相手（スカウティング）分析 ---
-    renderOpponentSelect: function() {
-        const sel = document.getElementById('sel-opponent');
-        const current = sel.value;
-        const externalMatches = State.matches.filter(m => m.t !== '練習試合（対内戦）');
-        const opponentMap = new Map();
-        
-        externalMatches.forEach(m => {
-            if (m.opp_p1) opponentMap.set(`${m.opp_p1} (${m.opp})`, m.opp_p1);
-            if (m.opp_p2) opponentMap.set(`${m.opp_p2} (${m.opp})`, m.opp_p2);
-        });
-        
-        const players = Array.from(opponentMap.keys()).sort();
-        sel.innerHTML = '<option value="">-- 選択 --</option>';
-        players.forEach(p => sel.innerHTML += `<option value="${p}">${p}</option>`);
-        if (players.includes(current)) sel.value = current;
-        UI.updateOpponentMatchSelect();
-    },
-    updateOpponentMatchSelect: function() {
-        const selP = document.getElementById('sel-opponent').value; 
-        const selM = document.getElementById('sel-opponent-match');
-        if(!selP) {
-            selM.innerHTML = '<option value="ALL">全ての試合</option>';
-            selM.disabled = true;
-            UI.renderOpponentStats();
-            return;
-        }
-        
-        selM.disabled = false;
-        const currentM = selM.value;
-        const playerName = selP.split(' (')[0];
-        const pm = State.matches.filter(m => m.t !== '練習試合（対内戦）' && (m.opp_p1 === playerName || m.opp_p2 === playerName));
-        
-        let html = '<option value="ALL">全ての試合</option>';
-        pm.forEach(m => {
-            const dateText = m.date ? m.date.replace(/-/g, '/') : '';
-            html += `<option value="${m.id}">${dateText} ${m.t||'名称未設定'} (vs ${m.p1}${m.p2 ? ' / '+m.p2 : ''})</option>`;
-        });
-        selM.innerHTML = html;
-        if(pm.find(m => m.id === currentM)) selM.value = currentM;
-        else selM.value = 'ALL';
-        
-        UI.renderOpponentStats();
-    },
-    renderOpponentStats: function() {
-        const selP = document.getElementById('sel-opponent').value;
-        const selM = document.getElementById('sel-opponent-match').value;
-        const container = document.getElementById('opponent-stats');
-        const actionContainer = document.getElementById('opponent-match-action');
-        
-        if (!selP) { 
-            container.classList.add('hidden'); 
-            if(actionContainer) actionContainer.classList.add('hidden');
-            return; 
-        }
-        
-        if (selM !== 'ALL' && actionContainer) {
-            actionContainer.classList.remove('hidden');
-        } else if (actionContainer) {
-            actionContainer.classList.add('hidden');
-        }
-        
-        const playerName = selP.split(' (')[0];
-        let pm = State.matches.filter(m => m.t !== '練習試合（対内戦）' && (m.opp_p1 === playerName || m.opp_p2 === playerName));
-        if (selM !== 'ALL') pm = pm.filter(m => m.id === selM);
-        
-        let totalPts = 0, totalMisses = 0;
-        let ptsFm = { cross_left:0, straight:0, cross_right:0, none:0 };
-        let missFm = { cross_left:0, straight:0, cross_right:0, none:0 };
-        let ptsCode = {};
-        let missCode = {};
-        let ptsCross = {};
-        let missCross = {};
-        
-        pm.forEach(m => {
-            if(m.pts) m.pts.forEach(p => {
-                const fm = p.formation || 'none';
-                if(p.winnerSide === 2 && p.hitter === playerName) { 
-                    totalPts++; 
-                    ptsFm[fm] = (ptsFm[fm] || 0) + 1;
-                    ptsCode[p.code] = (ptsCode[p.code] || 0) + 1;
-                    const crossKey = `${fm}|${p.code}`;
-                    ptsCross[crossKey] = (ptsCross[crossKey] || 0) + 1;
-                }
-                
-                if(p.winnerSide === 1 && p.hitter === playerName) { 
-                    totalMisses++; 
-                    missFm[fm] = (missFm[fm] || 0) + 1;
-                    missCode[p.code] = (missCode[p.code] || 0) + 1;
-                    const crossKey = `${fm}|${p.code}`;
-                    missCross[crossKey] = (missCross[crossKey] || 0) + 1;
-                }
-            });
-        });
-        
-        container.innerHTML = `
-            <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
-                <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                    相手選手の戦術傾向
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-                        <h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">📈 展開別 得点シェア</h4>
-                        <div id="opp-pts-share"></div>
-                    </div>
-                    <div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-                        <h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">⚠️ 展開別 ミスシェア</h4>
-                        <div id="opp-miss-share"></div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50">
-                        <h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">🎯 種類別 得点シェア</h4>
-                        <div id="opp-pts-code-share"></div>
-                    </div>
-                    <div class="bg-red-50/50 p-3 rounded-xl border border-red-50">
-                        <h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">🚨 種類別 ミスシェア</h4>
-                        <div id="opp-miss-code-share"></div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
-                    <div>
-                        <h4 class="text-[10px] font-black text-blue-600 mb-2 uppercase tracking-wider flex items-center gap-1">⚔️ 展開 × 種類別 得点ランキング</h4>
-                        <div id="opp-pts-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-                    </div>
-                    <div>
-                        <h4 class="text-[10px] font-black text-red-600 mb-2 uppercase tracking-wider flex items-center gap-1">💥 展開 × 種類別 ミスランキング</h4>
-                        <div id="opp-miss-cross-share" class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar"></div>
-                    </div>
-                </div>
-            </div>
-        `;
-        container.classList.remove('hidden');
-        
-        const ptsFmArr = [ { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' }, { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' } ].map(fmObj => ({ label: fmObj.label, count: ptsFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] })).filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        const missFmArr = [ { id: 'cross_left', label: '正クロス' }, { id: 'straight', label: 'ストレート' }, { id: 'cross_right', label: '逆クロス' }, { id: 'none', label: '展開なし' } ].map(fmObj => ({ label: fmObj.label, count: missFm[fmObj.id] || 0, color: COLORS.fm[fmObj.id] })).filter(d => d.count > 0).sort((a,b) => b.count - a.count);
-        
-        document.getElementById('opp-pts-share').innerHTML = Utils.genPieChart(ptsFmArr, totalPts);
-        document.getElementById('opp-miss-share').innerHTML = Utils.genPieChart(missFmArr, totalMisses);
-        
-        const ptsCodeArr = Object.keys(ptsCode).map(c => ({ label: Utils.codeLabel(c), count: ptsCode[c] })).sort((a,b)=>b.count-a.count).map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-        const missCodeArr = Object.keys(missCode).map(c => ({ label: Utils.codeLabel(c), count: missCode[c] })).sort((a,b)=>b.count-a.count).map((d, i) => ({...d, color: COLORS.palette[i % COLORS.palette.length]}));
-        
-        document.getElementById('opp-pts-code-share').innerHTML = Utils.genPieChart(ptsCodeArr, totalPts);
-        document.getElementById('opp-miss-code-share').innerHTML = Utils.genPieChart(missCodeArr, totalMisses);
-        
-        document.getElementById('opp-pts-cross-share').innerHTML = Utils.genCrossRankHtml(ptsCross, totalPts, 'bg-blue-500', 'text-blue-600');
-        document.getElementById('opp-miss-cross-share').innerHTML = Utils.genCrossRankHtml(missCross, totalMisses, 'bg-red-500', 'text-red-600');
-    }
-};
-
-// --- App Control ---
+// =====================================================================
+// App Control
+// =====================================================================
 const App = {
-    init: async () => {
-        UI.initDropdowns();
-        UI.initPointsButtons();
-        
-        document.getElementById('in-date').value = new Date().toISOString().split('T')[0];
+  init() {
+    UI.initDropdowns();
+    UI.initPointsButtons();
+    $('in-date').value = todayLocal();
+    Events.bind();
+    App.restoreDraft();
 
-        onAuthStateChanged(auth, user => {
-            if (user) {
-                State.user = user;
-                document.getElementById('uid-display').textContent = `ID: ${user.uid.substring(0,6)}`;
-                App.loadData();
-            }
-        });
+    const loading = $('loading-screen');
+    loading.classList.add('opacity-0');
+    setTimeout(() => loading.classList.add('hidden'), 300);
 
-        try {
-            if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken);
-            else await signInAnonymously(auth);
-        } catch(e) {
-            console.error("Auth error:", e);
-            document.getElementById('error-box').classList.remove('hidden');
-            document.getElementById('error-box').innerHTML += '【認証エラー】' + e.message;
-        }
+    // 認証状態の監視は1か所だけ
+    onAuthStateChanged(auth, user => { App.authResolved = true; App.onUserChanged(user); });
+    // 通信不良などで認証確認が終わらない場合でも、ログイン操作ができるようにする
+    setTimeout(() => {
+      if (!App.authResolved) App.showAuth('login', 'ログイン状態を確認できませんでした。\n電波状況を確認してログインしてください。');
+    }, 8000);
+    // リダイレクト方式でログインした場合の結果（エラー時のみ表示）
+    getRedirectResult(auth).catch(e => App.showAuth('login', App.authErrorMessage(e)));
+  },
 
-        Events.bind();
-        document.getElementById('loading-screen').classList.add('opacity-0');
-        setTimeout(() => document.getElementById('loading-screen').classList.add('hidden'), 300);
-    },
-    loadData: () => {
-        if(!State.user) return;
-        const ref = collection(db, 'artifacts', safeAppId, 'public', 'data', 'matches');
-        onSnapshot(ref, snap => {
-            State.matches = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a,b) => {
-                const da = a.date || a.createdAt || '';
-                const db = b.date || b.createdAt || '';
-                return db.localeCompare(da);
-            });
-            if (State.view === 'team') UI.renderTeam();
-            if (State.view === 'player') UI.renderPlayerSelect();
-            if (State.view === 'opponent') UI.renderOpponentSelect();
-        }, err => {
-            console.error("Load error", err);
-        });
-    },
-    saveMatch: async () => {
-        if (!State.user) return;
-        const m = {
-            uid: State.user.uid,
-            createdAt: new Date().toISOString(),
-            type: State.type, gc: State.gc, date: State.date, t: State.t,
-            p1: State.p1, p1_grade: State.p1_grade, p2: State.p2, p2_grade: State.p2_grade,
-            opp: State.opp, opp_p1: State.opp_p1, opp_p1_grade: State.opp_p1_grade, opp_p2: State.opp_p2, opp_p2_grade: State.opp_p2_grade,
-            pts: State.pts,
-            finalScore: State.sc,
-            winner: State.sc.g1 > State.sc.g2 ? 1 : 2
-        };
-        try {
-            await addDoc(collection(db, 'artifacts', safeAppId, 'public', 'data', 'matches'), m);
-            alert("保存しました。");
-            UI.resetToMeta();
-            UI.switchNav('team');
-        } catch(e) {
-            console.error("Save Error", e);
-            alert("保存に失敗しました");
-        }
+  // ---------- 認証（Googleログイン＋部員名簿チェック） ----------
+  // mode: checking | login | register | pending | denied | ok
+  showAuth(mode, message) {
+    const defaults = {
+      checking: 'ログイン状態を確認しています...',
+      login: '部員専用のアプリです。\nGoogleアカウントでログインしてください。\n（初めての方はログイン後に部員登録を申請できます）',
+      register: '初めてのログインです。\n部員登録を申請してください。管理者の承認後に利用できます。',
+      denied: ''
+    };
+    $('auth-screen').classList.toggle('hidden', mode === 'ok');
+    $('auth-message').textContent = message || defaults[mode] || '';
+    $('btn-login').classList.toggle('hidden', mode !== 'login');
+    $('register-form').classList.toggle('hidden', mode !== 'register');
+    $('btn-cancel-application').classList.toggle('hidden', mode !== 'pending');
+    $('btn-switch-account').classList.toggle('hidden', !['register', 'pending', 'denied'].includes(mode));
+    $('btn-logout').classList.toggle('hidden', mode !== 'ok');
+  },
+
+  authErrorMessage(e) {
+    const code = e?.code || '';
+    const map = {
+      'auth/unauthorized-domain': 'このURLはログインが許可されていません。\n管理者に連絡してください（Firebase の承認済みドメインに未登録）。',
+      'auth/network-request-failed': '通信エラーです。電波状況を確認してもう一度お試しください。',
+      'auth/operation-not-allowed': 'Googleログインが有効になっていません。管理者に連絡してください。',
+      'auth/user-disabled': 'このアカウントは無効化されています。'
+    };
+    return map[code] || `ログインに失敗しました（${code || e?.message || '不明なエラー'}）`;
+  },
+
+  // LINE・Instagram などのアプリ内ブラウザでは Google がログインを拒否する
+  isInAppBrowser: () => /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent),
+
+  async login() {
+    if (App.isInAppBrowser()) {
+      App.showAuth('login', 'LINE などのアプリ内ブラウザでは Google ログインができません。\n右上のメニューから「Safari / Chrome で開く」を選んでください。');
+      return;
     }
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+        await signInWithRedirect(auth, provider);  // ポップアップが使えない環境は画面遷移方式で
+      } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+        console.error('[AUTH]', e);
+        App.showAuth('login', App.authErrorMessage(e));
+      }
+    }
+  },
+
+  async logout() {
+    const recording = !$('step-rec').classList.contains('hidden') || !$('step-sum').classList.contains('hidden');
+    const msg = recording
+      ? 'ログアウトしますか？\n（記録途中の試合はこの端末に一時保存され、次回ログイン時に再開できます）'
+      : 'ログアウトしますか？';
+    if (!confirm(msg)) return;
+    await signOut(auth);
+  },
+
+  stopData() {
+    if (State.unsubMatches) { State.unsubMatches(); State.unsubMatches = null; }
+    if (State.unsubMembers) { State.unsubMembers(); State.unsubMembers = null; }
+    State.matches = [];
+    State.members = [];
+    State.role = null;
+    $('nav-members').classList.add('hidden');
+    $('user-display').textContent = '';
+    if (State.view === 'members') UI.switchNav('input');
+    UI.refreshPlayerOptions();
+    UI.renderCurrentView();
+  },
+
+  myEmail: () => (State.user?.email || '').toLowerCase(),
+
+  onUserChanged(user) {
+    if (State.unsubMe) { State.unsubMe(); State.unsubMe = null; }
+    State.user = user;
+    State.me = null;
+    App.stopData();
+    if (!user) { App.showAuth('login'); return; }
+
+    App.showAuth('checking', '部員登録を確認しています...');
+    const email = App.myEmail();
+    // 自分の登録を監視：承認・権限変更・削除が即座に画面へ反映される
+    State.unsubMe = onSnapshot(doc(db, 'members', email), snap => {
+      if (auth.currentUser !== user) return;
+      App.applyMe(snap.exists() ? snap.data() : null);
+    }, err => {
+      console.warn('[AUTH] 部員登録の確認に失敗', err.code);
+      App.showAuth('denied', `部員登録を確認できませんでした（${err.code}）。\n再読み込みしてください。`);
+    });
+  },
+
+  applyMe(me) {
+    State.me = me;
+    const email = App.myEmail();
+    if (!me) {
+      App.stopData();
+      $('reg-email').textContent = email;
+      if (!$('reg-name').value) $('reg-name').value = Members.normalizeName(State.user.displayName || '');
+      $('reg-enroll').innerHTML = Members.enrollOptions(Number($('reg-enroll').value) || Members.currentNendo());
+      App.showAuth('register');
+      return;
+    }
+    const status = Members.statusOf(me);
+    if (status === 'pending') {
+      App.stopData();
+      App.showAuth('pending',
+        `${me.name}（${Members.gradeLabel(Members.gradeOf(me))}）\n${email}\n\n登録申請を受け付けました。\n管理者が承認すると、自動的に利用できるようになります。`);
+      return;
+    }
+    if (status !== 'approved') {
+      App.stopData();
+      App.showAuth('denied', `${email}\nは現在利用できません。管理者に確認してください。`);
+      return;
+    }
+    const wasAdmin = State.role === 'admin';
+    State.role = me.role === 'admin' ? 'admin' : 'member';
+    $('user-display').textContent = `${me.name || State.user.displayName || email}${State.role === 'admin' ? '（管理者）' : ''}`;
+    $('nav-members').classList.toggle('hidden', State.role !== 'admin');
+    if (wasAdmin && State.role !== 'admin' && State.view === 'members') UI.switchNav('input');
+    App.showAuth('ok');
+    App.subscribeMatches();
+    App.subscribeMembers();
+    UI.renderCurrentView();
+  },
+
+  // ---------- 部員登録（本人） ----------
+  async register(e) {
+    e.preventDefault();
+    const name = Members.normalizeName($('reg-name').value);
+    const enrollYear = Number($('reg-enroll').value);
+    const kind = $('reg-kind').value === 'staff' ? 'staff' : 'player';
+    if (!name) { alert('氏名を入力してください'); return; }
+    if (!name.includes(' ') && !confirm(`「${name}」\n姓と名の間にスペースがありません。このまま申請しますか？`)) return;
+    if (!enrollYear) { alert('入学年度を選択してください'); return; }
+    const btn = $('btn-register');
+    btn.disabled = true;
+    try {
+      await setDoc(doc(db, 'members', App.myEmail()), {
+        name, enrollYear, kind, status: 'pending', role: 'member',
+        uid: State.user.uid, createdAt: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error('[MEMBERS] 申請エラー', err);
+      alert('申請に失敗しました（' + (err.code || err.message) + '）');
+    } finally {
+      btn.disabled = false;
+    }
+  },
+
+  async cancelApplication() {
+    if (!confirm('申請を取り消して、入力し直しますか？')) return;
+    try { await deleteDoc(doc(db, 'members', App.myEmail())); }
+    catch (err) { alert('取り消しに失敗しました（' + (err.code || err.message) + '）'); }
+  },
+
+  // ---------- 部員一覧の購読と管理（管理者） ----------
+  subscribeMembers() {
+    if (State.unsubMembers) return;
+    State.unsubMembers = onSnapshot(collection(db, 'members'), snap => {
+      State.members = snap.docs.map(d => ({ email: d.id, ...d.data() }));
+      UI.refreshPlayerOptions();
+      UI.updateMembersBadge();
+      if (State.view === 'members') UI.renderMembers();
+    }, err => {
+      console.error('[MEMBERS] 読み込みエラー', err);
+      showError('【部員一覧の読み込みエラー】' + (err.code || err.message));
+      State.unsubMembers = null;
+    });
+  },
+
+  async approveMember(email) {
+    const m = State.members.find(x => x.email === email);
+    if (!m || !confirm(`${m.name}（${email}）の登録を承認しますか？`)) return;
+    try {
+      await updateDoc(doc(db, 'members', email), {
+        status: 'approved', approvedBy: App.myEmail(), approvedAt: new Date().toISOString()
+      });
+    } catch (err) { alert('承認に失敗しました（' + (err.code || err.message) + '）'); }
+  },
+
+  async rejectMember(email) {
+    const m = State.members.find(x => x.email === email);
+    if (!m || !confirm(`${m.name}（${email}）の申請を却下しますか？\n（申請は削除され、本人は再申請できます）`)) return;
+    try { await deleteDoc(doc(db, 'members', email)); }
+    catch (err) { alert('却下に失敗しました（' + (err.code || err.message) + '）'); }
+  },
+
+  async saveMemberEdit() {
+    const email = State.editingMember;
+    const m = State.members.find(x => x.email === email);
+    if (!m) return;
+    const name = Members.normalizeName($('edit-name').value);
+    const enrollYear = $('edit-enroll').value ? Number($('edit-enroll').value) : null;
+    const kind = $('edit-kind').value === 'staff' ? 'staff' : 'player';
+    const role = $('edit-role').value === 'admin' ? 'admin' : 'member';
+    if (!name) { alert('氏名を入力してください'); return; }
+    if (email === App.myEmail() && role !== 'admin') { alert('自分自身の管理者権限は外せません（他の管理者に依頼してください）'); return; }
+    if (m.name && name !== m.name && !confirm(`氏名を「${m.name}」から「${name}」に変更します。\n旧氏名で記録された過去の試合は、別人として集計されます。よろしいですか？`)) return;
+    try {
+      await updateDoc(doc(db, 'members', email), { name, enrollYear, kind, role });
+      $('modal-member-edit').classList.add('hidden');
+    } catch (err) { alert('保存に失敗しました（' + (err.code || err.message) + '）'); }
+  },
+
+  async deleteMember() {
+    const email = State.editingMember;
+    if (email === App.myEmail()) { alert('自分自身の登録は削除できません'); return; }
+    if (!confirm(`${email}\nの部員登録を削除しますか？\n（この人はアプリを利用できなくなります。試合データは残ります）`)) return;
+    try {
+      await deleteDoc(doc(db, 'members', email));
+      $('modal-member-edit').classList.add('hidden');
+    } catch (err) { alert('削除に失敗しました（' + (err.code || err.message) + '）'); }
+  },
+
+  // 削除できるのは管理者、または試合を登録した本人
+  canDelete(m) {
+    return !!(m && State.user && (State.role === 'admin' || m.uid === State.user.uid));
+  },
+
+  // データ購読は1本だけ（多重登録すると読み取り回数と再描画が重複する）
+  subscribeMatches() {
+    if (State.unsubMatches) return;
+    State.unsubMatches = onSnapshot(matchesCol(), snap => {
+      State.matches = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) =>
+          (b.date || b.createdAt || '').localeCompare(a.date || a.createdAt || '') ||
+          (b.createdAt || '').localeCompare(a.createdAt || ''));
+      UI.renderCurrentView();
+    }, err => {
+      console.error('[DB] 読み込みエラー', err);
+      showError(err.code === 'permission-denied'
+        ? '【読み込みエラー】データを閲覧する権限がありません。管理者に部員登録を確認してください。'
+        : '【読み込みエラー】' + (err.code || err.message));
+      State.unsubMatches = null;
+    });
+  },
+
+  restoreDraft() {
+    const d = Draft.load();
+    if (!d) return;
+    const summary = `${d.date || ''} ${d.t || ''}\n${Utils.usNames(d)} vs ${Utils.oppDisplay(d)}\nゲーム ${d.sc.g1}-${d.sc.g2} / ポイント ${d.sc.p1}-${d.sc.p2}`;
+    if (!confirm(`記録途中の試合が残っています。\n\n${summary}\n\n続きから再開しますか？`)) {
+      if (confirm('この記録を破棄しますか？（取り消せません）')) { Draft.clear(); return; }
+    }
+    Object.assign(State, initialServeState());
+    MATCH_FIELDS.forEach(k => { if (k in d) State[k] = d[k]; });
+    State.his = Array.isArray(State.his) ? State.his.filter(h => h && h.sc) : [];
+    State.st = null; State.fm = null;
+    UI.updateType();
+    UI.updateGC();
+    if (d.step === 'sum') UI.showSummary();
+    else { UI.showStep('rec'); UI.updateScoreBoard(); }
+  },
+
+  readMeta() {
+    const v = (id) => $(id).value.trim();
+    const doubles = State.type === 'doubles';
+    const internal = v('in-t') === INTERNAL_MATCH;
+    const sfx = internal ? '-internal' : '';
+    Object.assign(State, {
+      date: v('in-date'), t: v('in-t'),
+      p1: v('in-p1'), p1_grade: v('in-p1-grade'),
+      p2: doubles ? v('in-p2') : '', p2_grade: doubles ? v('in-p2-grade') : '',
+      opp: internal ? '自チーム（部内戦）' : (v('in-opp') || '不明'),
+      opp_p1: v('in-opp-p1' + sfx), opp_p1_grade: v('in-opp-p1-grade' + sfx),
+      opp_p2: doubles ? v('in-opp-p2' + sfx) : '', opp_p2_grade: doubles ? v('in-opp-p2-grade' + sfx) : ''
+    });
+    return internal;
+  },
+
+  validateMeta(internal) {
+    const doubles = State.type === 'doubles';
+    if (!State.date) return '試合日を入力してください';
+    if (!State.p1) return '自チームの選手を選択してください';
+    if (doubles && !State.p2) return '自チームの選手2を選択してください';
+    if (doubles && State.p1 === State.p2) return '自チームの選手1と選手2が同じです';
+    if (internal) {
+      if (!State.opp_p1 || (doubles && !State.opp_p2)) return '対内戦の相手選手を選択してください';
+      const all = [State.p1, State.p2, State.opp_p1, State.opp_p2].filter(Boolean);
+      if (new Set(all).size !== all.length) return '同じ選手が重複して選択されています';
+    } else if (doubles && State.opp_p1 && State.opp_p1 === State.opp_p2) {
+      return '相手選手1と選手2が同じ名前です';
+    }
+    return null;
+  },
+
+  startMatch() {
+    const internal = App.readMeta();
+    const err = App.validateMeta(internal);
+    if (err) { alert(err); return; }
+    Object.assign(State, { sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, pts: [], his: [], st: null, fm: null, isUsSrv: true, ...initialServeState() });
+    UI.showStep('rec');
+    UI.updateScoreBoard();
+    Draft.save('rec');
+  },
+
+  teamNames(team) {
+    return team === 'us'
+      ? [State.p1, State.p2]
+      : [State.opp_p1 || '相手1', State.opp_p2 || '相手2'];
+  },
+
+  // 現在サーブを打っている選手
+  currentServer() {
+    const team = State.isUsSrv ? 'us' : 'opp';
+    const idx = State.type === 'doubles' ? (State.srvIdx?.[team] || 0) : 0;
+    return App.teamNames(team)[idx];
+  },
+
+  // ペア内のサーバーを手動で入れ替える（ゲーム開始前なら、以降のゲームの最初のサーバーも変更）
+  swapServer() {
+    if (State.type !== 'doubles') return;
+    const team = State.isUsSrv ? 'us' : 'opp';
+    State.srvIdx = { ...State.srvIdx, [team]: State.srvIdx[team] ^ 1 };
+    if (State.sc.p1 + State.sc.p2 === 0) State.firstSrv = { ...State.firstSrv, [team]: State.srvIdx[team] };
+    UI.updateScoreBoard();
+    Draft.save('rec');
+  },
+
+  // 打った選手を確定して記録（ダブルスはモーダルで選択）
+  commitWithHitter(p, team, title) {
+    const names = App.teamNames(team);
+    if (State.type !== 'doubles') { App.recordPoint({ ...p, hitter: names[0] }); return; }
+    State.pendingPoint = p;
+    State.pendingCandidates = names;
+    $('modal-player-select-title').textContent = title;
+    $('btn-sel-p1').textContent = names[0];
+    $('btn-sel-p2').textContent = names[1];
+    $('modal-player-select').classList.remove('hidden');
+  },
+
+  recordPoint(p) {
+    State.his.push({ sc: { ...State.sc }, isUsSrv: State.isUsSrv, srvIdx: { ...State.srvIdx }, firstSrv: { ...State.firstSrv } });
+    State.pts.push(p);
+    const r = Logic.nextScore(State, p.winnerSide, State.gc, State.type === 'doubles');
+    State.sc = r.sc;
+    State.isUsSrv = r.isUsSrv;
+    State.srvIdx = r.srvIdx;
+    State.firstSrv = r.firstSrv;
+    State.st = null;
+    State.fm = null;
+    Draft.save(r.finished ? 'sum' : 'rec');
+    if (r.finished) UI.showSummary();
+    else UI.updateScoreBoard();
+  },
+
+  undo() {
+    const prev = State.his.pop();
+    if (!prev) return;
+    State.sc = prev.sc;
+    State.isUsSrv = prev.isUsSrv;  // サーブ権・サーバーも一緒に戻す
+    State.srvIdx = prev.srvIdx || initialServeState().srvIdx;
+    State.firstSrv = prev.firstSrv || initialServeState().firstSrv;
+    State.pts.pop();
+    State.st = null;
+    State.fm = null;
+    UI.showStep('rec');
+    UI.updateScoreBoard();
+    Draft.save('rec');
+  },
+
+  async saveMatch() {
+    if (State.saving) return;  // 二重保存防止
+    if (!State.user || !State.role) { alert('ログインが確認できません。ログインしてから保存してください。\n（記録はこの端末に一時保存されています）'); return; }
+    const btn = $('btn-save');
+    State.saving = true;
+    btn.disabled = true;
+    btn.textContent = '保存中...';
+    const m = {
+      uid: State.user.uid,
+      createdBy: (State.user.email || '').toLowerCase(),
+      createdAt: new Date().toISOString(),
+      type: State.type, gc: State.gc, date: State.date, t: State.t,
+      p1: State.p1, p1_grade: State.p1_grade, p2: State.p2, p2_grade: State.p2_grade,
+      opp: State.opp, opp_p1: State.opp_p1, opp_p1_grade: State.opp_p1_grade,
+      opp_p2: State.opp_p2, opp_p2_grade: State.opp_p2_grade,
+      pts: State.pts,
+      finalScore: State.sc,
+      winner: State.sc.g1 > State.sc.g2 ? 1 : 2
+    };
+    try {
+      await addDoc(matchesCol(), m);
+      alert('保存しました。');
+      UI.resetToMeta();
+      UI.switchNav('team');
+    } catch (e) {
+      console.error('[DB] 保存エラー', e);
+      alert((e.code === 'permission-denied'
+        ? '保存する権限がありません。部員登録を管理者に確認してください。'
+        : '保存に失敗しました。通信状況を確認して、もう一度「保存」を押してください。')
+        + '\n（記録はこの端末に一時保存されています）');
+    } finally {
+      State.saving = false;
+      btn.disabled = false;
+      btn.textContent = 'データを保存して終了';
+    }
+  },
+
+  async deleteMatch(id) {
+    if (!id || id === 'ALL') return;
+    if (!App.canDelete(State.matches.find(m => m.id === id))) {
+      alert('この試合を削除できるのは、登録した本人または管理者のみです。');
+      return;
+    }
+    if (!confirm('この試合データを削除しますか？\n（この操作は取り消せません）')) return;
+    try {
+      await deleteDoc(matchDoc(id));
+      alert('削除しました');
+    } catch (e) {
+      console.error('[DB] 削除エラー', e);
+      alert(e.code === 'permission-denied'
+        ? '削除する権限がありません（登録した本人または管理者のみ削除できます）。'
+        : '削除に失敗しました（' + (e.code || e.message) + '）');
+    }
+  }
 };
 
-// --- Events ---
+// =====================================================================
+// CSV 出力（Excel で文字化けしないよう BOM 付き UTF-8・CRLF）
+// =====================================================================
+const Csv = {
+  cell(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '';
+    let s = String(v);
+    // Excel の数式として実行されないようにする（CSVインジェクション対策）
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) || s !== s.trim() ? `"${s.replace(/"/g, '""')}"` : s;
+  },
+
+  build(header, rows) {
+    return '﻿' + [header, ...rows].map(r => r.map(Csv.cell).join(',')).join('\r\n') + '\r\n';
+  },
+
+  download(filename, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+
+  targetMatches() {
+    // 古い試合から順に並べる
+    return [...UI.teamFilteredMatches()].reverse();
+  },
+
+  fileName(kind) {
+    const period = $('sel-team-period').value;
+    const label = period === 'ALL' ? '通算' : `${period}年度`;
+    return `ST-ANALYTICS_${kind}_${label}_${todayLocal()}.csv`;
+  },
+
+  // 打球者がどちらのチームか（1=自チーム, 2=相手）
+  hitterSide(p) {
+    if (p.code === DF_CODE) return p.isOurServe ? 1 : 2;
+    if (p.type === 'miss') return p.winnerSide === 1 ? 2 : 1;
+    return p.winnerSide;
+  },
+
+  exportMatches() {
+    const matches = Csv.targetMatches();
+    if (!matches.length) { alert('出力する試合データがありません'); return; }
+    const header = ['試合ID', '試合日', '年度', '大会名・試合種別', '対内戦', '種目', 'ゲーム数',
+      '自チーム選手1', '選手1学年', '自チーム選手2', '選手2学年',
+      '相手チーム', '相手選手1', '相手選手1学年', '相手選手2', '相手選手2学年',
+      '自チームゲーム数', '相手ゲーム数', '勝敗', '総ポイント数', '自チーム獲得ポイント', '相手獲得ポイント',
+      '自チーム自力得点', '自チームミス失点', '自チームDF', '相手ミスによる得点', '相手自力得点', '登録日時'];
+    const rows = matches.map(m => {
+      const pts = m.pts || [];
+      const count = (fn) => pts.filter(fn).length;
+      return [
+        m.id, m.date || '', Utils.getNendo(m.date || m.createdAt) ?? '', m.t || '', isInternal(m) ? '○' : '',
+        m.type === 'singles' ? 'シングルス' : 'ダブルス', Number(m.gc) || '',
+        m.p1 || '', m.p1_grade || '', m.p2 || '', m.p2_grade || '',
+        m.opp || '', m.opp_p1 || '', m.opp_p1_grade || '', m.opp_p2 || '', m.opp_p2_grade || '',
+        Number(m.finalScore?.g1) || 0, Number(m.finalScore?.g2) || 0, m.winner === 1 ? '勝' : '敗',
+        pts.length, count(p => p.winnerSide === 1), count(p => p.winnerSide === 2),
+        count(p => !isMissPoint(p) && p.winnerSide === 1),
+        count(p => isMissPoint(p) && p.winnerSide === 2),
+        count(p => p.code === DF_CODE && p.winnerSide === 2),
+        count(p => isMissPoint(p) && p.winnerSide === 1),
+        count(p => !isMissPoint(p) && p.winnerSide === 2),
+        m.createdAt || ''
+      ];
+    });
+    Csv.download(Csv.fileName('試合一覧'), Csv.build(header, rows));
+  },
+
+  exportPoints() {
+    const matches = Csv.targetMatches();
+    const total = matches.reduce((n, m) => n + (m.pts || []).length, 0);
+    if (!total) { alert('出力するポイントデータがありません'); return; }
+    const side = (n) => n === 1 ? '自チーム' : n === 2 ? '相手' : '';
+    const header = ['試合ID', '試合日', '大会名・試合種別', '種目', '自チーム選手', '相手チーム', '相手選手',
+      'ポイント番号', 'ゲーム番号', 'ファイナルゲーム', '自チームゲーム数(前)', '相手ゲーム数(前)',
+      '自チームポイント(前)', '相手ポイント(前)', 'サーブ側', 'サーバー', 'サーブ', '展開',
+      '区分', 'コード', '打球者', '打球者の所属', 'ポイント獲得'];
+    const rows = [];
+    matches.forEach(m => {
+      const before = Logic.replay(m);
+      const us = [m.p1, m.p2].filter(Boolean).join(' / ');
+      const opp = [m.opp_p1, m.opp_p2].filter(Boolean).join(' / ');
+      (m.pts || []).forEach((p, i) => {
+        const b = before[i];
+        const isDF = p.code === DF_CODE;
+        rows.push([
+          m.id, m.date || '', m.t || '', m.type === 'singles' ? 'シングルス' : 'ダブルス', us, m.opp || '', opp,
+          i + 1, b.g1 + b.g2 + 1, b.isFinal ? '○' : '', b.g1, b.g2, b.p1, b.p2,
+          side(p.isOurServe ? 1 : 2), p.server ?? '',
+          isDF ? 'DF' : p.serveStatus === 1 ? '1st' : p.serveStatus === 2 ? '2nd' : '',
+          Utils.fmLabel(p.formation || 'none'),
+          isDF ? 'ダブルフォルト' : p.type === 'miss' ? 'ミス' : '得点',
+          p.code || '', p.hitter || '', side(Csv.hitterSide(p)), side(p.winnerSide)
+        ]);
+      });
+    });
+    Csv.download(Csv.fileName('ポイント明細'), Csv.build(header, rows));
+  }
+};
+
+// =====================================================================
+// Events
+// =====================================================================
 const Events = {
-    bind: () => {
-        // Nav
-        document.querySelectorAll('.nav-btn').forEach(b => {
-            b.addEventListener('click', e => UI.switchNav(e.currentTarget.dataset.val));
-        });
+  bind() {
+    const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
 
-        // Meta Input
-        document.querySelectorAll('.btn-type').forEach(b => {
-            b.addEventListener('click', e => { State.type = e.target.dataset.val; UI.updateType(); });
-        });
-        document.querySelectorAll('.btn-gc').forEach(b => {
-            b.addEventListener('click', e => { State.gc = parseInt(e.target.dataset.val); UI.updateGC(); });
-        });
-        document.getElementById('in-t').addEventListener('change', UI.toggleInnerMatchUI);
+    // Nav
+    document.querySelectorAll('.nav-btn').forEach(b =>
+      b.addEventListener('click', e => UI.switchNav(e.currentTarget.dataset.val)));
 
-        // Start Match
-        document.getElementById('btn-start').addEventListener('click', () => {
-            State.date = document.getElementById('in-date').value;
-            State.t = document.getElementById('in-t').value;
-            State.p1 = document.getElementById('in-p1').value;
-            State.p1_grade = document.getElementById('in-p1-grade').value;
-            if (State.type === 'doubles') {
-                State.p2 = document.getElementById('in-p2').value;
-                State.p2_grade = document.getElementById('in-p2-grade').value;
-            } else {
-                State.p2 = ''; State.p2_grade = '';
-            }
-            
-            const isInternal = State.t === '練習試合（対内戦）';
-            if (isInternal) {
-                State.opp_p1 = document.getElementById('in-opp-p1-internal').value;
-                State.opp_p1_grade = document.getElementById('in-opp-p1-grade-internal').value;
-                State.opp = '自チーム（部内戦）';
-                if (State.type === 'doubles') {
-                    State.opp_p2 = document.getElementById('in-opp-p2-internal').value;
-                    State.opp_p2_grade = document.getElementById('in-opp-p2-grade-internal').value;
-                } else {
-                    State.opp_p2 = ''; State.opp_p2_grade = '';
-                }
-            } else {
-                State.opp = document.getElementById('in-opp').value || '不明';
-                State.opp_p1 = document.getElementById('in-opp-p1').value;
-                State.opp_p1_grade = document.getElementById('in-opp-p1-grade').value;
-                if (State.type === 'doubles') {
-                    State.opp_p2 = document.getElementById('in-opp-p2').value;
-                    State.opp_p2_grade = document.getElementById('in-opp-p2-grade').value;
-                } else {
-                    State.opp_p2 = ''; State.opp_p2_grade = '';
-                }
-            }
-            
-            if(!State.p1) return alert('自チームの選手を選択してください');
-            if(State.type === 'doubles' && !State.p2) return alert('自チームの選手2を選択してください');
+    // 試合設定
+    document.querySelectorAll('.btn-type').forEach(b =>
+      b.addEventListener('click', e => { State.type = e.currentTarget.dataset.val; UI.updateType(); }));
+    document.querySelectorAll('.btn-gc').forEach(b =>
+      b.addEventListener('click', e => { State.gc = Number(e.currentTarget.dataset.val); UI.updateGC(); }));
+    on('in-t', 'change', UI.toggleInnerMatchUI);
+    on('btn-start', 'click', App.startMatch);
 
-            document.getElementById('step-meta').classList.add('hidden');
-            document.getElementById('step-rec').classList.remove('hidden');
-            State.isUsSrv = true;
-            UI.updateScoreBoard();
-        });
+    // サーブ権の手動切替
+    on('area-us-srv', 'click', () => { State.isUsSrv = true; UI.updateScoreBoard(); Draft.save('rec'); });
+    on('area-opp-srv', 'click', () => { State.isUsSrv = false; UI.updateScoreBoard(); Draft.save('rec'); });
 
-        // Toggle Serve
-        document.getElementById('area-us-srv').addEventListener('click', () => { State.isUsSrv = true; UI.updateScoreBoard(); });
-        document.getElementById('area-opp-srv').addEventListener('click', () => { State.isUsSrv = false; UI.updateScoreBoard(); });
+    // サーブ・展開
+    document.querySelectorAll('.btn-st').forEach(b =>
+      b.addEventListener('click', e => { State.st = Number(e.currentTarget.dataset.val); UI.updateScoreBoard(); }));
+    document.querySelectorAll('.btn-fm').forEach(b =>
+      b.addEventListener('click', e => {
+        const v = e.currentTarget.dataset.val;
+        State.fm = (State.fm === v ? 'none' : v);
+        UI.updateScoreBoard();
+      }));
 
-        // Score Actions
-        [1,2].forEach(i => {
-            document.getElementById('btn-st-'+i).addEventListener('click', () => { State.st = i; UI.updateScoreBoard(); });
-        });
-        ['cross_left','straight','cross_right'].forEach(i => {
-            document.getElementById('btn-fm-'+i).addEventListener('click', () => { State.fm = (State.fm === i ? 'none' : i); UI.updateScoreBoard(); });
-        });
-        
-        document.getElementById('btn-df').addEventListener('click', () => {
-            if(!confirm('ダブルフォルトを記録しますか？')) return;
-            const wSide = State.isUsSrv ? 2 : 1;
-            const p = { type: 'point', code: 'W', serveStatus: 2, formation: 'none', winnerSide: wSide, isOurServe: State.isUsSrv, hitter: State.isUsSrv ? State.p1 : State.opp_p1 };
-            
-            if (State.type === 'doubles') {
-                State.pendingPoint = p;
-                State.pendingTargetTeam = State.isUsSrv ? 'us' : 'opp';
-                document.getElementById('modal-player-select-title').textContent = '誰のダブルフォルト？';
-                document.getElementById('btn-sel-p1').textContent = State.isUsSrv ? State.p1 : State.opp_p1;
-                document.getElementById('btn-sel-p2').textContent = State.isUsSrv ? State.p2 : State.opp_p2;
-                document.getElementById('modal-player-select').classList.remove('hidden');
-            } else {
-                State.his.push(JSON.parse(JSON.stringify(State.sc)));
-                State.pts.push(p);
-                if (Logic.calcNextScore(wSide)) UI.showSummary();
-                else UI.updateScoreBoard();
-            }
-        });
+    // ダブルフォルト（保存形式は従来通り type:'point', code:'W'）
+    // 打球者 = サーバー本人なので選手選択は不要
+    on('btn-df', 'click', () => {
+      const server = App.currentServer();
+      if (!confirm(`${server} のダブルフォルトを記録しますか？`)) return;
+      App.recordPoint({ type: 'point', code: DF_CODE, serveStatus: 2, formation: 'none',
+                        winnerSide: State.isUsSrv ? 2 : 1, isOurServe: State.isUsSrv,
+                        server, hitter: server });
+    });
+    on('btn-swap-server', 'click', App.swapServer);
 
-        document.querySelectorAll('.pt-btn').forEach(b => {
-            b.addEventListener('click', (e) => {
-                const btn = e.target;
-                const side = parseInt(btn.dataset.side); 
-                const type = btn.dataset.type;
-                const code = btn.dataset.code;
-                
-                const p = { type, code, serveStatus: State.st, formation: State.fm || 'none', winnerSide: side, isOurServe: State.isUsSrv };
-                
-                if (State.type === 'doubles') {
-                    State.pendingPoint = p;
-                    if (type === 'point') State.pendingTargetTeam = side === 1 ? 'us' : 'opp';
-                    else State.pendingTargetTeam = side === 1 ? 'opp' : 'us'; 
-                    
-                    document.getElementById('modal-player-select-title').textContent = type === 'point' ? '誰の得点？' : '誰のミス？';
-                    if (State.pendingTargetTeam === 'us') {
-                        document.getElementById('btn-sel-p1').textContent = State.p1;
-                        document.getElementById('btn-sel-p2').textContent = State.p2;
-                    } else {
-                        document.getElementById('btn-sel-p1').textContent = State.opp_p1 || '相手1';
-                        document.getElementById('btn-sel-p2').textContent = State.opp_p2 || '相手2';
-                    }
-                    document.getElementById('modal-player-select').classList.remove('hidden');
-                } else {
-                    p.hitter = (type === 'point') ? (side === 1 ? State.p1 : State.opp_p1) : (side === 1 ? State.opp_p1 : State.p1);
-                    State.his.push(JSON.parse(JSON.stringify(State.sc)));
-                    State.pts.push(p);
-                    if (Logic.calcNextScore(side)) UI.showSummary();
-                    else UI.updateScoreBoard();
-                }
-            });
-        });
+    // 得点・ミスボタン
+    document.querySelectorAll('.pt-btn').forEach(b => {
+      b.addEventListener('click', e => {
+        const { side: sideStr, type, code } = e.currentTarget.dataset;
+        const side = Number(sideStr);
+        const p = { type, code, serveStatus: State.st, formation: State.fm || 'none', winnerSide: side,
+                    isOurServe: State.isUsSrv, server: App.currentServer() };
+        // 得点 → 得点した側の選手 / ミス → 失点した側の選手
+        const team = (type === 'point') === (side === 1) ? 'us' : 'opp';
+        App.commitWithHitter(p, team, type === 'point' ? '誰の得点？' : '誰のミス？');
+      });
+    });
 
-        // Player Select Modal
-        const handlePlayerSelect = (pName) => {
-            document.getElementById('modal-player-select').classList.add('hidden');
-            if (State.pendingPoint) {
-                State.pendingPoint.hitter = pName;
-                State.his.push(JSON.parse(JSON.stringify(State.sc)));
-                State.pts.push(State.pendingPoint);
-                const wSide = State.pendingPoint.winnerSide;
-                State.pendingPoint = null;
-                if (Logic.calcNextScore(wSide)) UI.showSummary();
-                else UI.updateScoreBoard();
-            }
-        };
-        document.getElementById('btn-sel-p1').addEventListener('click', e => handlePlayerSelect(e.target.textContent));
-        document.getElementById('btn-sel-p2').addEventListener('click', e => handlePlayerSelect(e.target.textContent));
-        document.getElementById('btn-sel-cancel').addEventListener('click', () => {
-            document.getElementById('modal-player-select').classList.add('hidden');
-            State.pendingPoint = null;
-        });
+    // 選手選択モーダル（表示テキストではなく候補の番号で確定する）
+    const pick = (idx) => {
+      $('modal-player-select').classList.add('hidden');
+      const p = State.pendingPoint;
+      State.pendingPoint = null;
+      if (p) App.recordPoint({ ...p, hitter: State.pendingCandidates[idx] || '' });
+    };
+    on('btn-sel-p1', 'click', () => pick(0));
+    on('btn-sel-p2', 'click', () => pick(1));
+    on('btn-sel-cancel', 'click', () => {
+      $('modal-player-select').classList.add('hidden');
+      State.pendingPoint = null;
+    });
 
-        // Control Buttons
-        document.getElementById('btn-undo').addEventListener('click', () => {
-            if(State.his.length > 0) {
-                State.sc = State.his.pop();
-                State.pts.pop();
-                UI.updateScoreBoard();
-            }
-        });
-        
-        document.getElementById('btn-cancel').addEventListener('click', () => {
-            document.getElementById('modal-cancel-confirm').classList.remove('hidden');
-        });
-        document.getElementById('btn-cancel-yes').addEventListener('click', () => {
-            document.getElementById('modal-cancel-confirm').classList.add('hidden');
-            UI.resetToMeta();
-        });
-        document.getElementById('btn-cancel-no').addEventListener('click', () => {
-            document.getElementById('modal-cancel-confirm').classList.add('hidden');
-        });
+    // 訂正・中止
+    on('btn-undo', 'click', App.undo);
+    on('btn-sum-undo', 'click', App.undo);
+    on('btn-cancel', 'click', () => $('modal-cancel-confirm').classList.remove('hidden'));
+    on('btn-cancel-yes', 'click', () => { $('modal-cancel-confirm').classList.add('hidden'); UI.resetToMeta(); });
+    on('btn-cancel-no', 'click', () => $('modal-cancel-confirm').classList.add('hidden'));
 
-        // Save
-        document.getElementById('btn-save').addEventListener('click', () => {
-            App.saveMatch();
-        });
+    // 保存
+    on('btn-save', 'click', App.saveMatch);
 
-        // View Selectors
-        document.getElementById('sel-player').addEventListener('change', UI.updatePlayerMatchSelect);
-        document.getElementById('sel-player-match').addEventListener('change', UI.renderPlayerStats);
-        document.getElementById('sel-opponent').addEventListener('change', UI.updateOpponentMatchSelect);
-        document.getElementById('sel-opponent-match').addEventListener('change', UI.renderOpponentStats);
-        document.getElementById('sel-team-period').addEventListener('change', UI.renderTeam);
+    // ログイン・ログアウト
+    on('btn-login', 'click', App.login);
+    on('btn-logout', 'click', App.logout);
+    on('btn-switch-account', 'click', () => signOut(auth));
 
-        // Delete Actions
-        window.deleteMatch = async (id) => {
-            if(confirm('この試合データを削除しますか？\n（この操作は取り消せません）')) {
-                try {
-                    await deleteDoc(doc(db, 'apps', safeAppId, 'matches', id));
-                    alert('削除しました');
-                } catch (e) {
-                    alert('削除に失敗しました');
-                }
-            }
-        };
-        document.getElementById('btn-delete-player-match').addEventListener('click', () => {
-            const mId = document.getElementById('sel-player-match').value;
-            if (mId !== 'ALL') window.deleteMatch(mId);
-        });
-        document.getElementById('btn-delete-opponent-match').addEventListener('click', () => {
-            const mId = document.getElementById('sel-opponent-match').value;
-            if (mId !== 'ALL') window.deleteMatch(mId);
-        });
-    }
+    // 部員登録（本人）
+    on('register-form', 'submit', App.register);
+    on('btn-cancel-application', 'click', App.cancelApplication);
+
+    // 選手を選んだら学年を自動入力／試合日を変えたら在籍選手と学年を更新
+    UI.PLAYER_SELECTS.forEach(([selId]) => on(selId, 'change', () => UI.autofillGrade(selId)));
+    on('in-date', 'change', () => {
+      UI.refreshPlayerOptions();
+      UI.PLAYER_SELECTS.forEach(([selId]) => UI.autofillGrade(selId));
+    });
+
+    // 部員管理（管理者）
+    on('view-members', 'click', e => {
+      const t = e.target.closest('[data-approve],[data-reject],[data-edit]');
+      if (!t) return;
+      if (t.dataset.approve) App.approveMember(t.dataset.approve);
+      else if (t.dataset.reject) App.rejectMember(t.dataset.reject);
+      else if (t.dataset.edit) UI.openMemberEdit(t.dataset.edit);
+    });
+    on('btn-edit-save', 'click', App.saveMemberEdit);
+    on('btn-edit-cancel', 'click', () => $('modal-member-edit').classList.add('hidden'));
+    on('btn-edit-delete', 'click', App.deleteMember);
+
+    // 分析画面
+    on('sel-player', 'change', UI.updatePlayerMatchSelect);
+    on('sel-player-match', 'change', UI.renderPlayerStats);
+    on('sel-opponent', 'change', UI.updateOpponentMatchSelect);
+    on('sel-opponent-match', 'change', UI.renderOpponentStats);
+    on('sel-team-period', 'change', UI.renderTeam);
+
+    // CSV 出力（チーム画面で選択中の期間が対象）
+    on('btn-csv-matches', 'click', Csv.exportMatches);
+    on('btn-csv-points', 'click', Csv.exportPoints);
+
+    // 削除（試合履歴はイベント委譲で1か所にまとめる）
+    on('team-list', 'click', e => {
+      const btn = e.target.closest('[data-delete-id]');
+      if (btn) App.deleteMatch(btn.dataset.deleteId);
+    });
+    on('btn-delete-player-match', 'click', () => App.deleteMatch($('sel-player-match').value));
+    on('btn-delete-opponent-match', 'click', () => App.deleteMatch($('sel-opponent-match').value));
+  }
 };
 
-window.addEventListener('DOMContentLoaded', App.init);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', App.init);
+else App.init();
 </script>
 </body>
 </html>
