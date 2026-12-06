@@ -2,21 +2,96 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1b34">
 <title>ST-ANALYTICS | プロ仕様分析ツール</title>
-<!-- Tailwind CSS（本番用ビルド済み）。tw:start ～ tw:end の間はビルドスクリプトが自動生成するため手で編集しない -->
-<style id="tailwind-css">
-/* tw:start */
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-2{top:-.5rem}.-top-4{top:-1rem}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[9000\]{z-index:9000}.z-\[9999\]{z-index:9999}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[44px\]{height:44px}.h-\[55vh\]{height:55vh}.h-full{height:100%}.max-h-20{max-height:5rem}.max-h-32{max-height:8rem}.max-h-48{max-height:12rem}.min-h-\[500px\]{min-height:500px}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[44px\]{width:44px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[120px\]{min-width:120px}.min-w-\[16px\]{min-width:16px}.max-w-4xl{max-width:56rem}.max-w-\[160px\]{max-width:160px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-100{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.scale-105,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.625rem*var(--tw-space-y-reverse));margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-50{--tw-border-opacity:1;border-color:rgb(239 246 255/var(--tw-border-opacity,1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-50{--tw-border-opacity:1;border-color:rgb(254 242 242/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138/var(--tw-border-opacity,1))}.border-yellow-300{--tw-border-opacity:1;border-color:rgb(253 224 71/var(--tw-border-opacity,1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-t-blue-600{--tw-border-opacity:1;border-top-color:rgb(37 99 235/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/50{background-color:rgba(239,246,255,.5)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-50\/50{background-color:hsla(0,86%,97%,.5)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-700\/50{background-color:rgba(51,65,85,.5)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-yellow-500{--tw-gradient-from:#eab308 var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-4{padding-bottom:1rem;padding-top:1rem}.py-5{padding-bottom:1.25rem;padding-top:1.25rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-yellow-500\/30{--tw-shadow-color:rgba(234,179,8,.3);--tw-shadow:var(--tw-shadow-colored)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-red-700:hover{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:text-slate-600:active{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.active\:text-slate-700:active{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.active\:opacity-50:active{opacity:.5}.disabled\:opacity-20:disabled{opacity:.2}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-50:disabled{opacity:.5}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:.5rem}.sm\:gap-4{gap:1rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:py-3{padding-bottom:.75rem;padding-top:.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* tw:end */
-</style>
+<!-- スコア数字用フォント（Barlow Condensed / SIL Open Font License）。読み込めない環境では代替フォントで表示 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<!--
+  アイコン：Lucide (ISC License, https://lucide.dev) と Tabler Icons (MIT License, https://tabler.io/icons) の
+  SVG パスをインラインで使用しています（いずれも商用・改変可のフリー素材）。
+-->
+<!-- デザイン用の手書きCSS（Tailwind より先に読み込み、Tailwind のユーティリティで上書きできるようにする） -->
 <style>
+:root {
+  --navy: #0b1b34; --navy-2: #132a4f; --ball: #d4f53c;
+  --us: #2563eb; --opp: #e11d48; --ink: #0f172a; --line: #e2e8f0;
+}
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #eef2f7;
+}
+.font-display { font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.eyebrow { font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+
 .custom-scrollbar::-webkit-scrollbar { width: 4px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
 .hidden { display: none !important; }
-.btn-active { border-color: #2563eb !important; background-color: #eff6ff !important; color: #1d4ed8 !important; }
+
+/* カード・見出し */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px -12px rgba(15,23,42,.12); }
+.sec-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900; color: var(--ink); }
+.sec-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #eff6ff; color: var(--us); flex-shrink: 0; }
+.sec-ico svg { width: 17px; height: 17px; }
+.sec-ico.red { background: #fff1f2; color: var(--opp); }
+
+/* 入力欄（16px 以上：iPhone で入力時に画面が拡大されないようにする） */
+.label { display: block; font-size: 12px; font-weight: 800; color: #64748b; margin-bottom: 6px; letter-spacing: .02em; }
+.field {
+  display: block; width: 100%; min-height: 52px; padding: 0 14px;
+  background-color: #f8fafc; border: 1.5px solid #d6dee8; border-radius: 14px;
+  font-size: 16px; font-weight: 700; color: #1e293b;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.field:focus { outline: none; border-color: var(--us); box-shadow: 0 0 0 4px rgba(37,99,235,.15); background-color: #fff; }
+.field:disabled { opacity: .55; }
+.field::placeholder { color: #94a3b8; font-weight: 600; }
+select.field {
+  appearance: none; -webkit-appearance: none; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+}
+.field.on-tint { background-color: #fff; }
+
+/* セグメント切替（種目・ゲーム数） */
+.seg { display: flex; gap: 4px; padding: 4px; background: #eef2f7; border-radius: 16px; }
+.seg-btn { flex: 1; min-height: 50px; border-radius: 12px; font-size: 16px; font-weight: 800; transition: background-color .15s, color .15s, box-shadow .15s; }
+.seg-btn.btn-active { background: #fff !important; color: var(--navy) !important; box-shadow: inset 0 0 0 2px var(--us), 0 2px 6px rgba(15,23,42,.10); }
+
+/* サーブ・展開の選択ボタン */
+.choice { border: 2px solid #dbe3ee; background: #fff; border-radius: 16px; transition: background-color .12s, color .12s, border-color .12s, transform .12s; }
+.choice:active { transform: scale(.95); }
+.btn-st.btn-active { background: var(--navy) !important; border-color: var(--navy) !important; color: var(--ball) !important; box-shadow: 0 8px 18px -8px rgba(11,27,52,.7); }
+.btn-fm.btn-active { background: var(--us) !important; border-color: var(--us) !important; color: #fff !important; box-shadow: 0 8px 18px -8px rgba(37,99,235,.8); }
+.step-no { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; background: var(--navy); color: var(--ball); font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+
+/* スコアボード */
+.scoreboard { background: radial-gradient(120% 140% at 50% -20%, #22427a 0%, var(--navy) 62%); }
+#sc-board.border-yellow-500 { border-color: var(--ball) !important; box-shadow: 0 0 0 6px rgba(212,245,60,.18), 0 20px 40px -12px rgba(11,27,52,.6) !important; }
+.ball-ico { filter: drop-shadow(0 2px 6px rgba(212,245,60,.55)); }
+
+/* ポイント入力ボタン */
+.pt-key { min-height: 52px; font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: .05em; border-radius: 12px; }
+.name-wrap { word-break: keep-all; overflow-wrap: anywhere; }
+.pt-sub { font-size: 12px; font-weight: 900; margin: 2px 2px 8px; }
+/* サーブ・展開が未選択のときだけ案内を表示（:has 非対応ブラウザでは常に表示） */
+.rec-pad:not(:has(.pt-btn:disabled)) .pt-hint { display: none; }
+
+/* ナビゲーション */
+.navbar { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+
+button:focus-visible, a:focus-visible { outline: 3px solid var(--us); outline-offset: 2px; }
+</style>
+<!-- Tailwind CSS（本番用ビルド済み）。tw:start ～ tw:end の間はビルドスクリプトが自動生成するため手で編集しない -->
+<style id="tailwind-css">
+/* tw:start */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-1{top:-.25rem}.-top-4{top:-1rem}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-1{right:.25rem}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[9000\]{z-index:9000}.z-\[9999\]{z-index:9999}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-10{margin-left:2.5rem}.ml-2{margin-left:.5rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[58px\]{height:58px}.h-\[58vh\]{height:58vh}.h-full{height:100%}.max-h-28{max-height:7rem}.max-h-44{max-height:11rem}.max-h-72{max-height:18rem}.max-h-\[92vh\]{max-height:92vh}.min-h-\[2\.6rem\]{min-height:2.6rem}.min-h-\[36px\]{min-height:36px}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[520px\]{min-height:520px}.min-h-\[52px\]{min-height:52px}.min-h-\[56px\]{min-height:56px}.min-h-\[60px\]{min-height:60px}.min-h-\[64px\]{min-height:64px}.min-h-\[88px\]{min-height:88px}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[58px\]{width:58px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[18px\]{min-width:18px}.min-w-\[60px\]{min-width:60px}.min-w-\[76px\]{min-width:76px}.max-w-4xl{max-width:56rem}.max-w-\[160px\]{max-width:160px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-1{-moz-column-gap:.25rem;column-gap:.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-t-\[\#d4f53c\]{--tw-border-opacity:1;border-top-color:rgb(212 245 60/var(--tw-border-opacity,1))}.bg-\[\#0b1b34\]{--tw-bg-opacity:1;background-color:rgb(11 27 52/var(--tw-bg-opacity,1))}.bg-\[\#d4f53c\]{--tw-bg-opacity:1;background-color:rgb(212 245 60/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/60{background-color:rgba(239,246,255,.6)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/60{background-color:rgba(255,241,242,.6)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-\[\#0b1b34\]{--tw-gradient-from:#0b1b34 var(--tw-gradient-from-position);--tw-gradient-to:rgba(11,27,52,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#1e3a6e\]{--tw-gradient-to:#1e3a6e var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pb-1{padding-bottom:.25rem}.pb-28{padding-bottom:7rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[34px\]{font-size:34px}.text-\[76px\]{font-size:76px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#0b1b34\]{--tw-text-opacity:1;color:rgb(11 27 52/var(--tw-text-opacity,1))}.text-\[\#d4f53c\]{--tw-text-opacity:1;color:rgb(212 245 60/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-yellow-500\/30{--tw-shadow-color:rgba(234,179,8,.3);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.last\:border-0:last-child{border-width:0}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:border-blue-500:active{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.active\:bg-white\/5:active{background-color:hsla(0,0%,100%,.05)}.active\:text-slate-700:active{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.active\:opacity-50:active{opacity:.5}.disabled\:opacity-25:disabled{opacity:.25}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:shadow-none:disabled{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}@media (min-width:640px){.sm\:w-64{width:16rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:gap-4{gap:1rem}.sm\:p-10{padding:2.5rem}.sm\:p-3{padding:.75rem}.sm\:p-5{padding:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tw:end */
 </style>
 <script>
 // キャンバス環境のセキュリティ変数をモジュール実行前に確実に退避する
@@ -39,91 +114,109 @@ window.addEventListener('unhandledrejection', function(e) {
 });
 </script>
 </head>
-<body class="bg-slate-50 text-slate-900 pb-24 font-sans">
-<div id="loading-screen" class="fixed inset-0 bg-slate-50 z-[9999] flex flex-col items-center justify-center transition-opacity duration-300">
-<div class="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
-<div class="text-slate-500 font-bold text-sm tracking-widest">SYSTEM LOADING...</div>
+<body class="text-slate-900 pb-28">
+<div id="loading-screen" class="fixed inset-0 bg-[#0b1b34] z-[9999] flex flex-col items-center justify-center transition-opacity duration-300">
+<div class="w-12 h-12 border-4 border-white/15 border-t-[#d4f53c] rounded-full animate-spin mb-4"></div>
+<div class="font-display text-[#d4f53c] font-bold text-sm tracking-[0.3em]">SYSTEM LOADING...</div>
 </div>
-<div id="error-box" class="hidden bg-red-100 text-red-700 p-4 font-bold text-xs z-[9999] relative"></div>
-<header class="bg-blue-900 text-white p-4 sticky top-0 z-50 flex justify-between items-center shadow-lg">
-<div class="flex items-center gap-2">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-yellow-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-<h1 class="text-xl font-black italic tracking-tighter">ST-ANALYTICS</h1>
+<div id="error-box" class="hidden bg-red-100 text-red-700 p-4 font-bold text-sm z-[9999] relative"></div>
+
+<header class="bg-[#0b1b34] text-white sticky top-0 z-50 shadow-lg">
+<div class="max-w-4xl mx-auto px-4 h-14 flex justify-between items-center gap-3">
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="w-8 h-8 rounded-lg bg-[#d4f53c] grid place-items-center">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#0b1b34]"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+</span>
+<div class="leading-none">
+<h1 class="font-display text-[22px] font-extrabold italic tracking-wide">ST-ANALYTICS</h1>
+<p class="text-[10px] font-bold text-slate-400 tracking-[0.2em] mt-0.5">SOFT TENNIS DATA</p>
+</div>
 </div>
 <div class="flex items-center gap-2 min-w-0">
-<span id="user-display" class="text-[10px] opacity-70 font-bold truncate max-w-[160px]"></span>
-<button id="btn-logout" class="hidden shrink-0 text-[10px] font-black bg-white/10 hover:bg-white/20 px-2 py-1 rounded-lg active:scale-95">ログアウト</button>
+<span id="user-display" class="text-xs text-slate-300 font-bold truncate max-w-[160px]"></span>
+<button id="btn-logout" class="hidden shrink-0 flex items-center gap-1 text-xs font-black bg-white/10 hover:bg-white/20 px-2.5 py-2 rounded-lg active:scale-95">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+ログアウト
+</button>
+</div>
 </div>
 </header>
+
 <!-- ログイン画面（部員専用） -->
-<div id="auth-screen" class="fixed inset-0 bg-slate-50 z-[9000] flex items-center justify-center p-6">
-<div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-xl text-center border">
-<div class="w-14 h-14 bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-8 h-8 text-yellow-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+<div id="auth-screen" class="fixed inset-0 bg-gradient-to-b from-[#0b1b34] to-[#1e3a6e] z-[9000] flex items-center justify-center p-5 overflow-y-auto">
+<div class="bg-white w-full max-w-sm rounded-3xl p-7 shadow-2xl text-center">
+<div class="w-16 h-16 bg-[#0b1b34] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 text-[#d4f53c]"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
 </div>
-<h2 class="text-xl font-black italic tracking-tighter text-blue-900 mb-1">ST-ANALYTICS</h2>
-<p class="text-[10px] font-bold text-slate-400 mb-6">部員専用 スコア記録・分析</p>
-<p id="auth-message" class="text-xs font-bold text-slate-500 mb-6 whitespace-pre-line">ログイン状態を確認しています...</p>
-<button id="btn-login" class="hidden w-full flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-700 py-4 rounded-2xl font-black text-sm shadow-sm active:scale-95 transition-transform hover:bg-slate-50">
-<svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+<h2 class="font-display text-3xl font-extrabold italic tracking-wide text-[#0b1b34] leading-none">ST-ANALYTICS</h2>
+<p class="text-xs font-bold text-slate-500 mt-2 mb-6">部員専用 スコア記録・分析</p>
+<p id="auth-message" class="text-sm font-bold text-slate-600 leading-relaxed mb-6 whitespace-pre-line">ログイン状態を確認しています...</p>
+<button id="btn-login" class="hidden w-full flex items-center justify-center gap-3 bg-white border-2 border-slate-200 text-slate-800 min-h-[56px] rounded-2xl font-black text-base shadow-sm active:scale-95 transition-transform hover:bg-slate-50">
+<svg viewBox="0 0 48 48" class="w-6 h-6"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
 Googleでログイン
 </button>
 <!-- 新規登録フォーム（未登録のGoogleアカウントでログインしたとき） -->
-<form id="register-form" class="hidden text-left space-y-3">
+<form id="register-form" class="hidden text-left space-y-4">
 <div>
-<label class="text-[10px] font-black text-slate-400 block mb-1">メールアドレス（ログイン中のGoogleアカウント）</label>
-<div id="reg-email" class="text-xs font-bold text-slate-600 bg-slate-50 border rounded-xl p-3 break-all"></div>
+<span class="label">メールアドレス（ログイン中のGoogleアカウント）</span>
+<div id="reg-email" class="text-sm font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 break-all"></div>
 </div>
 <div>
-<label for="reg-name" class="text-[10px] font-black text-slate-400 block mb-1">氏名（姓と名の間にスペース）</label>
-<input id="reg-name" type="text" maxlength="30" autocomplete="name" placeholder="例：大阪 太郎" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
+<label for="reg-name" class="label">氏名（姓と名の間にスペース）</label>
+<input id="reg-name" type="text" maxlength="30" autocomplete="name" placeholder="例：大阪 太郎" class="field">
 </div>
 <div>
-<label for="reg-enroll" class="text-[10px] font-black text-slate-400 block mb-1">入学年度（学年は毎年4月に自動で進級します）</label>
-<select id="reg-enroll" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700"></select>
+<label for="reg-enroll" class="label">入学年度（学年は毎年4月に自動で進級します）</label>
+<select id="reg-enroll" class="field"></select>
 </div>
 <div>
-<label for="reg-kind" class="text-[10px] font-black text-slate-400 block mb-1">区分</label>
-<select id="reg-kind" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
+<label for="reg-kind" class="label">区分</label>
+<select id="reg-kind" class="field">
 <option value="player">選手</option>
 <option value="staff">マネージャー・スタッフ</option>
 </select>
 </div>
-<button id="btn-register" type="submit" class="w-full bg-blue-700 text-white py-4 rounded-2xl font-black text-sm shadow-md active:scale-95 transition-transform disabled:opacity-50">登録を申請する</button>
+<button id="btn-register" type="submit" class="w-full bg-blue-600 text-white min-h-[56px] rounded-2xl font-black text-base shadow-md active:scale-95 transition-transform disabled:opacity-50">登録を申請する</button>
 </form>
-<button id="btn-cancel-application" class="hidden w-full mt-3 py-3 bg-slate-100 text-slate-600 rounded-2xl font-black text-xs active:scale-95">申請を取り消して入力し直す</button>
-<button id="btn-switch-account" class="hidden w-full mt-3 py-3 text-slate-500 font-bold text-xs underline active:text-slate-700">別のアカウントでログインする</button>
+<button id="btn-cancel-application" class="hidden w-full mt-3 min-h-[48px] bg-slate-100 text-slate-700 rounded-2xl font-black text-sm active:scale-95">申請を取り消して入力し直す</button>
+<button id="btn-switch-account" class="hidden w-full mt-3 py-3 text-slate-500 font-bold text-sm underline active:text-slate-700">別のアカウントでログインする</button>
 </div>
 </div>
-<main class="max-w-4xl mx-auto p-4">
+
+<main class="max-w-4xl mx-auto px-4 pt-4">
 <!-- ===== 1. 入力画面 ===== -->
 <div id="view-input">
 <!-- 1-1. 試合設定 -->
-<div id="step-meta" class="bg-white p-6 rounded-2xl shadow-sm border space-y-6">
-<h2 class="text-xl font-bold border-b pb-2">試合設定</h2>
-<div class="space-y-4">
-<div>
-<label class="text-[10px] font-bold text-slate-400 block mb-1">種目</label>
-<div class="flex gap-2">
-<button id="btn-type-doubles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold transition-colors btn-active" data-val="doubles">ダブルス</button>
-<button id="btn-type-singles" class="btn-type flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="singles">シングルス</button>
+<div id="step-meta" class="space-y-4">
+<div class="px-1">
+<p class="eyebrow text-blue-600">MATCH SETUP</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">試合設定</h2>
 </div>
-</div>
+
+<div class="card p-4 space-y-4">
 <div>
-<label class="text-[10px] font-bold text-slate-400 block mb-1">ゲーム数</label>
-<div class="flex gap-2">
-<button id="btn-gc-5" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="5">5回戦</button>
-<button id="btn-gc-7" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors btn-active" data-val="7">7回戦</button>
-<button id="btn-gc-9" class="btn-gc flex-1 py-3 rounded-xl border-2 font-bold transition-colors text-slate-400" data-val="9">9回戦</button>
+<span class="label">種目</span>
+<div class="seg">
+<button id="btn-type-doubles" class="btn-type seg-btn btn-active" data-val="doubles">ダブルス</button>
+<button id="btn-type-singles" class="btn-type seg-btn text-slate-500" data-val="singles">シングルス</button>
 </div>
 </div>
 <div>
-<label class="text-[10px] font-bold text-slate-400 block mb-1">試合日</label>
-<input type="date" id="in-date" class="w-full bg-slate-50 border p-4 rounded-xl font-bold text-slate-600">
+<span class="label">ゲーム数</span>
+<div class="seg">
+<button id="btn-gc-5" class="btn-gc seg-btn text-slate-500" data-val="5">5ゲーム</button>
+<button id="btn-gc-7" class="btn-gc seg-btn btn-active" data-val="7">7ゲーム</button>
+<button id="btn-gc-9" class="btn-gc seg-btn text-slate-500" data-val="9">9ゲーム</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="in-date" class="label">試合日</label>
+<input type="date" id="in-date" class="field">
 </div>
 <div>
-<label class="text-[10px] font-bold text-slate-400 block mb-1">大会名・試合種別</label>
-<select id="in-t" class="w-full bg-slate-50 border p-4 rounded-xl font-bold text-slate-600">
+<label for="in-t" class="label">大会名・試合種別</label>
+<select id="in-t" class="field">
 <option value="">大会名を選択</option>
 <option value="関西学生シングルス">関西学生シングルス</option>
 <option value="令和9年度関西学生ソフトテニス春季リーグ">令和9年度関西学生ソフトテニス春季リーグ</option>
@@ -137,377 +230,497 @@ Googleでログイン
 <option value="その他">その他</option>
 </select>
 </div>
-<div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
-<label class="text-[10px] font-black text-blue-800 block mb-2">自チーム情報</label>
-<div class="grid grid-cols-2 gap-2">
+</div>
+</div>
+
+<div class="card overflow-hidden">
+<div class="flex items-center gap-2 px-4 py-3 bg-blue-600 text-white">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span class="text-sm font-black">自チーム情報</span>
+</div>
+<div class="p-4 bg-blue-50/60 grid grid-cols-2 gap-3">
 <div class="space-y-2">
-<select id="in-p1" class="w-full bg-white border p-4 rounded-xl font-bold text-slate-600">
+<span class="label">選手1</span>
+<select id="in-p1" class="field on-tint">
 <option value="">選手を選択</option>
 </select>
-<select id="in-p1-grade" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600">
+<select id="in-p1-grade" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 <div id="area-p2" class="space-y-2">
-<select id="in-p2" class="w-full bg-white border p-4 rounded-xl font-bold text-slate-600">
+<span class="label">選手2</span>
+<select id="in-p2" class="field on-tint">
 <option value="">選手を選択</option>
 </select>
-<select id="in-p2-grade" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600">
+<select id="in-p2-grade" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 </div>
 </div>
-<div class="p-3 bg-red-50 rounded-xl border border-red-100">
-<label id="lbl-opp-team" class="text-[10px] font-black text-red-800 block mb-2">相手チーム・選手情報</label>
-<input type="text" id="in-opp" class="w-full bg-white border p-4 rounded-xl font-bold text-red-600 mb-2 shadow-sm" placeholder="相手チーム名（大学名等）">
+
+<div class="card overflow-hidden">
+<div class="flex items-center gap-2 px-4 py-3 bg-rose-600 text-white">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+<span id="lbl-opp-team" class="text-sm font-black min-w-0">相手チーム・選手情報</span>
+</div>
+<div class="p-4 bg-rose-50/60 space-y-3">
+<input type="text" id="in-opp" class="field on-tint" placeholder="相手チーム名（大学名等）">
 <!-- 対外戦用（手入力） -->
-<div id="opp-external" class="grid grid-cols-2 gap-2">
+<div id="opp-external" class="grid grid-cols-2 gap-3">
 <div class="space-y-2">
-<input type="text" id="in-opp-p1" class="w-full bg-white border p-4 rounded-xl font-bold shadow-sm text-slate-600" placeholder="相手選手1（入力）">
-<select id="in-opp-p1-grade" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600 shadow-sm">
+<input type="text" id="in-opp-p1" class="field on-tint" placeholder="相手選手1">
+<select id="in-opp-p1-grade" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 <div id="area-opp-p2" class="space-y-2">
-<input type="text" id="in-opp-p2" class="w-full bg-white border p-4 rounded-xl font-bold shadow-sm text-slate-600" placeholder="相手選手2（入力）">
-<select id="in-opp-p2-grade" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600 shadow-sm">
+<input type="text" id="in-opp-p2" class="field on-tint" placeholder="相手選手2">
+<select id="in-opp-p2-grade" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 </div>
 <!-- 対内戦用（プルダウン） -->
-<div id="opp-internal" class="hidden grid grid-cols-2 gap-2">
+<div id="opp-internal" class="hidden grid grid-cols-2 gap-3">
 <div class="space-y-2">
-<select id="in-opp-p1-internal" class="w-full bg-white border p-4 rounded-xl font-bold text-slate-600 shadow-sm">
+<select id="in-opp-p1-internal" class="field on-tint">
 <option value="">選手を選択</option>
 </select>
-<select id="in-opp-p1-grade-internal" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600 shadow-sm">
+<select id="in-opp-p1-grade-internal" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 <div id="area-opp-p2-internal" class="space-y-2">
-<select id="in-opp-p2-internal" class="w-full bg-white border p-4 rounded-xl font-bold text-slate-600 shadow-sm">
+<select id="in-opp-p2-internal" class="field on-tint">
 <option value="">選手を選択</option>
 </select>
-<select id="in-opp-p2-grade-internal" class="w-full bg-white border p-3 rounded-xl font-bold text-sm text-slate-600 shadow-sm">
+<select id="in-opp-p2-grade-internal" class="field on-tint">
 <option value="">学年</option>
 </select>
 </div>
 </div>
 </div>
 </div>
-<button id="btn-start" class="w-full bg-blue-700 text-white p-5 rounded-2xl font-black text-lg active:scale-95 transition-transform mt-6">試合開始</button>
+
+<button id="btn-start" class="w-full flex items-center justify-center gap-3 bg-[#0b1b34] text-white min-h-[64px] rounded-2xl font-black text-lg active:scale-95 transition-transform shadow-lg">
+<span class="w-9 h-9 rounded-full bg-[#d4f53c] grid place-items-center">
+<svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-[#0b1b34] ml-0.5"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+</span>
+試合開始
+</button>
 </div>
+
 <!-- 1-2. スコア記録 -->
-<div id="step-rec" class="hidden space-y-4">
-<div id="sc-board" class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl flex justify-between relative items-stretch transition-all mt-4">
-<div id="badge-final" class="hidden absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-4 py-1 rounded-full text-[10px] font-black shadow-lg z-10 whitespace-nowrap tracking-widest border border-white">🔥 FINAL GAME 🔥</div>
-<div id="badge-normal" class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-xs font-black shadow-md z-10 whitespace-nowrap border border-blue-200">※🎾をタップでサーブ変更</div>
-<div id="area-us-srv" class="text-center flex-1 flex flex-col justify-between relative cursor-pointer pt-2">
-<div id="srv-us" class="absolute -top-2 left-0 text-3xl animate-bounce drop-shadow-md hidden">🎾</div>
-<div class="mb-3">
-<div class="text-[10px] text-blue-400 font-black uppercase">OURS</div>
-<div id="disp-us-names" class="text-xl font-black leading-tight"></div>
+<div id="step-rec" class="hidden space-y-3">
+<div id="sc-board" class="scoreboard text-white px-3 pt-8 pb-5 rounded-[28px] shadow-xl flex justify-between relative items-stretch transition-all mt-5">
+<div id="badge-final" class="hidden absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#d4f53c] text-[#0b1b34] px-4 py-1.5 rounded-full text-xs font-black shadow-lg z-10 whitespace-nowrap tracking-widest">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+FINAL GAME
 </div>
-<div id="disp-g1" class="text-6xl font-black mb-1">0</div>
-<div id="disp-p1" class="inline-block self-center px-6 py-1 bg-blue-600 rounded-full text-lg font-black">0</div>
+<div id="badge-normal" class="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-white text-slate-700 px-4 py-1.5 rounded-full text-xs font-black shadow-md z-10 whitespace-nowrap border border-slate-200">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-blue-600"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
+チーム側をタップでサーブ権を切替
 </div>
-<div class="flex items-center px-4"><div class="h-24 w-px bg-slate-700"></div></div>
-<div id="area-opp-srv" class="text-center flex-1 flex flex-col justify-between relative cursor-pointer pt-2">
-<div id="srv-opp" class="absolute -top-2 right-0 text-3xl animate-bounce drop-shadow-md hidden">🎾</div>
-<div class="mb-3">
-<div class="text-[10px] text-red-400 font-black uppercase">OPP</div>
-<div id="disp-opp-name" class="text-xl font-black leading-tight"></div>
+<div id="area-us-srv" class="flex-1 min-w-0 text-center flex flex-col items-center relative cursor-pointer rounded-2xl pt-1 pb-1 active:bg-white/5 transition-colors">
+<div id="srv-us" class="absolute -top-1 left-0 w-9 h-9 animate-bounce hidden">
+<svg viewBox="0 0 24 24" class="w-9 h-9 ball-ico"><circle cx="12" cy="12" r="10" fill="#d4f53c"/><path d="M5.6 4.6a10 10 0 0 1 0 14.8M18.4 4.6a10 10 0 0 0 0 14.8" fill="none" stroke="#0b1b34" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
 </div>
-<div id="disp-g2" class="text-6xl font-black mb-1">0</div>
-<div id="disp-p2" class="inline-block self-center px-6 py-1 bg-red-600 rounded-full text-lg font-black">0</div>
+<span class="eyebrow text-blue-300">OURS</span>
+<div id="disp-us-names" class="text-[15px] font-black leading-snug mt-1 px-1 min-h-[2.6rem] name-wrap"></div>
+<div id="disp-g1" class="font-display text-[76px] font-extrabold leading-none mt-1">0</div>
+<div id="disp-p1" class="font-display mt-3 min-w-[76px] px-5 py-1 bg-blue-600 rounded-2xl text-[34px] font-bold leading-tight shadow-lg">0</div>
+</div>
+<div class="flex flex-col items-center justify-center px-2 gap-2">
+<div class="w-px flex-1 bg-white/10"></div>
+<span class="font-display text-sm font-bold text-slate-400">VS</span>
+<div class="w-px flex-1 bg-white/10"></div>
+</div>
+<div id="area-opp-srv" class="flex-1 min-w-0 text-center flex flex-col items-center relative cursor-pointer rounded-2xl pt-1 pb-1 active:bg-white/5 transition-colors">
+<div id="srv-opp" class="absolute -top-1 right-0 w-9 h-9 animate-bounce hidden">
+<svg viewBox="0 0 24 24" class="w-9 h-9 ball-ico"><circle cx="12" cy="12" r="10" fill="#d4f53c"/><path d="M5.6 4.6a10 10 0 0 1 0 14.8M18.4 4.6a10 10 0 0 0 0 14.8" fill="none" stroke="#0b1b34" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+</div>
+<span class="eyebrow text-rose-300">OPP</span>
+<div id="disp-opp-name" class="text-[15px] font-black leading-snug mt-1 px-1 min-h-[2.6rem] name-wrap"></div>
+<div id="disp-g2" class="font-display text-[76px] font-extrabold leading-none mt-1">0</div>
+<div id="disp-p2" class="font-display mt-3 min-w-[76px] px-5 py-1 bg-rose-600 rounded-2xl text-[34px] font-bold leading-tight shadow-lg">0</div>
 </div>
 </div>
-<div id="server-bar" class="flex items-center justify-between bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-2 shadow-sm">
-<div class="text-xs font-black text-slate-600 min-w-0 truncate">🎾 サーバー：<span id="server-name" class="text-sm text-slate-900"></span> <span id="server-side" class="text-[10px] font-bold"></span></div>
-<button id="btn-swap-server" class="shrink-0 ml-2 bg-white border-2 border-yellow-300 text-yellow-700 px-3 py-1.5 rounded-lg text-xs font-black active:scale-95 transition-transform">⇄ サーバー交代</button>
+
+<div id="server-bar" class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-2xl pl-3 pr-2 py-2 shadow-sm">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-10 h-10 rounded-xl bg-[#0b1b34] grid place-items-center shrink-0">
+<svg viewBox="0 0 24 24" fill="none" stroke="#d4f53c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="9"></circle><path d="M6 5.3a9 9 0 0 1 0 13.4"></path><path d="M18 5.3a9 9 0 0 0 0 13.4"></path></svg>
+</span>
+<div class="min-w-0">
+<div class="text-[11px] font-black text-slate-400 leading-none">サーバー</div>
+<div class="flex flex-wrap items-baseline gap-x-1 leading-tight mt-1"><span id="server-name" class="text-[17px] font-black text-slate-900"></span> <span id="server-side" class="text-xs font-black"></span></div>
 </div>
-<div class="flex justify-between gap-3">
-<button id="btn-undo" disabled class="flex-1 flex justify-center items-center gap-2 bg-slate-200 text-slate-700 px-4 py-4 rounded-xl text-sm font-black disabled:opacity-30 active:scale-95 transition-transform shadow-md hover:bg-slate-300">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+</div>
+<button id="btn-swap-server" class="shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 min-h-[44px] rounded-xl text-[13px] font-black active:scale-95 transition-transform hover:bg-slate-200">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
+サーバー交代
+</button>
+</div>
+
+<div class="flex gap-2">
+<button id="btn-undo" disabled class="flex-1 flex justify-center items-center gap-2 bg-white border-2 border-slate-200 text-slate-800 min-h-[52px] rounded-2xl text-[15px] font-black disabled:opacity-40 active:scale-95 transition-transform shadow-sm">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
 訂正（1手戻る）
 </button>
-<button id="btn-cancel" class="flex items-center justify-center gap-1 bg-red-50 text-red-500 px-4 py-4 rounded-xl text-xs font-black active:scale-95 transition-transform shadow-sm hover:bg-red-100">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+<button id="btn-cancel" class="flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 border-2 border-rose-100 px-4 min-h-[52px] rounded-2xl text-sm font-black active:scale-95 transition-transform hover:bg-rose-100">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 中止
 </button>
 </div>
-<div class="grid grid-cols-2 gap-3">
-<div class="bg-white p-3 rounded-2xl border shadow-sm">
-<label class="text-[10px] font-black text-slate-400 block mb-2">1. サーブ</label>
-<div class="flex gap-2 h-24">
-<button id="btn-st-1" class="btn-st flex-1 rounded-xl border-2 font-black text-2xl text-slate-300 transition-colors" data-val="1">1st</button>
-<button id="btn-st-2" class="btn-st flex-1 rounded-xl border-2 font-black text-2xl text-slate-300 transition-colors" data-val="2">2nd</button>
-<button id="btn-df" class="flex-1 rounded-xl border-2 border-red-100 font-black text-red-500 hover:bg-red-50 active:scale-95 transition-all flex flex-col items-center justify-center bg-white shadow-sm">
-<span class="text-xl">DF</span>
-<span class="text-[9px] mt-1 whitespace-nowrap">ダブルフォルト</span>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="card p-3">
+<div class="flex items-center gap-2 mb-2 px-1">
+<span class="step-no">1</span>
+<span class="text-sm font-black text-slate-800">サーブ</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button id="btn-st-1" class="btn-st choice h-16 font-display text-[28px] font-bold text-slate-500" data-val="1">1st</button>
+<button id="btn-st-2" class="btn-st choice h-16 font-display text-[28px] font-bold text-slate-500" data-val="2">2nd</button>
+<button id="btn-df" class="h-16 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-600 flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-rose-100">
+<span class="font-display text-[26px] font-bold leading-none">DF</span>
+<span class="text-[11px] font-black mt-1 whitespace-nowrap">ダブルフォルト</span>
 </button>
 </div>
 </div>
-<div class="bg-white p-3 rounded-2xl border shadow-sm">
-<label class="text-[10px] font-black text-slate-400 block mb-2">2. 展開</label>
-<div class="flex gap-1 h-24">
-<button id="btn-fm-cross_left" class="btn-fm flex-1 rounded-xl border-2 flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 transition-colors" data-val="cross_left">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mb-1"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></svg><span class="text-[10px] font-black">正クロス</span>
+<div class="card p-3">
+<div class="flex items-center gap-2 mb-2 px-1">
+<span class="step-no">2</span>
+<span class="text-sm font-black text-slate-800">展開</span>
+<span class="text-[11px] font-bold text-slate-400 truncate">同じボタンを再タップで「展開なし」</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button id="btn-fm-cross_left" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="cross_left">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></svg><span class="text-xs font-black mt-0.5">正クロス</span>
 </button>
-<button id="btn-fm-straight" class="btn-fm flex-1 rounded-xl border-2 flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 transition-colors" data-val="straight">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mb-1"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg><span class="text-[10px] font-black">ストレート</span>
+<button id="btn-fm-straight" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="straight">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg><span class="text-xs font-black mt-0.5">ストレート</span>
 </button>
-<button id="btn-fm-cross_right" class="btn-fm flex-1 rounded-xl border-2 flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 transition-colors" data-val="cross_right">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mb-1"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg><span class="text-[10px] font-black">逆クロス</span>
+<button id="btn-fm-cross_right" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="cross_right">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg><span class="text-xs font-black mt-0.5">逆クロス</span>
 </button>
 </div>
 </div>
 </div>
-<div class="grid grid-cols-2 gap-2 sm:gap-4 h-[55vh] min-h-[500px]">
-<div class="bg-blue-50 p-2 sm:p-4 rounded-2xl border border-blue-100 shadow-inner flex flex-col overflow-hidden">
-<div class="overflow-y-auto custom-scrollbar pr-1 h-full pb-4">
-<p class="text-[10px] sm:text-xs font-black text-blue-800 mb-2 px-1">自チームが獲得したポイント</p>
-<div id="us-pts" class="grid grid-cols-2 gap-1 sm:gap-2 mb-4"></div>
-<p class="text-[10px] sm:text-xs font-black text-blue-800 mt-2 mb-2 px-1 border-t border-blue-200 pt-2">相手のミスによるポイント</p>
+
+<div class="rec-pad space-y-2">
+<p class="pt-hint flex items-center justify-center gap-1.5 text-[13px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-xl py-2 px-3">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+サーブと展開を選ぶと入力できます
+</p>
+<div class="grid grid-cols-2 gap-2 sm:gap-4 h-[58vh] min-h-[520px]">
+<div class="bg-blue-50 rounded-3xl border border-blue-100 flex flex-col overflow-hidden">
+<div class="shrink-0 bg-blue-600 text-white px-3 py-2 text-center">
+<div class="text-[15px] font-black leading-tight">自チームに +1</div>
+</div>
+<div class="overflow-y-auto custom-scrollbar flex-1 p-2 sm:p-3 pb-4">
+<p class="pt-sub text-blue-900">自チームが獲得したポイント</p>
+<div id="us-pts" class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-4"></div>
+<p class="pt-sub text-blue-900 pt-3 border-t border-blue-200">相手のミスによるポイント</p>
 <div id="us-miss"></div>
 </div>
 </div>
-<div class="bg-red-50 p-2 sm:p-4 rounded-2xl border border-red-100 shadow-inner flex flex-col overflow-hidden">
-<div class="overflow-y-auto custom-scrollbar pr-1 h-full pb-4">
-<p class="text-[10px] sm:text-xs font-black text-red-800 mb-2 px-1">相手チームが獲得したポイント</p>
-<div id="opp-pts" class="grid grid-cols-2 gap-1 sm:gap-2 mb-4"></div>
-<p class="text-[10px] sm:text-xs font-black text-red-800 mt-2 mb-2 px-1 border-t border-red-200 pt-2">自チームのミスによるポイント</p>
+<div class="bg-rose-50 rounded-3xl border border-rose-100 flex flex-col overflow-hidden">
+<div class="shrink-0 bg-rose-600 text-white px-3 py-2 text-center">
+<div class="text-[15px] font-black leading-tight">相手に +1</div>
+</div>
+<div class="overflow-y-auto custom-scrollbar flex-1 p-2 sm:p-3 pb-4">
+<p class="pt-sub text-rose-900">相手チームが獲得したポイント</p>
+<div id="opp-pts" class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-4"></div>
+<p class="pt-sub text-rose-900 pt-3 border-t border-rose-200">自チームのミスによるポイント</p>
 <div id="opp-miss"></div>
 </div>
 </div>
 </div>
+</div>
+
 <!-- リアルタイム分析セクション -->
-<div class="bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl mt-6 border border-slate-700">
-<h3 class="text-[11px] font-black text-white flex items-center gap-1 mb-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-emerald-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-LIVE ANALYTICS <span class="text-[9px] text-slate-400 font-bold ml-1">リアルタイム分析</span>
+<div class="bg-[#0b1b34] p-4 sm:p-5 rounded-3xl shadow-xl mt-4">
+<h3 class="flex items-center gap-2 mb-3">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#d4f53c]"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+<span class="font-display text-lg font-extrabold italic tracking-wide text-white">LIVE ANALYTICS</span>
+<span class="text-xs text-slate-400 font-bold">リアルタイム分析</span>
 </h3>
 <div id="live-stats-container">
-<p class="text-xs text-slate-500 font-bold text-center py-4">ポイントが記録されると表示されます</p>
+<p class="text-sm text-slate-400 font-bold text-center py-4">ポイントが記録されると表示されます</p>
 </div>
 </div>
 </div>
+
 <!-- 1-3. 結果サマリー -->
-<div id="step-sum" class="hidden bg-white p-10 rounded-3xl shadow-2xl text-center">
-<div class="flex justify-center mb-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-16 h-16 text-yellow-400"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
-<h2 class="text-2xl font-black mb-2 italic mt-4">MATCH COMPLETE</h2>
-<p id="sum-t" class="text-slate-400 text-xs font-bold mb-6"></p>
-<div class="flex justify-center items-center gap-8 mb-10">
-<div class="text-center">
-<div id="sum-us-n" class="text-sm font-black text-blue-600 mb-1"></div>
-<div id="sum-us-g" class="text-6xl font-black text-blue-600">0</div>
+<div id="step-sum" class="hidden card p-6 sm:p-10 text-center mt-2">
+<div class="w-16 h-16 mx-auto rounded-2xl bg-[#0b1b34] grid place-items-center mb-4 shadow-lg">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 text-[#d4f53c]"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
 </div>
-<div class="text-2xl font-black text-slate-200">VS</div>
-<div class="text-center">
-<div id="sum-opp-n" class="text-sm font-black text-red-600 mb-1"></div>
-<div id="sum-opp-g" class="text-6xl font-black text-red-600">0</div>
+<p class="eyebrow text-blue-600">FINISH</p>
+<h2 class="font-display text-4xl font-extrabold italic text-slate-900 leading-none mt-1">MATCH COMPLETE</h2>
+<p id="sum-t" class="text-slate-500 text-sm font-bold mt-2 mb-6"></p>
+<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 mb-8 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+<div class="text-center min-w-0">
+<div id="sum-us-n" class="text-sm font-black text-blue-700 mb-1 name-wrap"></div>
+<div id="sum-us-g" class="font-display text-7xl font-extrabold text-blue-600 leading-none">0</div>
+</div>
+<div class="font-display text-2xl font-bold text-slate-300">VS</div>
+<div class="text-center min-w-0">
+<div id="sum-opp-n" class="text-sm font-black text-rose-700 mb-1 name-wrap"></div>
+<div id="sum-opp-g" class="font-display text-7xl font-extrabold text-rose-600 leading-none">0</div>
 </div>
 </div>
-<button id="btn-save" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-lg shadow-xl active:scale-95 transition-transform disabled:opacity-50">データを保存して終了</button>
-<button id="btn-sum-undo" class="w-full mt-3 bg-slate-100 text-slate-600 py-3 rounded-2xl font-black text-sm active:scale-95 transition-transform">最後のポイントを訂正する</button>
+<button id="btn-save" class="w-full bg-blue-600 text-white min-h-[60px] rounded-2xl font-black text-lg shadow-lg active:scale-95 transition-transform disabled:opacity-50">データを保存して終了</button>
+<button id="btn-sum-undo" class="w-full mt-3 bg-slate-100 text-slate-700 min-h-[52px] rounded-2xl font-black text-sm active:scale-95 transition-transform">最後のポイントを訂正する</button>
 </div>
 </div>
+
 <!-- 選手選択モーダル (自チーム・相手チーム共通) -->
-<div id="modal-player-select" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform transition-all scale-100">
-<p id="modal-player-select-title" class="text-center text-sm font-black text-blue-600 mb-6">対象の選手を選択</p>
-<div class="grid grid-cols-2 gap-4">
-<button id="btn-sel-p1" class="bg-slate-50 text-slate-700 border-2 border-slate-200 p-6 rounded-2xl font-black text-lg active:scale-95"></button>
-<button id="btn-sel-p2" class="bg-slate-50 text-slate-700 border-2 border-slate-200 p-6 rounded-2xl font-black text-lg active:scale-95"></button>
+<div id="modal-player-select" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl mb-2">
+<div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-blue-600 grid place-items-center mb-3">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
 </div>
-<button id="btn-sel-cancel" class="mt-6 w-full py-3 text-slate-400 font-bold text-sm underline active:text-slate-600">キャンセル</button>
+<p id="modal-player-select-title" class="text-center text-lg font-black text-slate-900 mb-5">対象の選手を選択</p>
+<div class="grid grid-cols-2 gap-3">
+<button id="btn-sel-p1" class="min-h-[88px] bg-slate-50 text-slate-800 border-2 border-slate-200 p-4 rounded-2xl font-black text-lg active:scale-95 active:border-blue-500 transition-transform break-all"></button>
+<button id="btn-sel-p2" class="min-h-[88px] bg-slate-50 text-slate-800 border-2 border-slate-200 p-4 rounded-2xl font-black text-lg active:scale-95 active:border-blue-500 transition-transform break-all"></button>
+</div>
+<button id="btn-sel-cancel" class="mt-4 w-full min-h-[48px] text-slate-500 font-bold text-sm underline active:text-slate-700">キャンセル</button>
 </div>
 </div>
 <!-- 入力中止確認モーダル -->
-<div id="modal-cancel-confirm" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform transition-all scale-100 text-center">
-<div class="w-12 h-12 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+<div id="modal-cancel-confirm" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center mb-2">
+<div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 </div>
-<p class="text-sm font-black text-slate-800 mb-6">本当に入力を中止しますか？<br><span class="text-xs text-slate-400 font-bold mt-2 block">ここまでの記録はすべて破棄されます。</span></p>
+<p class="text-base font-black text-slate-900 mb-6">本当に入力を中止しますか？<br><span class="text-sm text-slate-500 font-bold mt-2 block">ここまでの記録はすべて破棄されます。</span></p>
 <div class="grid grid-cols-2 gap-3">
-<button id="btn-cancel-yes" class="bg-red-500 text-white p-4 rounded-xl font-black text-sm active:scale-95 transition-transform">はい</button>
-<button id="btn-cancel-no" class="bg-slate-100 text-slate-600 p-4 rounded-xl font-black text-sm active:scale-95 transition-transform">いいえ</button>
+<button id="btn-cancel-yes" class="bg-rose-600 text-white min-h-[52px] rounded-2xl font-black text-base active:scale-95 transition-transform">はい</button>
+<button id="btn-cancel-no" class="bg-slate-100 text-slate-700 min-h-[52px] rounded-2xl font-black text-base active:scale-95 transition-transform">いいえ</button>
 </div>
 </div>
 </div>
+
 <!-- ===== 2. 個人分析画面 ===== -->
-<div id="view-player" class="hidden space-y-6">
+<div id="view-player" class="hidden space-y-4">
+<div class="px-1">
+<p class="eyebrow text-blue-600">PLAYER ANALYTICS</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">個人分析</h2>
+</div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<div class="bg-white p-4 rounded-2xl border shadow-sm">
-<label class="text-[10px] font-black text-slate-400 block mb-1">対象の自チーム選手</label>
-<select id="sel-player" class="w-full p-3 border rounded-xl font-black bg-slate-50 text-sm">
+<div class="card p-4">
+<label for="sel-player" class="label">対象の自チーム選手</label>
+<select id="sel-player" class="field">
 <option value="">-- 選択 --</option>
 </select>
 </div>
-<div class="bg-white p-4 rounded-2xl border shadow-sm">
-<label class="text-[10px] font-black text-slate-400 block mb-1">対象試合</label>
-<select id="sel-player-match" class="w-full p-3 border rounded-xl font-black bg-slate-50 text-sm mb-2" disabled>
+<div class="card p-4">
+<label for="sel-player-match" class="label">対象試合</label>
+<select id="sel-player-match" class="field" disabled>
 <option value="ALL">全ての試合</option>
 </select>
-<div id="player-match-action" class="hidden text-right">
-<button id="btn-delete-player-match" class="text-[10px] text-red-500 font-bold underline active:opacity-50 hover:text-red-700">この試合データを削除</button>
+<div id="player-match-action" class="hidden text-right mt-2">
+<button id="btn-delete-player-match" class="inline-flex items-center gap-1 text-xs text-rose-600 font-bold px-2 py-1.5 rounded-lg hover:bg-rose-50 active:opacity-50">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+この試合データを削除
+</button>
 </div>
 </div>
 </div>
 <div id="player-stats" class="hidden space-y-4"></div>
 </div>
+
 <!-- ===== 2.5 対戦相手分析画面 ===== -->
-<div id="view-opponent" class="hidden space-y-6">
+<div id="view-opponent" class="hidden space-y-4">
+<div class="px-1">
+<p class="eyebrow text-rose-600">SCOUTING</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">スカウティング</h2>
+</div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<div class="bg-white p-4 rounded-2xl border shadow-sm border-red-100">
-<label class="text-[10px] font-black text-red-500 block mb-1">対象の相手選手</label>
-<select id="sel-opponent" class="w-full p-3 border rounded-xl font-black bg-red-50 text-red-900 text-sm">
+<div class="card p-4">
+<label for="sel-opponent" class="label">対象の相手選手</label>
+<select id="sel-opponent" class="field">
 <option value="">-- 選択 --</option>
 </select>
 </div>
-<div class="bg-white p-4 rounded-2xl border shadow-sm border-red-100">
-<label class="text-[10px] font-black text-red-500 block mb-1">対象試合</label>
-<select id="sel-opponent-match" class="w-full p-3 border rounded-xl font-black bg-red-50 text-red-900 text-sm mb-2" disabled>
+<div class="card p-4">
+<label for="sel-opponent-match" class="label">対象試合</label>
+<select id="sel-opponent-match" class="field" disabled>
 <option value="ALL">全ての試合</option>
 </select>
-<div id="opponent-match-action" class="hidden text-right">
-<button id="btn-delete-opponent-match" class="text-[10px] text-red-500 font-bold underline active:opacity-50 hover:text-red-700">この試合データを削除</button>
+<div id="opponent-match-action" class="hidden text-right mt-2">
+<button id="btn-delete-opponent-match" class="inline-flex items-center gap-1 text-xs text-rose-600 font-bold px-2 py-1.5 rounded-lg hover:bg-rose-50 active:opacity-50">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+この試合データを削除
+</button>
 </div>
 </div>
 </div>
 <div id="opponent-stats" class="hidden space-y-4"></div>
 </div>
+
 <!-- ===== 3. チーム画面 ===== -->
 <div id="view-team" class="hidden space-y-4">
-<div class="bg-white p-4 rounded-2xl border shadow-sm flex items-center justify-between">
-<div>
-<label class="text-[10px] font-black text-slate-400 block mb-1">表示期間</label>
-<select id="sel-team-period" class="p-2 border rounded-lg font-black bg-slate-50 text-sm min-w-[120px]">
+<div class="px-1">
+<p class="eyebrow text-blue-600">TEAM</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">チーム</h2>
+</div>
+<div class="card p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+<div class="sm:w-64">
+<label for="sel-team-period" class="label">表示期間</label>
+<select id="sel-team-period" class="field">
 <option value="ALL">通算（すべて）</option>
 </select>
 </div>
-<div class="flex flex-col sm:flex-row gap-2">
-<button id="btn-csv-matches" class="flex items-center gap-1 text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-2 rounded-lg hover:bg-blue-100 shadow-sm active:scale-95">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+<div class="grid grid-cols-2 gap-2">
+<button id="btn-csv-matches" class="flex items-center justify-center gap-1.5 text-xs font-black text-blue-700 bg-blue-50 border border-blue-100 px-3 min-h-[44px] rounded-xl hover:bg-blue-100 active:scale-95">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
 試合一覧CSV
 </button>
-<button id="btn-csv-points" class="flex items-center gap-1 text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-2 rounded-lg hover:bg-blue-100 shadow-sm active:scale-95">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+<button id="btn-csv-points" class="flex items-center justify-center gap-1.5 text-xs font-black text-blue-700 bg-blue-50 border border-blue-100 px-3 min-h-[44px] rounded-xl hover:bg-blue-100 active:scale-95">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
 ポイント明細CSV
 </button>
 </div>
 </div>
 <div id="team-stats" class="grid grid-cols-2 gap-3 hidden">
-<div class="bg-slate-800 text-white p-4 rounded-2xl shadow-md">
-<p class="text-[10px] font-bold text-slate-300 mb-1">チーム勝率（対外戦）</p>
-<p id="team-wr" class="text-3xl font-black">-</p>
+<div class="bg-[#0b1b34] text-white p-4 rounded-2xl shadow-lg">
+<p class="text-xs font-bold text-slate-300 mb-1">チーム勝率（対外戦）</p>
+<p id="team-wr" class="font-display text-4xl font-extrabold text-[#d4f53c] leading-none">-</p>
 </div>
-<div class="bg-white border p-4 rounded-2xl shadow-sm">
-<p class="text-[10px] font-bold text-slate-500 mb-1">公式総試合数 / 今月</p>
-<p class="text-2xl font-black text-slate-800"><span id="team-total-matches">-</span> <span class="text-sm text-slate-400 ml-1">/ <span id="team-month-matches">-</span></span></p>
+<div class="card p-4">
+<p class="text-xs font-bold text-slate-500 mb-1">公式総試合数 / 今月</p>
+<p class="font-display text-4xl font-extrabold text-slate-900 leading-none"><span id="team-total-matches">-</span> <span class="text-xl text-slate-400 ml-1">/ <span id="team-month-matches">-</span></span></p>
 </div>
 </div>
 <!-- チーム全体の強み・課題のグラフセクション -->
-<div id="team-common-stats" class="bg-white p-5 rounded-2xl border shadow-sm hidden space-y-5">
-<h3 class="text-xs font-black text-slate-700 flex items-center gap-1">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-部内全体の戦術傾向（対内外すべてのデータ）
+<div id="team-common-stats" class="card p-5 hidden space-y-4">
+<h3 class="sec-title">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+部内全体の戦術傾向<span class="text-xs font-bold text-slate-400">（対内外すべてのデータ）</span>
 </h3>
-<div id="team-tactics" class="space-y-5"></div>
+<div id="team-tactics" class="space-y-4"></div>
 </div>
 <!-- ペア別勝率＆対戦校勝率のコンテナ -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden" id="team-rank-container">
-<div id="team-pair-rank" class="bg-white p-4 rounded-2xl border shadow-sm">
-<h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ペア別勝率ランキング</h3>
-<div id="pair-list" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2"></div>
+<div id="team-pair-rank" class="card p-5">
+<h3 class="sec-title mb-3">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+ペア別勝率ランキング
+</h3>
+<div id="pair-list" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1"></div>
 </div>
-<div id="team-school-rank" class="bg-white p-4 rounded-2xl border shadow-sm">
-<h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg> 対戦校 勝率ランキング</h3>
-<div id="school-list" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2"></div>
+<div id="team-school-rank" class="card p-5">
+<h3 class="sec-title mb-3">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></span>
+対戦校 勝率ランキング
+</h3>
+<div id="school-list" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1"></div>
 </div>
 </div>
-<div class="flex justify-between items-center px-1 mb-2 mt-6">
-<h3 class="text-sm font-black text-slate-400">試合履歴</h3>
+<div class="flex items-center gap-2 px-1 pt-2">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-slate-500"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+<h3 class="text-base font-black text-slate-700">試合履歴</h3>
 </div>
-<div id="team-list" class="space-y-4"></div>
+<div id="team-list" class="space-y-3"></div>
 </div>
+
 <!-- ===== 4. 部員管理画面（管理者のみ） ===== -->
 <div id="view-members" class="hidden space-y-4">
-<div class="bg-white p-5 rounded-2xl border shadow-sm">
-<h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-2">📝 承認待ちの申請 <span id="pending-count" class="text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full"></span></h3>
+<div class="px-1">
+<p class="eyebrow text-blue-600">MEMBERS</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">部員管理</h2>
+</div>
+<div class="card p-5">
+<h3 class="sec-title mb-4">
+<span class="sec-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></span>
+承認待ちの申請 <span id="pending-count" class="text-xs bg-rose-500 text-white px-2 py-0.5 rounded-full"></span>
+</h3>
 <div id="pending-list" class="space-y-3"></div>
 </div>
-<div class="bg-white p-5 rounded-2xl border shadow-sm">
-<h3 class="text-xs font-black text-slate-700 mb-1">👥 部員一覧</h3>
-<p id="members-nendo" class="text-[10px] font-bold text-slate-400 mb-3"></p>
-<div id="member-list" class="space-y-4"></div>
+<div class="card p-5">
+<h3 class="sec-title mb-1">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+部員一覧
+</h3>
+<p id="members-nendo" class="text-xs font-bold text-slate-400 mb-4 ml-10"></p>
+<div id="member-list" class="space-y-5"></div>
 </div>
 </div>
 </main>
+
 <!-- 部員情報の編集モーダル（管理者） -->
-<div id="modal-member-edit" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-3">
-<p class="text-sm font-black text-slate-800">部員情報の編集</p>
-<p id="edit-email" class="text-[10px] font-bold text-slate-400 break-all"></p>
+<div id="modal-member-edit" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 mb-2 max-h-[92vh] overflow-y-auto">
 <div>
-<label for="edit-name" class="text-[10px] font-black text-slate-400 block mb-1">氏名</label>
-<input id="edit-name" type="text" maxlength="30" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700">
-<p class="text-[9px] font-bold text-amber-600 mt-1">※氏名を変えると、旧氏名で記録された過去の試合とは別人として集計されます</p>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<div>
-<label for="edit-enroll" class="text-[10px] font-black text-slate-400 block mb-1">入学年度</label>
-<select id="edit-enroll" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm"></select>
+<p class="text-lg font-black text-slate-900">部員情報の編集</p>
+<p id="edit-email" class="text-xs font-bold text-slate-400 break-all"></p>
 </div>
 <div>
-<label for="edit-kind" class="text-[10px] font-black text-slate-400 block mb-1">区分</label>
-<select id="edit-kind" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm">
+<label for="edit-name" class="label">氏名</label>
+<input id="edit-name" type="text" maxlength="30" class="field">
+<p class="text-[11px] font-bold text-amber-700 mt-1.5 leading-snug">※氏名を変えると、旧氏名で記録された過去の試合とは別人として集計されます</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label for="edit-enroll" class="label">入学年度</label>
+<select id="edit-enroll" class="field"></select>
+</div>
+<div>
+<label for="edit-kind" class="label">区分</label>
+<select id="edit-kind" class="field">
 <option value="player">選手</option>
 <option value="staff">スタッフ</option>
 </select>
 </div>
 </div>
 <div>
-<label for="edit-role" class="text-[10px] font-black text-slate-400 block mb-1">権限</label>
-<select id="edit-role" class="w-full bg-slate-50 border p-3 rounded-xl font-bold text-slate-700 text-sm">
+<label for="edit-role" class="label">権限</label>
+<select id="edit-role" class="field">
 <option value="member">一般部員</option>
 <option value="admin">管理者</option>
 </select>
 </div>
-<div class="grid grid-cols-2 gap-3 pt-2">
-<button id="btn-edit-save" class="bg-blue-600 text-white p-3 rounded-xl font-black text-sm active:scale-95 transition-transform">保存</button>
-<button id="btn-edit-cancel" class="bg-slate-100 text-slate-600 p-3 rounded-xl font-black text-sm active:scale-95 transition-transform">キャンセル</button>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<button id="btn-edit-save" class="bg-blue-600 text-white min-h-[52px] rounded-2xl font-black text-base active:scale-95 transition-transform">保存</button>
+<button id="btn-edit-cancel" class="bg-slate-100 text-slate-700 min-h-[52px] rounded-2xl font-black text-base active:scale-95 transition-transform">キャンセル</button>
 </div>
-<button id="btn-edit-delete" class="w-full pt-2 text-xs text-red-500 font-bold underline">この部員の登録を削除</button>
+<button id="btn-edit-delete" class="w-full min-h-[44px] text-sm text-rose-600 font-bold underline">この部員の登録を削除</button>
 </div>
 </div>
+
 <!-- ナビゲーションバー -->
-<nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-2 pb-6 flex justify-around shadow-2xl z-50">
-<button id="nav-input" class="nav-btn flex flex-col items-center p-2 rounded-xl transition-all text-blue-600 bg-blue-50 scale-105" data-val="input">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-<span class="text-[10px] mt-1 font-bold">入力</span>
+<nav class="navbar fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 shadow-2xl z-50">
+<div class="max-w-4xl mx-auto flex justify-around px-1 pt-2">
+<button id="nav-input" class="nav-btn flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-blue-600 bg-blue-50 scale-105" data-val="input">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+<span class="text-[11px] mt-1 font-black">入力</span>
 </button>
-<button id="nav-player" class="nav-btn flex flex-col items-center p-2 rounded-xl transition-all text-slate-400" data-val="player">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-<span class="text-[10px] mt-1 font-bold">個人</span>
+<button id="nav-player" class="nav-btn flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="player">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+<span class="text-[11px] mt-1 font-black">個人</span>
 </button>
-<button id="nav-opponent" class="nav-btn flex flex-col items-center p-2 rounded-xl transition-all text-slate-400" data-val="opponent">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-<span class="text-[10px] mt-1 font-bold">スカウティング</span>
+<button id="nav-opponent" class="nav-btn flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="opponent">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+<span class="text-[11px] mt-1 font-black">スカウティング</span>
 </button>
-<button id="nav-team" class="nav-btn flex flex-col items-center p-2 rounded-xl transition-all text-slate-400" data-val="team">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-<span class="text-[10px] mt-1 font-bold">チーム</span>
+<button id="nav-team" class="nav-btn flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="team">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span class="text-[11px] mt-1 font-black">チーム</span>
 </button>
-<button id="nav-members" class="nav-btn hidden relative flex flex-col items-center p-2 rounded-xl transition-all text-slate-400" data-val="members">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-<span class="text-[10px] mt-1 font-bold">部員管理</span>
-<span id="nav-members-badge" class="hidden absolute top-0 right-0 bg-red-500 text-white text-[9px] font-black rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center"></span>
+<button id="nav-members" class="nav-btn hidden relative flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="members">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<span class="text-[11px] mt-1 font-black">部員管理</span>
+<span id="nav-members-badge" class="hidden absolute top-0 right-1 bg-rose-500 text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center"></span>
 </button>
+</div>
 </nav>
+
 <!-- アプリケーション・ロジック -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -646,6 +859,29 @@ const Utils = {
 };
 
 // =====================================================================
+// アイコン（Lucide: ISC License / Tabler Icons: MIT License の SVG パス）
+// =====================================================================
+const ICONS = {
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M6 5.3a9 9 0 0 1 0 13.4"/><path d="M18 5.3a9 9 0 0 0 0 13.4"/>',
+  chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  trendUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  alertCircle: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  xOctagon: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+  swords: '<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/>',
+  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.33"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>'
+};
+const ico = (name, cls = 'w-4 h-4') =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls} shrink-0" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+// =====================================================================
 // 部員（自己登録＋管理者承認）
 // =====================================================================
 const Members = {
@@ -715,7 +951,7 @@ const Charts = {
     .map((d, i) => ({ ...d, color: COLORS.palette[i % COLORS.palette.length] })),
 
   pie: (dataArr, total) => {
-    if (!total || dataArr.length === 0) return '<p class="text-xs text-slate-400 font-bold mt-2">データがありません</p>';
+    if (!total || dataArr.length === 0) return '<p class="text-sm text-slate-400 font-bold mt-3">データがありません</p>';
     let cur = 0;
     const stops = [];
     const legend = dataArr.map(d => {
@@ -723,23 +959,23 @@ const Charts = {
       stops.push(`${d.color} ${cur}% ${cur + pct}%`);
       cur += pct;
       return `
-        <div class="flex items-center justify-between text-[9px] mb-1.5 border-b border-slate-100 pb-1">
-          <div class="flex items-center gap-1.5 truncate">
+        <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100 last:border-0">
+          <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.color}"></span>
             <span class="font-bold text-slate-700 truncate">${esc(d.label)}</span>
           </div>
-          <span class="text-slate-600 font-mono shrink-0 ml-2">${pct.toFixed(1)}% <span class="text-[8px] text-slate-400">(${d.count})</span></span>
+          <span class="shrink-0 ml-2"><span class="font-display text-sm font-bold text-slate-800">${pct.toFixed(1)}%</span> <span class="text-[11px] text-slate-400">(${d.count})</span></span>
         </div>`;
     }).join('');
     return `
-      <div class="flex items-center gap-4 mt-2">
-        <div class="relative w-20 h-20 rounded-full shrink-0 shadow-md border border-white" style="background: conic-gradient(${stops.join(', ')});">
-          <div class="absolute inset-0 m-auto w-[44px] h-[44px] bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
-            <span class="text-[7px] font-black text-slate-400 leading-none mb-0.5">TOTAL</span>
-            <span class="text-xs font-black text-slate-700 leading-none">${total}</span>
+      <div class="flex items-center gap-4 mt-3">
+        <div class="relative w-24 h-24 rounded-full shrink-0 shadow-md border-2 border-white" style="background: conic-gradient(${stops.join(', ')});">
+          <div class="absolute inset-0 m-auto w-[58px] h-[58px] bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
+            <span class="font-display text-[10px] font-bold text-slate-400 leading-none tracking-widest">TOTAL</span>
+            <span class="font-display text-xl font-extrabold text-slate-800 leading-none mt-0.5">${total}</span>
           </div>
         </div>
-        <div class="flex-1 overflow-y-auto max-h-20 custom-scrollbar pr-1 min-w-0">${legend}</div>
+        <div class="flex-1 overflow-y-auto max-h-28 custom-scrollbar pr-1 min-w-0">${legend}</div>
       </div>`;
   },
 
@@ -750,9 +986,9 @@ const Charts = {
     })
     .sort(byCountDesc)
     .map(p => `
-      <div><div class="flex justify-between text-[9px] font-bold text-slate-700 mb-1"><span>[${esc(Utils.fmLabel(p.fm))}] ${esc(p.label)}</span><span class="${textClass}">${p.r}% (${p.count})</span></div>
-      <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="${barClass} h-full rounded-full" style="width: ${p.r}%"></div></div></div>`)
-    .join('') || '<p class="text-[10px] text-slate-400 font-bold">データがありません</p>',
+      <div><div class="flex justify-between items-baseline gap-2 text-xs font-bold text-slate-700 mb-1"><span class="min-w-0 truncate"><span class="text-slate-400">[${esc(Utils.fmLabel(p.fm))}]</span> ${esc(p.label)}</span><span class="shrink-0 ${textClass}"><span class="font-display text-sm font-bold">${p.r}%</span> <span class="text-[11px]">(${p.count})</span></span></div>
+      <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="${barClass} h-full rounded-full" style="width: ${p.r}%"></div></div></div>`)
+    .join('') || '<p class="text-sm text-slate-400 font-bold">データがありません</p>',
 
   // 勝率ランキング（ペア・対戦校・相手選手で共通）
   winRateRank: (obj) => Object.entries(obj)
@@ -760,33 +996,33 @@ const Charts = {
     .filter(p => p.t > 0)
     .sort((a, b) => b.wr - a.wr || b.t - a.t)
     .map((p, idx) => `
-      <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xs font-black text-slate-400 w-4">${idx + 1}.</span>
-          <span class="text-sm font-black text-slate-700 truncate">${esc(p.k)}</span>
+      <div class="flex justify-between items-center gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-100">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-lg grid place-items-center font-display text-sm font-extrabold shrink-0 ${idx < 3 ? 'bg-[#0b1b34] text-[#d4f53c]' : 'bg-slate-200 text-slate-500'}">${idx + 1}</span>
+          <span class="text-sm font-black text-slate-800 truncate">${esc(p.k)}</span>
         </div>
-        <div class="text-right shrink-0">
-          <span class="text-xs font-black ${p.wr >= 0.5 ? 'text-blue-600' : 'text-red-500'}">${(p.wr * 100).toFixed(1)}%</span>
-          <span class="text-[10px] text-slate-400 ml-1">(${p.w}勝${p.t - p.w}敗/${p.t}試合)</span>
+        <div class="text-right shrink-0 leading-tight">
+          <div class="font-display text-lg font-extrabold ${p.wr >= 0.5 ? 'text-blue-600' : 'text-rose-500'}">${(p.wr * 100).toFixed(1)}%</div>
+          <div class="text-[11px] font-bold text-slate-400">${p.w}勝${p.t - p.w}敗/${p.t}試合</div>
         </div>
       </div>`)
-    .join('') || '<p class="text-xs text-slate-400">データなし</p>',
+    .join('') || '<p class="text-sm text-slate-400 font-bold">データなし</p>',
 
   // 戦術傾向セクション（チーム・個人・スカウティングで共通）
   tactics: (pts, miss) => {
-    const panel = (color, title, body) => color === 'blue'
-      ? `<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-50"><h4 class="text-[10px] font-black text-blue-800 uppercase tracking-wider flex items-center gap-1">${title}</h4>${body}</div>`
-      : `<div class="bg-red-50/50 p-3 rounded-xl border border-red-50"><h4 class="text-[10px] font-black text-red-800 uppercase tracking-wider flex items-center gap-1">${title}</h4>${body}</div>`;
-    const row = (inner) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">${inner}</div>`;
+    const panel = (color, icon, title, body) => color === 'blue'
+      ? `<div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100"><h4 class="text-[13px] font-black text-blue-800 flex items-center gap-1.5">${ico(icon)}${title}</h4>${body}</div>`
+      : `<div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-100"><h4 class="text-[13px] font-black text-rose-800 flex items-center gap-1.5">${ico(icon)}${title}</h4>${body}</div>`;
+    const row = (inner) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${inner}</div>`;
     return [
-      row(panel('blue', '📈 展開別 得点シェア', Charts.pie(Charts.fmData(pts.fm), pts.total)) +
-          panel('red', '⚠️ 展開別 ミスシェア', Charts.pie(Charts.fmData(miss.fm), miss.total))),
-      row(panel('blue', '🎯 種類別 得点シェア', Charts.pie(Charts.codeData(pts.code), pts.total)) +
-          panel('red', '🚨 種類別 ミスシェア', Charts.pie(Charts.codeData(miss.code), miss.total))),
-      row(`<div><h4 class="text-[10px] font-black text-blue-600 mb-2 uppercase tracking-wider flex items-center gap-1">⚔️ 展開 × 種類別 得点ランキング</h4>
-             <div class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(pts.cross, pts.total, 'bg-blue-500', 'text-blue-600')}</div></div>
-           <div><h4 class="text-[10px] font-black text-red-600 mb-2 uppercase tracking-wider flex items-center gap-1">💥 展開 × 種類別 ミスランキング</h4>
-             <div class="space-y-2.5 max-h-32 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(miss.cross, miss.total, 'bg-red-500', 'text-red-600')}</div></div>`)
+      row(panel('blue', 'trendUp', '展開別 得点シェア', Charts.pie(Charts.fmData(pts.fm), pts.total)) +
+          panel('red', 'alertCircle', '展開別 ミスシェア', Charts.pie(Charts.fmData(miss.fm), miss.total))),
+      row(panel('blue', 'target', '種類別 得点シェア', Charts.pie(Charts.codeData(pts.code), pts.total)) +
+          panel('red', 'xOctagon', '種類別 ミスシェア', Charts.pie(Charts.codeData(miss.code), miss.total))),
+      row(`<div class="p-4 rounded-2xl border border-slate-100 bg-slate-50/60"><h4 class="text-[13px] font-black text-blue-700 mb-3 flex items-center gap-1.5">${ico('swords')}展開 × 種類別 得点ランキング</h4>
+             <div class="space-y-3 max-h-44 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(pts.cross, pts.total, 'bg-blue-500', 'text-blue-600')}</div></div>
+           <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50/60"><h4 class="text-[13px] font-black text-rose-700 mb-3 flex items-center gap-1.5">${ico('zap')}展開 × 種類別 ミスランキング</h4>
+             <div class="space-y-3 max-h-44 overflow-y-auto pr-2 custom-scrollbar">${Charts.crossRank(miss.cross, miss.total, 'bg-rose-500', 'text-rose-600')}</div></div>`)
     ].join('');
   },
 
@@ -794,17 +1030,17 @@ const Charts = {
   serveDetail: (s) => {
     const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '-';
     const item = (label, val, sub) => `
-      <div class="bg-slate-50 rounded-xl p-3 border">
-        <div class="text-[9px] font-black text-slate-400 mb-1">${label}</div>
-        <div class="text-lg font-black text-slate-800 leading-tight">${val}</div>
-        <div class="text-[9px] font-bold text-slate-400">${sub}</div>
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+        <div class="text-[11px] font-black text-slate-500 mb-1 leading-tight">${label}</div>
+        <div class="font-display text-2xl font-extrabold text-slate-900 leading-tight">${val}</div>
+        <div class="text-[11px] font-bold text-slate-400 leading-snug">${sub}</div>
       </div>`;
     const note = s.skipped
-      ? `<p class="text-[9px] font-bold text-amber-600 mt-2">※サーバー未記録のダブルス旧データ ${s.skipped} 試合はサーブ統計から除外しています</p>`
+      ? `<p class="text-xs font-bold text-amber-700 mt-3">※サーバー未記録のダブルス旧データ ${s.skipped} 試合はサーブ統計から除外しています</p>`
       : '';
     return `
-      <div class="bg-white p-5 rounded-3xl border shadow-sm">
-        <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">🎾 サーブ詳細</h3>
+      <div class="card p-5">
+        <h3 class="sec-title mb-3"><span class="sec-ico">${ico('ball')}</span>サーブ詳細</h3>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           ${item('サーブ本数（ポイント数）', s.tot, `1st ${s.in1} 本成功 / 2nd ${s.att2} 本`)}
           ${item('ダブルフォルト', s.df, `DF率 ${pct(s.df, s.tot)}`)}
@@ -818,15 +1054,15 @@ const Charts = {
   serveCards: (s, winRate) => {
     const pct = (a, b) => b ? (a / b * 100).toFixed(1) : '-';
     const card = (bg, label, icon, val) =>
-      `<div class="${bg} text-white p-4 rounded-2xl shadow-lg"><div class="flex justify-between opacity-80"><span class="text-[9px] font-black tracking-wider">${label}</span>${icon}</div><p class="text-3xl font-black">${val}${val === '-' ? '' : '%'}</p></div>`;
+      `<div class="${bg} text-white p-4 rounded-2xl shadow-lg"><div class="flex justify-between items-center opacity-90"><span class="text-xs font-black">${label}</span>${ico(icon, 'w-5 h-5')}</div><p class="font-display text-4xl font-extrabold leading-none mt-2">${val}${val === '-' ? '' : '<span class="text-xl ml-0.5">%</span>'}</p></div>`;
     // サーブ成功率 = 入ったサーブ本数 ÷ 打ったサーブ本数（1st＋2nd）
     const hit = s.tot + s.att2, inn = s.in1 + (s.att2 - s.df);
     return `
       <div class="grid grid-cols-2 gap-3">
-        ${winRate === null ? '' : card('bg-blue-600', '試合勝率', '🏆', winRate)}
-        ${card('bg-emerald-600', 'サーブ成功率', '🎯', pct(inn, hit))}
-        ${card('bg-indigo-600', '1stサーブ', '⚡', pct(s.in1, s.tot))}
-        ${card('bg-teal-600', '2ndサーブ', '✔️', pct(s.att2 - s.df, s.att2))}
+        ${winRate === null ? '' : card('bg-[#0b1b34]', '試合勝率', 'trophy', winRate)}
+        ${card('bg-emerald-600', 'サーブ成功率', 'target', pct(inn, hit))}
+        ${card('bg-indigo-600', '1stサーブ', 'zap', pct(s.in1, s.tot))}
+        ${card('bg-teal-600', '2ndサーブ', 'checkCircle', pct(s.att2 - s.df, s.att2))}
       </div>`;
   },
 
@@ -834,8 +1070,6 @@ const Charts = {
     (placeholder ? `<option value="${esc(placeholder.value)}">${esc(placeholder.label)}</option>` : '') +
     items.map(it => `<option value="${esc(it.value)}">${esc(it.label)}</option>`).join('')
 };
-
-const TACTICS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-blue-600"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>';
 
 // =====================================================================
 // 端末内の一時保存（記録途中の試合をリロード・スリープから守る）
@@ -1004,21 +1238,21 @@ const UI = {
       const g = Members.gradeOf(m);
       const dup = approved.some(a => a.name === m.name);
       return `
-        <div class="border border-amber-200 bg-amber-50 rounded-xl p-3">
-          <div class="flex justify-between items-start gap-2">
+        <div class="border border-amber-200 bg-amber-50 rounded-2xl p-4">
+          <div class="flex justify-between items-start gap-3">
             <div class="min-w-0">
-              <p class="text-sm font-black text-slate-800">${esc(m.name)} <span class="text-[10px] text-slate-500">${esc(Members.gradeLabel(g))}・${esc(MEMBER_KINDS[m.kind] || '選手')}</span></p>
-              <p class="text-[10px] font-bold text-slate-500 break-all">${esc(m.email)}</p>
-              <p class="text-[9px] font-bold text-slate-400">${esc(m.enrollYear)}年度入学 / 申請 ${esc(Utils.fmtDate({ createdAt: m.createdAt }))}</p>
-              ${dup ? '<p class="text-[9px] font-black text-red-600 mt-1">⚠ 同じ氏名の部員が既に登録されています（本人確認のうえ承認してください）</p>' : ''}
+              <p class="text-base font-black text-slate-900">${esc(m.name)} <span class="text-xs font-bold text-slate-500">${esc(Members.gradeLabel(g))}・${esc(MEMBER_KINDS[m.kind] || '選手')}</span></p>
+              <p class="text-xs font-bold text-slate-500 break-all mt-0.5">${esc(m.email)}</p>
+              <p class="text-[11px] font-bold text-slate-400 mt-0.5">${esc(m.enrollYear)}年度入学 / 申請 ${esc(Utils.fmtDate({ createdAt: m.createdAt }))}</p>
+              ${dup ? `<p class="flex items-start gap-1 text-xs font-black text-rose-600 mt-2">${ico('alert', 'w-4 h-4 mt-px')}同じ氏名の部員が既に登録されています（本人確認のうえ承認してください）</p>` : ''}
             </div>
-            <div class="flex flex-col gap-1 shrink-0">
-              <button data-approve="${esc(m.email)}" class="bg-blue-600 text-white px-3 py-2 rounded-lg text-xs font-black active:scale-95">承認</button>
-              <button data-reject="${esc(m.email)}" class="bg-white border text-slate-500 px-3 py-1.5 rounded-lg text-[10px] font-black active:scale-95">却下</button>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button data-approve="${esc(m.email)}" class="flex items-center justify-center gap-1 bg-blue-600 text-white px-3 min-h-[40px] rounded-xl text-sm font-black active:scale-95">${ico('check')}承認</button>
+              <button data-reject="${esc(m.email)}" class="bg-white border border-slate-200 text-slate-500 px-3 min-h-[36px] rounded-xl text-xs font-black active:scale-95">却下</button>
             </div>
           </div>
         </div>`;
-    }).join('') || '<p class="text-xs font-bold text-slate-400">承認待ちの申請はありません</p>';
+    }).join('') || '<p class="text-sm font-bold text-slate-400">承認待ちの申請はありません</p>';
 
     const groups = [
       { title: '現役 選手', list: approved.filter(m => (m.kind || 'player') === 'player' && Members.gradeOf(m) >= 1 && Members.gradeOf(m) <= 4) },
@@ -1029,22 +1263,22 @@ const UI = {
     const row = (m) => {
       const g = Members.gradeOf(m);
       return `
-        <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg border gap-2">
+        <div class="flex justify-between items-center bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-100 gap-2">
           <div class="min-w-0">
-            <p class="text-sm font-black text-slate-700 truncate">${esc(m.name || '（氏名未設定）')}
-              <span class="text-[10px] text-slate-500">${esc(Members.gradeLabel(g))}</span>
-              ${m.role === 'admin' ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.5 rounded">管理者</span>' : ''}</p>
-            <p class="text-[9px] font-bold text-slate-400 truncate">${esc(m.email)}</p>
+            <p class="text-sm font-black text-slate-800 truncate">${esc(m.name || '（氏名未設定）')}
+              <span class="text-xs font-bold text-slate-500">${esc(Members.gradeLabel(g))}</span>
+              ${m.role === 'admin' ? '<span class="text-[11px] bg-[#0b1b34] text-[#d4f53c] px-1.5 py-0.5 rounded-md ml-1">管理者</span>' : ''}</p>
+            <p class="text-[11px] font-bold text-slate-400 truncate">${esc(m.email)}</p>
           </div>
-          <button data-edit="${esc(m.email)}" class="shrink-0 text-[10px] font-black text-blue-600 bg-white border px-3 py-1.5 rounded-lg active:scale-95">編集</button>
+          <button data-edit="${esc(m.email)}" class="shrink-0 flex items-center gap-1 text-xs font-black text-blue-700 bg-white border border-slate-200 px-3 min-h-[38px] rounded-xl active:scale-95">${ico('pencil', 'w-3.5 h-3.5')}編集</button>
         </div>`;
     };
     const sortFn = (a, b) => (Members.gradeOf(b) || 0) - (Members.gradeOf(a) || 0) || (a.name || '').localeCompare(b.name || '', 'ja');
     $('member-list').innerHTML = groups.filter(gp => gp.list.length).map(gp => `
       <div>
-        <p class="text-[10px] font-black text-slate-500 mb-2">${gp.title}（${gp.list.length}名）</p>
+        <p class="text-xs font-black text-slate-500 mb-2">${gp.title}<span class="font-display text-sm text-slate-400 ml-1">${gp.list.length}</span><span class="text-slate-400">名</span></p>
         <div class="space-y-2">${[...gp.list].sort(sortFn).map(row).join('')}</div>
-      </div>`).join('') || '<p class="text-xs font-bold text-slate-400">登録済みの部員はいません</p>';
+      </div>`).join('') || '<p class="text-sm font-bold text-slate-400">登録済みの部員はいません</p>';
   },
 
   openMemberEdit(email) {
@@ -1067,11 +1301,12 @@ const UI = {
   },
 
   initPointsButtons() {
-    const ptBtn = (side, code) => `<button class="pt-btn py-2 sm:py-3 ${side === 1 ? 'bg-blue-700' : 'bg-red-700'} text-white text-xs sm:text-sm font-black rounded-lg shadow-md active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="${side}" data-type="point" data-code="${code}">${code}</button>`;
-    const missBtn = (side, code) => `<button class="pt-btn py-2 sm:py-3 bg-white border-2 border-slate-200 text-slate-800 text-xs sm:text-sm font-black rounded-lg shadow-sm active:scale-95 disabled:opacity-20 transition-transform" disabled data-side="${side}" data-type="miss" data-code="${code}">${code}</button>`;
+    // 試合中でも押し間違えないよう、ボタンは高さ52px・文字20pxの大きさで統一
+    const ptBtn = (side, code) => `<button class="pt-btn pt-key w-full ${side === 1 ? 'bg-blue-600' : 'bg-rose-600'} text-white shadow-md active:scale-95 disabled:opacity-25 disabled:shadow-none transition-transform" disabled data-side="${side}" data-type="point" data-code="${code}">${code}</button>`;
+    const missBtn = (side, code) => `<button class="pt-btn pt-key w-full bg-white border-2 ${side === 1 ? 'border-blue-200 text-blue-900' : 'border-rose-200 text-rose-900'} shadow-sm active:scale-95 disabled:opacity-25 transition-transform" disabled data-side="${side}" data-type="miss" data-code="${code}">${code}</button>`;
     const missBlock = (side) => Object.entries(MISS_GROUPS).map(([g, codes]) => `
-      <div class="mb-3"><div class="text-[10px] font-black text-slate-500 bg-slate-200 px-2 py-0.5 rounded-sm inline-block mb-1">${g}</div>
-      <div class="grid grid-cols-2 gap-1 sm:gap-2">${codes.map(c => missBtn(side, c)).join('')}</div></div>`).join('');
+      <div class="mb-3"><div class="text-xs font-black ${side === 1 ? 'text-blue-800 bg-blue-100' : 'text-rose-800 bg-rose-100'} px-2.5 py-0.5 rounded-md inline-block mb-1.5">${g}</div>
+      <div class="grid grid-cols-2 gap-1.5 sm:gap-2">${codes.map(c => missBtn(side, c)).join('')}</div></div>`).join('');
 
     $('us-pts').innerHTML = POINT_TYPES.map(c => ptBtn(1, c)).join('');
     $('opp-pts').innerHTML = POINT_TYPES.map(c => ptBtn(2, c)).join('');
@@ -1110,13 +1345,13 @@ const UI = {
   },
 
   updateType() {
-    UI.setActive('.btn-type', v => v === State.type, 'text-slate-400');
+    UI.setActive('.btn-type', v => v === State.type, 'text-slate-500');
     const show = State.type === 'doubles' ? 'block' : 'none';
     ['area-p2', 'area-opp-p2', 'area-opp-p2-internal'].forEach(id => { $(id).style.display = show; });
   },
 
   updateGC() {
-    UI.setActive('.btn-gc', v => Number(v) === State.gc, 'text-slate-400');
+    UI.setActive('.btn-gc', v => Number(v) === State.gc, 'text-slate-500');
   },
 
   toggleInnerMatchUI() {
@@ -1149,13 +1384,13 @@ const UI = {
     $('srv-opp').classList.toggle('hidden', State.isUsSrv);
     $('server-name').textContent = App.currentServer();
     $('server-side').textContent = State.isUsSrv ? '（自チーム）' : '（相手）';
-    $('server-side').className = `text-[10px] font-bold ${State.isUsSrv ? 'text-blue-600' : 'text-red-600'}`;
+    $('server-side').className = `text-xs font-black ${State.isUsSrv ? 'text-blue-600' : 'text-rose-600'}`;
     $('btn-swap-server').classList.toggle('hidden', State.type !== 'doubles');
 
     const canRecord = State.st !== null && State.fm !== null;
     document.querySelectorAll('.pt-btn').forEach(b => { b.disabled = !canRecord; });
-    UI.setActive('.btn-st', v => Number(v) === State.st, 'text-slate-300');
-    UI.setActive('.btn-fm', v => v === State.fm, 'text-slate-400');
+    UI.setActive('.btn-st', v => Number(v) === State.st, 'text-slate-500');
+    UI.setActive('.btn-fm', v => v === State.fm, 'text-slate-500');
 
     $('btn-undo').disabled = State.his.length === 0;
     UI.renderLiveStats();
@@ -1164,7 +1399,7 @@ const UI = {
   renderLiveStats() {
     const container = $('live-stats-container');
     if (State.pts.length === 0) {
-      container.innerHTML = '<p class="text-xs text-slate-500 font-bold text-center py-4">ポイントが記録されると表示されます</p>';
+      container.innerHTML = '<p class="text-sm text-slate-400 font-bold text-center py-4">ポイントが記録されると表示されます</p>';
       return;
     }
     let ptsCount = 0, missCount = 0;
@@ -1174,14 +1409,14 @@ const UI = {
       if (miss && p.winnerSide === 2) missCount++;
     });
     container.innerHTML = `
-      <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded-xl border border-slate-600">
-        <div class="text-center flex-1 border-r border-slate-600">
-          <div class="text-[10px] text-emerald-400 font-bold mb-1">自チーム自力得点</div>
-          <div class="text-2xl font-black text-white">${ptsCount}</div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+          <div class="text-xs text-emerald-300 font-black mb-1">自チーム自力得点</div>
+          <div class="font-display text-4xl font-extrabold text-white leading-none">${ptsCount}</div>
         </div>
-        <div class="text-center flex-1">
-          <div class="text-[10px] text-red-400 font-bold mb-1">自チームミス失点</div>
-          <div class="text-2xl font-black text-white">${missCount}</div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+          <div class="text-xs text-rose-300 font-black mb-1">自チームミス失点</div>
+          <div class="font-display text-4xl font-extrabold text-white leading-none">${missCount}</div>
         </div>
       </div>`;
   },
@@ -1244,21 +1479,21 @@ const UI = {
       const oppText = (isInternal(m) && m.opp_p1) ? m.opp_p1 + (m.opp_p2 ? ' / ' + m.opp_p2 : '') : m.opp;
       const win = m.winner === 1;
       return `
-        <div class="bg-white p-5 rounded-2xl border shadow-sm flex justify-between items-center">
-          <div class="flex-1">
-            <p class="text-[8px] font-bold text-slate-300 uppercase tracking-widest mb-1">${esc(Utils.fmtDate(m))} ${esc(m.t || '交流戦')}</p>
-            <p class="text-sm font-black text-slate-800">${esc(p1Text + p2Text)}</p>
-            <p class="text-[10px] font-bold text-red-500 mb-1">vs ${esc(oppText)}</p>
+        <div class="card p-4 flex justify-between items-center gap-3 border-l-4 ${win ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-slate-400 mb-1 truncate"><span class="font-display text-sm font-bold text-slate-500 mr-1">${esc(Utils.fmtDate(m))}</span>${esc(m.t || '交流戦')}</p>
+            <p class="text-[15px] font-black text-slate-900 break-all leading-snug">${esc(p1Text + p2Text)}</p>
+            <p class="text-xs font-bold text-rose-600 break-all mt-0.5">vs ${esc(oppText)}</p>
           </div>
-          <div class="flex flex-col items-end gap-1">
-            <div class="flex items-center gap-3">
-              <span class="text-[10px] px-2 py-0.5 rounded-md font-black text-white ${win ? 'bg-emerald-500' : 'bg-red-500'}">${win ? 'WIN' : 'LOSE'}</span>
-              <span class="font-black text-2xl font-mono text-slate-900">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xs px-2 py-0.5 rounded-md font-extrabold tracking-wider text-white ${win ? 'bg-emerald-500' : 'bg-rose-500'}">${win ? 'WIN' : 'LOSE'}</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 leading-none">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
             </div>
-            ${App.canDelete(m) ? `<button data-delete-id="${esc(m.id)}" class="text-[9px] text-slate-400 underline mt-2 hover:text-slate-600">削除</button>` : ''}
+            ${App.canDelete(m) ? `<button data-delete-id="${esc(m.id)}" class="flex items-center gap-1 text-xs font-bold text-slate-400 mt-1 px-2 py-1.5 rounded-lg hover:bg-rose-50 hover:text-rose-600">${ico('trash', 'w-3.5 h-3.5')}削除</button>` : ''}
           </div>
         </div>`;
-    }).join('') || '<div class="py-10 text-center text-slate-300 font-black">該当する試合はありません</div>';
+    }).join('') || '<div class="py-10 text-center text-slate-400 font-black">該当する試合はありません</div>';
 
     ['team-stats', 'team-rank-container', 'team-common-stats'].forEach(id => $(id).classList.remove('hidden'));
 
@@ -1357,18 +1592,18 @@ const UI = {
     container.innerHTML = `
       ${Charts.serveCards(srv, pm.length ? (w / pm.length * 100).toFixed(1) : '-')}
       ${Charts.serveDetail(srv)}
-      <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
-        <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">${TACTICS_ICON} 個人の戦術傾向</h3>
+      <div class="card p-5 space-y-4">
+        <h3 class="sec-title"><span class="sec-ico">${ico('chart')}</span>個人の戦術傾向</h3>
         ${Charts.tactics(pts, miss)}
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-white p-5 rounded-3xl border shadow-sm">
-          <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">⚔️ 相手選手 相性ランキング（対外戦）</h3>
-          <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${Charts.winRateRank(extOpp)}</div>
+        <div class="card p-5">
+          <h3 class="sec-title mb-3"><span class="sec-ico">${ico('swords')}</span>相手選手 相性ランキング（対外戦）</h3>
+          <div class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1">${Charts.winRateRank(extOpp)}</div>
         </div>
-        <div class="bg-white p-5 rounded-3xl border shadow-sm">
-          <h3 class="text-xs font-black text-slate-700 mb-3 flex items-center gap-1">🤝 相手選手 相性ランキング（部内戦）</h3>
-          <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">${Charts.winRateRank(intOpp)}</div>
+        <div class="card p-5">
+          <h3 class="sec-title mb-3"><span class="sec-ico">${ico('users')}</span>相手選手 相性ランキング（部内戦）</h3>
+          <div class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1">${Charts.winRateRank(intOpp)}</div>
         </div>
       </div>`;
     container.classList.remove('hidden');
@@ -1432,8 +1667,8 @@ const UI = {
     container.innerHTML = `
       ${Charts.serveCards(srv, null)}
       ${Charts.serveDetail(srv)}
-      <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-5">
-        <h3 class="text-xs font-black text-slate-700 flex items-center gap-1">${TACTICS_ICON} 相手選手の戦術傾向</h3>
+      <div class="card p-5 space-y-4">
+        <h3 class="sec-title"><span class="sec-ico red">${ico('chart')}</span>相手選手の戦術傾向</h3>
         ${Charts.tactics(pts, miss)}
       </div>`;
     container.classList.remove('hidden');
