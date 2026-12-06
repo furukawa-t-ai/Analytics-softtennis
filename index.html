@@ -1699,7 +1699,20 @@ const App = {
     if (State.unsubMatches) return;
     State.unsubMatches = onSnapshot(matchesCol(), snap => {
       State.matches = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
+        .map(d => {
+          const m = { id: d.id, ...d.data() };
+          // 旧データ対策：createdAt / date が Timestamp や数値でも、ISO 文字列にそろえる
+          const norm = v => {
+            if (v == null || typeof v === 'string') return v;
+            try {
+              const dt = typeof v.toDate === 'function' ? v.toDate() : new Date(v);
+              return isNaN(dt) ? '' : dt.toISOString();
+            } catch { return ''; }
+          };
+          m.createdAt = norm(m.createdAt);
+          if (m.date != null && typeof m.date !== 'string') m.date = norm(m.date).slice(0, 10);
+          return m;
+        })
         .sort((a, b) =>
           (b.date || b.createdAt || '').localeCompare(a.date || a.createdAt || '') ||
           (b.createdAt || '').localeCompare(a.createdAt || ''));
