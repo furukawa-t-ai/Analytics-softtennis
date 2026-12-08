@@ -118,7 +118,9 @@ body.rec-mode > header, body.rec-mode .navbar { display: none !important; }
 @keyframes needPulse { 50% { box-shadow: 0 0 0 7px rgba(251,146,60,.12); } }
 .rec-row-label { width: 40px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 900; color: #334155; }
 .rec-row-btns { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-.rec-choice { height: clamp(40px, 12vh, 60px); }
+.rec-choice { height: auto; min-height: clamp(40px, 12vh, 60px); }
+/* ①サーブ・②展開は左側の残りの高さを均等に使う（低い画面は最小サイズを保ち、高い画面は上限まで） */
+#row-st, #row-fm { flex: 1 1 0; min-height: calc(clamp(40px, 12vh, 60px) + 13px); max-height: 130px; }
 #btn-df.df-on { background: var(--opp); border-color: var(--opp); color: #fff; }
 
 /* 縦向きのときの案内 */
@@ -2195,7 +2197,7 @@ const Orient = {
 const Flow = {
   step: 'scorer', stack: [], d: {}, busy: false, dialogOpen: false, alertTimer: null,
   TITLES: { scorer: '得点者', finish: '決まり方', misser: 'ミスした選手', rally: 'ラリー数', shot: 'ショット', missKind: 'ミスの内容' },
-  KEYS: { scorer: ['team', 'scorer'], finish: ['finish'], misser: ['misser'], rally: ['rally'], shot: ['shot'], missKind: ['kind'] },
+  KEYS: { scorer: ['team', 'scorer'], finish: ['finish', 'misser'], misser: ['misser'], rally: ['rally'], shot: ['shot'], missKind: ['kind'] },
 
   other: (team) => team === 'us' ? 'opp' : 'us',
   names(team) {
@@ -2393,6 +2395,11 @@ const Flow = {
         if (val === 'service_ace') Flow.later(Flow.openConfirm);
         else if (val === 'receive_ace') Flow.go('shot', 'morph', btn);
         else if (val === 'stroke_ace') Flow.later(() => Flow.go('rally', 'drill'));
+        else if (State.type !== 'doubles') {
+          // シングルス：ミスした選手は相手の1人に決まるので選択を省略
+          d.misser = Flow.names(Flow.other(d.team))[0] || '';
+          Flow.later(() => Flow.go('rally', 'drill'));
+        }
         else Flow.later(() => Flow.go('misser', 'push'));
         break;
       case 'misser': {
