@@ -75,22 +75,156 @@ select.field {
 #sc-board.border-yellow-500 { border-color: var(--ball) !important; box-shadow: 0 0 0 6px rgba(212,245,60,.18), 0 20px 40px -12px rgba(11,27,52,.6) !important; }
 .ball-ico { filter: drop-shadow(0 2px 6px rgba(212,245,60,.55)); }
 
-/* ポイント入力ボタン */
-.pt-key { min-height: 52px; font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: .05em; border-radius: 12px; }
 .name-wrap { word-break: keep-all; overflow-wrap: anywhere; }
-.pt-sub { font-size: 12px; font-weight: 900; margin: 2px 2px 8px; }
-/* サーブ・展開が未選択のときだけ案内を表示（:has 非対応ブラウザでは常に表示） */
-.rec-pad:not(:has(.pt-btn:disabled)) .pt-hint { display: none; }
 
 /* ナビゲーション */
 .navbar { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+
+/* ===== スコア入力（横向き専用画面：左＝スコア・サーブ・展開／右＝ポイント入力） ===== */
+body.rec-mode { padding-bottom: 0 !important; overflow: hidden; }
+body.rec-mode > header, body.rec-mode .navbar { display: none !important; }
+.rec-screen {
+  position: fixed; inset: 0; z-index: 60; background: #eef2f7;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;
+  height: 100vh; height: 100dvh;
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+.rec-left { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+.rec-board { position: relative; flex-shrink: 0; color: #fff; border-radius: 18px; padding: 4px 8px 6px; border: 3px solid transparent; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rec-board.is-final { border-color: var(--ball); box-shadow: 0 0 0 4px rgba(212,245,60,.18); }
+.srv-lane { position: relative; height: 28px; }
+.srv-lane-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #94a3b8; pointer-events: none; }
+.srv-lane-text.final { color: var(--ball); font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 14px; letter-spacing: .16em; }
+.srv-ball { position: absolute; top: 1px; left: 0; width: 26px; height: 26px; transition: left .28s cubic-bezier(.2,.8,.2,1); cursor: grab; }
+.srv-ball.dragging { transition: none; cursor: grabbing; }
+.srv-ball svg { width: 26px; height: 26px; }
+.rec-teams { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 4px; }
+.rec-team { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 4px; border-radius: 12px; cursor: pointer; transition: background-color .15s; }
+.rec-team:active { background: rgba(255,255,255,.07); }
+.rec-team.opp { flex-direction: row-reverse; text-align: right; }
+.rec-team-info { flex: 1; min-width: 0; }
+.rec-names { font-size: 12px; font-weight: 900; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.rec-nums { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.rec-team.opp .rec-nums { flex-direction: row-reverse; }
+.rec-game { font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 800; font-size: clamp(30px, 9vh, 50px); line-height: 1; }
+.rec-pt { font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 700; font-size: clamp(22px, 6.5vh, 32px); line-height: 1.15; min-width: 46px; padding: 1px 8px; border-radius: 12px; text-align: center; }
+.rec-live { margin-top: 4px; text-align: center; font-size: 11px; font-weight: 800; color: #94a3b8; }
+.rec-ctrl { display: flex; gap: 6px; flex-shrink: 0; }
+.rec-ctrl-btn { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 900; transition: transform .12s; }
+.rec-ctrl-btn:active { transform: scale(.95); }
+.rec-ctrl-btn:disabled { opacity: .4; }
+.rec-row { display: flex; gap: 6px; align-items: stretch; flex-shrink: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 5px; transition: border-color .15s, box-shadow .15s; }
+.rec-row.need { border-color: #fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.28); animation: needPulse .8s ease-in-out 2; }
+@keyframes needPulse { 50% { box-shadow: 0 0 0 7px rgba(251,146,60,.12); } }
+.rec-row-label { width: 40px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 900; color: #334155; }
+.rec-row-btns { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.rec-choice { height: clamp(40px, 12vh, 60px); }
+#btn-df.df-on { background: var(--opp); border-color: var(--opp); color: #fff; }
+
+/* 縦向きのときの案内 */
+#rotate-hint { display: none; }
+@media (orientation: portrait) { body.rec-mode #rotate-hint { display: flex; } }
+@keyframes rotateHint { 0%, 20% { transform: rotate(0); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+.rotate-ico { animation: rotateHint 2.4s ease-in-out infinite; }
+
+/* ポイント入力フロー（右半分） */
+.flow { position: relative; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px -12px rgba(15,23,42,.18); }
+.flow-head { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); min-height: 46px; flex-shrink: 0; }
+.flow-back { min-height: 34px; padding: 0 12px; border-radius: 10px; background: #e2e8f0; color: #334155; font-weight: 900; font-size: 13px; flex-shrink: 0; transition: transform .12s, background-color .12s; }
+.flow-back:active { transform: scale(.95); background: #0b1b34; color: #fff; }
+.flow-title { font-weight: 900; font-size: 15px; color: var(--ink); flex-shrink: 0; }
+.flow-crumbs { margin-left: auto; display: flex; gap: 4px; min-width: 0; overflow: hidden; justify-content: flex-end; }
+.flow-crumb { background: #eef2f7; color: #334155; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.flow-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.flow-panel { position: absolute; inset: 0; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; background: #fff; }
+.flow-grid { display: grid; gap: 6px; flex: 1; min-height: 0; }
+.flow-sub { font-size: 11px; font-weight: 900; padding: 0 2px; }
+.flow-sub.us { color: #1d4ed8; } .flow-sub.opp { color: #be123c; }
+.fbtn { min-height: 44px; border-radius: 14px; border: 2px solid; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: background-color .12s, color .12s, border-color .12s, transform .12s; }
+.fbtn:active { transform: scale(.96); }
+.fbtn:disabled { opacity: .3; border-style: dashed; transform: none; cursor: not-allowed; }
+.fbtn.us { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+.fbtn.opp { background: #fff1f2; border-color: #fecdd3; color: #881337; }
+.fbtn.us.is-picked { background: var(--us); border-color: var(--us); color: #fff; box-shadow: 0 8px 18px -8px rgba(37,99,235,.8); }
+.fbtn.opp.is-picked { background: var(--opp); border-color: var(--opp); color: #fff; box-shadow: 0 8px 18px -8px rgba(225,29,72,.8); }
+.fbtn .shot { font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-size: 24px; font-weight: 800; letter-spacing: .04em; line-height: 1; }
+.fbtn small { font-size: 10px; font-weight: 800; opacity: .75; margin-top: 2px; }
+/* 画面遷移アニメーション */
+.anim-push-in { animation: pushIn .28s cubic-bezier(.2,.8,.2,1) both; }
+.anim-push-out { animation: pushOut .28s cubic-bezier(.2,.8,.2,1) both; }
+.anim-back-in { animation: backIn .26s cubic-bezier(.2,.8,.2,1) both; }
+.anim-back-out { animation: backOut .26s cubic-bezier(.2,.8,.2,1) both; z-index: 2; }
+.anim-drill-in { animation: drillIn .32s cubic-bezier(.2,.8,.2,1) both; box-shadow: -14px 0 28px -14px rgba(15,23,42,.45); z-index: 2; }
+.anim-drill-under { animation: drillUnder .32s ease-out both; }
+.anim-morph-in { animation: morphIn .24s ease-out both; }
+@keyframes pushIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes pushOut { to { transform: translateX(-35%); opacity: 0; } }
+@keyframes backIn { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes backOut { to { transform: translateX(100%); } }
+@keyframes drillIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drillUnder { to { transform: scale(.92); opacity: 0; } }
+@keyframes morphIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.morph-blob { position: absolute; z-index: 5; border-radius: 14px; transition: left .28s cubic-bezier(.2,.8,.2,1), top .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1), border-radius .28s, opacity .2s; }
+.shake { animation: shake .45s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-9px); } 40%, 60% { transform: translateX(9px); } }
+.flow-alert { position: absolute; left: 10px; right: 10px; top: 52px; z-index: 8; display: flex; align-items: center; gap: 6px; background: #fff7ed; border: 1.5px solid #fdba74; color: #9a3412; font-size: 13px; font-weight: 900; border-radius: 12px; padding: 8px 10px; box-shadow: 0 8px 20px -10px rgba(154,52,18,.5); animation: morphIn .2s ease-out both; }
+/* 確認ダイアログ（右半分） */
+.flow-dialog { position: absolute; inset: 0; z-index: 10; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 8px; animation: fadeIn .15s ease-out both; }
+.flow-card { background: #fff; border-radius: 18px; width: 100%; max-height: 100%; overflow-y: auto; padding: 10px 12px 12px; box-shadow: 0 20px 40px -12px rgba(15,23,42,.5); animation: popIn .24s cubic-bezier(.2,.9,.3,1.25) both; }
+.cf-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin-top: 6px; }
+.cf-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 2px; border-bottom: 1px solid #f1f5f9; min-width: 0; }
+.cf-row span { font-size: 11px; font-weight: 800; color: #64748b; flex-shrink: 0; }
+.cf-row b { font-size: 13px; font-weight: 900; color: var(--ink); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.cf-btn { min-height: 52px; border-radius: 14px; font-size: 16px; font-weight: 900; transition: transform .12s, background-color .12s, color .12s; }
+.cf-btn:active { transform: scale(.96); }
+.cf-btn.cancel { background: #f1f5f9; color: #334155; }
+.cf-btn.cancel:active { background: #cbd5e1; }
+.cf-btn.ok:active { filter: brightness(.85); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+/* ===== 試合履歴：いいね ===== */
+.like-btn { position: relative; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: #94a3b8; background: #f8fafc; border: 1.5px solid var(--line); transition: transform .12s, color .15s, background-color .15s, border-color .15s; flex-shrink: 0; }
+.like-btn svg { width: 22px; height: 22px; }
+.like-btn.liked { color: #f43f5e; background: #fff1f2; border-color: #fecdd3; }
+.like-btn.liked svg { fill: currentColor; }
+.like-btn.pop { animation: heartPop .5s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes heartPop { 0% { transform: scale(1); } 30% { transform: scale(.7); } 70% { transform: scale(1.28); } 100% { transform: scale(1); } }
+.like-stack { display: flex; align-items: center; min-height: 40px; padding: 0 8px 0 4px; border-radius: 999px; transition: background-color .12s; }
+.like-stack:active { background: #fff1f2; }
+.like-stack .h { width: 24px; height: 24px; margin-left: -9px; position: relative; filter: drop-shadow(0 1px 1.5px rgba(15,23,42,.3)); }
+.like-stack .h:first-child { margin-left: 0; }
+.like-stack .h svg { width: 24px; height: 24px; }
+.like-stack .h span { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 2px; font-size: 9px; font-weight: 900; color: #fff; }
+.like-count { margin-left: 6px; font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 17px; font-weight: 800; color: #e11d48; }
+.burst { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 9999; }
+.burst i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 999px; animation: burstDot .7s cubic-bezier(.15,.7,.3,1) forwards; }
+.burst b { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 999px; border: 3px solid #fb7185; animation: burstRing .5s ease-out forwards; }
+@keyframes burstDot { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+@keyframes burstRing { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+
+/* ===== 試合概要（下から出るモーダル） ===== */
+.sheet-wrap { position: fixed; inset: 0; z-index: 100; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.6); opacity: 0; transition: opacity .3s; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 56rem; height: 92vh; height: 92dvh; background: #eef2f7; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -10px 40px rgba(15,23,42,.3); }
+.sheet-wrap.open .sheet { transform: translateY(0); }
+.sheet-wrap.open .sheet-backdrop { opacity: 1; }
+.sheet.dragging { transition: none; }
+.sheet-grab { flex-shrink: 0; padding: 8px 16px 12px; touch-action: none; cursor: grab; background: #fff; border-radius: 24px 24px 0 0; border-bottom: 1px solid var(--line); }
+.sheet-handle { display: block; width: 44px; height: 5px; border-radius: 999px; background: #cbd5e1; margin: 0 auto 8px; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+.mm-table { width: 100%; font-size: 12px; }
+.mm-table th { font-size: 10px; font-weight: 900; color: #94a3b8; padding: 4px 4px; text-align: right; white-space: nowrap; }
+.mm-table th:first-child, .mm-table td:first-child { text-align: left; }
+.mm-table td { padding: 6px 4px; border-top: 1px solid #f1f5f9; text-align: right; font-weight: 800; color: #1e293b; white-space: nowrap; }
+.mm-table td.num { font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 15px; }
 
 button:focus-visible, a:focus-visible { outline: 3px solid var(--us); outline-offset: 2px; }
 </style>
 <!-- Tailwind CSS（本番用ビルド済み）。tw:start ～ tw:end の間はビルドスクリプトが自動生成するため手で編集しない -->
 <style id="tailwind-css">
 /* tw:start */
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-1{top:-.25rem}.-top-4{top:-1rem}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-1{right:.25rem}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[9000\]{z-index:9000}.z-\[9999\]{z-index:9999}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-10{margin-left:2.5rem}.ml-2{margin-left:.5rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[58px\]{height:58px}.h-\[58vh\]{height:58vh}.h-full{height:100%}.max-h-28{max-height:7rem}.max-h-44{max-height:11rem}.max-h-72{max-height:18rem}.max-h-\[92vh\]{max-height:92vh}.min-h-\[2\.6rem\]{min-height:2.6rem}.min-h-\[36px\]{min-height:36px}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[520px\]{min-height:520px}.min-h-\[52px\]{min-height:52px}.min-h-\[56px\]{min-height:56px}.min-h-\[60px\]{min-height:60px}.min-h-\[64px\]{min-height:64px}.min-h-\[88px\]{min-height:88px}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[58px\]{width:58px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[18px\]{min-width:18px}.min-w-\[60px\]{min-width:60px}.min-w-\[76px\]{min-width:76px}.max-w-4xl{max-width:56rem}.max-w-\[160px\]{max-width:160px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-1{-moz-column-gap:.25rem;column-gap:.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-t-\[\#d4f53c\]{--tw-border-opacity:1;border-top-color:rgb(212 245 60/var(--tw-border-opacity,1))}.bg-\[\#0b1b34\]{--tw-bg-opacity:1;background-color:rgb(11 27 52/var(--tw-bg-opacity,1))}.bg-\[\#d4f53c\]{--tw-bg-opacity:1;background-color:rgb(212 245 60/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/60{background-color:rgba(239,246,255,.6)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/60{background-color:rgba(255,241,242,.6)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-\[\#0b1b34\]{--tw-gradient-from:#0b1b34 var(--tw-gradient-from-position);--tw-gradient-to:rgba(11,27,52,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#1e3a6e\]{--tw-gradient-to:#1e3a6e var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pb-1{padding-bottom:.25rem}.pb-28{padding-bottom:7rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[34px\]{font-size:34px}.text-\[76px\]{font-size:76px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#0b1b34\]{--tw-text-opacity:1;color:rgb(11 27 52/var(--tw-text-opacity,1))}.text-\[\#d4f53c\]{--tw-text-opacity:1;color:rgb(212 245 60/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-yellow-500\/30{--tw-shadow-color:rgba(234,179,8,.3);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.last\:border-0:last-child{border-width:0}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:border-blue-500:active{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.active\:bg-white\/5:active{background-color:hsla(0,0%,100%,.05)}.active\:text-slate-700:active{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.active\:opacity-50:active{opacity:.5}.disabled\:opacity-25:disabled{opacity:.25}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:shadow-none:disabled{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}@media (min-width:640px){.sm\:w-64{width:16rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:gap-4{gap:1rem}.sm\:p-10{padding:2.5rem}.sm\:p-3{padding:.75rem}.sm\:p-5{padding:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.right-1{right:.25rem}.top-0{top:0}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[9000\]{z-index:9000}.z-\[9500\]{z-index:9500}.z-\[9999\]{z-index:9999}.m-auto{margin:auto}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-10{margin-left:2.5rem}.ml-2{margin-left:.5rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-px{margin-top:1px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[22px\]{height:22px}.h-\[58px\]{height:58px}.h-full{height:100%}.max-h-28{max-height:7rem}.max-h-44{max-height:11rem}.max-h-72{max-height:18rem}.max-h-\[92vh\]{max-height:92vh}.min-h-0{min-height:0}.min-h-\[36px\]{min-height:36px}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[52px\]{min-height:52px}.min-h-\[56px\]{min-height:56px}.min-h-\[60px\]{min-height:60px}.min-h-\[64px\]{min-height:64px}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[22px\]{width:22px}.w-\[58px\]{width:58px}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[18px\]{min-width:18px}.min-w-\[60px\]{min-width:60px}.max-w-4xl{max-width:56rem}.max-w-\[160px\]{max-width:160px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.scale-105,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-t-\[\#d4f53c\]{--tw-border-opacity:1;border-top-color:rgb(212 245 60/var(--tw-border-opacity,1))}.bg-\[\#0b1b34\]{--tw-bg-opacity:1;background-color:rgb(11 27 52/var(--tw-bg-opacity,1))}.bg-\[\#d4f53c\]{--tw-bg-opacity:1;background-color:rgb(212 245 60/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/60{background-color:rgba(239,246,255,.6)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/60{background-color:rgba(255,241,242,.6)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-\[\#0b1b34\]{--tw-gradient-from:#0b1b34 var(--tw-gradient-from-position);--tw-gradient-to:rgba(11,27,52,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#1e3a6e\]{--tw-gradient-to:#1e3a6e var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.pb-0\.5{padding-bottom:.125rem}.pb-28{padding-bottom:7rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#0b1b34\]{--tw-text-opacity:1;color:rgb(11 27 52/var(--tw-text-opacity,1))}.text-\[\#d4f53c\]{--tw-text-opacity:1;color:rgb(212 245 60/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline{outline-style:solid}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.last\:border-0:last-child{border-width:0}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[\.99\]:active{--tw-scale-x:.99;--tw-scale-y:.99}.active\:text-slate-700:active{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.active\:opacity-50:active,.disabled\:opacity-50:disabled{opacity:.5}@media (min-width:640px){.sm\:w-64{width:16rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:p-10{padding:2.5rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* tw:end */
 </style>
 <script>
@@ -120,6 +254,12 @@ window.addEventListener('unhandledrejection', function(e) {
 <div class="font-display text-[#d4f53c] font-bold text-sm tracking-[0.3em]">SYSTEM LOADING...</div>
 </div>
 <div id="error-box" class="hidden bg-red-100 text-red-700 p-4 font-bold text-sm z-[9999] relative"></div>
+<!-- スコア入力中に縦向きのときの案内（スコア入力は横向き専用） -->
+<div id="rotate-hint" class="fixed inset-0 z-[9500] bg-[#0b1b34] text-white flex-col items-center justify-center gap-4 p-8 text-center">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-16 h-16 text-[#d4f53c] rotate-ico"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+<p class="text-lg font-black">端末を横向きにしてください</p>
+<p class="text-sm font-bold text-slate-300 leading-relaxed">スコア入力は横向き専用の画面です。<br>回転しない場合は、端末の「画面の向きのロック」を解除してください。</p>
+</div>
 
 <header class="bg-[#0b1b34] text-white sticky top-0 z-50 shadow-lg">
 <div class="max-w-4xl mx-auto px-4 h-14 flex justify-between items-center gap-3">
@@ -312,145 +452,85 @@ Googleでログイン
 </button>
 </div>
 
-<!-- 1-2. スコア記録 -->
-<div id="step-rec" class="hidden space-y-3">
-<div id="sc-board" class="scoreboard text-white px-3 pt-8 pb-5 rounded-[28px] shadow-xl flex justify-between relative items-stretch transition-all mt-5">
-<div id="badge-final" class="hidden absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#d4f53c] text-[#0b1b34] px-4 py-1.5 rounded-full text-xs font-black shadow-lg z-10 whitespace-nowrap tracking-widest">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
-FINAL GAME
+<!-- 1-2. スコア記録（横向き専用：左＝スコア・サーブ・展開／右＝ポイント入力） -->
+<div id="step-rec" class="hidden rec-screen">
+<div class="rec-left custom-scrollbar">
+<div id="sc-board" class="scoreboard rec-board shadow-xl">
+<div id="srv-lane" class="srv-lane">
+<div id="srv-lane-text" class="srv-lane-text"></div>
+<div id="srv-ball" class="srv-ball" aria-label="サーブ権（スワイプ・タップで切替）">
+<svg viewBox="0 0 24 24" class="ball-ico"><circle cx="12" cy="12" r="10" fill="#d4f53c"/><path d="M5.6 4.6a10 10 0 0 1 0 14.8M18.4 4.6a10 10 0 0 0 0 14.8" fill="none" stroke="#0b1b34" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
 </div>
-<div id="badge-normal" class="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-white text-slate-700 px-4 py-1.5 rounded-full text-xs font-black shadow-md z-10 whitespace-nowrap border border-slate-200">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-blue-600"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
-チーム側をタップでサーブ権を切替
 </div>
-<div id="area-us-srv" class="flex-1 min-w-0 text-center flex flex-col items-center relative cursor-pointer rounded-2xl pt-1 pb-1 active:bg-white/5 transition-colors">
-<div id="srv-us" class="absolute -top-1 left-0 w-9 h-9 animate-bounce hidden">
-<svg viewBox="0 0 24 24" class="w-9 h-9 ball-ico"><circle cx="12" cy="12" r="10" fill="#d4f53c"/><path d="M5.6 4.6a10 10 0 0 1 0 14.8M18.4 4.6a10 10 0 0 0 0 14.8" fill="none" stroke="#0b1b34" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+<div class="rec-teams">
+<div id="area-us-srv" class="rec-team">
+<div class="rec-team-info"><span class="eyebrow text-blue-300">OURS</span><div id="disp-us-names" class="rec-names"></div></div>
+<div class="rec-nums"><span id="disp-g1" class="rec-game">0</span><span id="disp-p1" class="rec-pt bg-blue-600 shadow-lg">0</span></div>
 </div>
-<span class="eyebrow text-blue-300">OURS</span>
-<div id="disp-us-names" class="text-[15px] font-black leading-snug mt-1 px-1 min-h-[2.6rem] name-wrap"></div>
-<div id="disp-g1" class="font-display text-[76px] font-extrabold leading-none mt-1">0</div>
-<div id="disp-p1" class="font-display mt-3 min-w-[76px] px-5 py-1 bg-blue-600 rounded-2xl text-[34px] font-bold leading-tight shadow-lg">0</div>
+<span class="font-display text-xs font-bold text-slate-400">VS</span>
+<div id="area-opp-srv" class="rec-team opp">
+<div class="rec-team-info"><span class="eyebrow text-rose-300">OPP</span><div id="disp-opp-name" class="rec-names"></div></div>
+<div class="rec-nums"><span id="disp-g2" class="rec-game">0</span><span id="disp-p2" class="rec-pt bg-rose-600 shadow-lg">0</span></div>
 </div>
-<div class="flex flex-col items-center justify-center px-2 gap-2">
-<div class="w-px flex-1 bg-white/10"></div>
-<span class="font-display text-sm font-bold text-slate-400">VS</span>
-<div class="w-px flex-1 bg-white/10"></div>
 </div>
-<div id="area-opp-srv" class="flex-1 min-w-0 text-center flex flex-col items-center relative cursor-pointer rounded-2xl pt-1 pb-1 active:bg-white/5 transition-colors">
-<div id="srv-opp" class="absolute -top-1 right-0 w-9 h-9 animate-bounce hidden">
-<svg viewBox="0 0 24 24" class="w-9 h-9 ball-ico"><circle cx="12" cy="12" r="10" fill="#d4f53c"/><path d="M5.6 4.6a10 10 0 0 1 0 14.8M18.4 4.6a10 10 0 0 0 0 14.8" fill="none" stroke="#0b1b34" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
-</div>
-<span class="eyebrow text-rose-300">OPP</span>
-<div id="disp-opp-name" class="text-[15px] font-black leading-snug mt-1 px-1 min-h-[2.6rem] name-wrap"></div>
-<div id="disp-g2" class="font-display text-[76px] font-extrabold leading-none mt-1">0</div>
-<div id="disp-p2" class="font-display mt-3 min-w-[76px] px-5 py-1 bg-rose-600 rounded-2xl text-[34px] font-bold leading-tight shadow-lg">0</div>
-</div>
+<!-- リアルタイム分析（コンパクト表示） -->
+<div id="live-stats-container" class="rec-live"></div>
 </div>
 
-<div id="server-bar" class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-2xl pl-3 pr-2 py-2 shadow-sm">
-<div class="flex items-center gap-2.5 min-w-0">
-<span class="w-10 h-10 rounded-xl bg-[#0b1b34] grid place-items-center shrink-0">
-<svg viewBox="0 0 24 24" fill="none" stroke="#d4f53c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="9"></circle><path d="M6 5.3a9 9 0 0 1 0 13.4"></path><path d="M18 5.3a9 9 0 0 0 0 13.4"></path></svg>
-</span>
-<div class="min-w-0">
-<div class="text-[11px] font-black text-slate-400 leading-none">サーバー</div>
-<div class="flex flex-wrap items-baseline gap-x-1 leading-tight mt-1"><span id="server-name" class="text-[17px] font-black text-slate-900"></span> <span id="server-side" class="text-xs font-black"></span></div>
+<div class="rec-ctrl">
+<div id="server-bar" class="flex-1 min-w-0 flex flex-col justify-center bg-white border border-slate-200 rounded-xl px-2.5 py-0.5">
+<div class="flex items-center gap-1 leading-none whitespace-nowrap overflow-hidden"><span class="text-[10px] font-black text-slate-400">サーバー</span><span id="server-side" class="text-[10px] font-black"></span></div>
+<span id="server-name" class="text-sm font-black text-slate-900 truncate leading-tight mt-0.5"></span>
 </div>
-</div>
-<button id="btn-swap-server" class="shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 min-h-[44px] rounded-xl text-[13px] font-black active:scale-95 transition-transform hover:bg-slate-200">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
-サーバー交代
+<button id="btn-swap-server" class="rec-ctrl-btn bg-slate-200 text-slate-700">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>交代
+</button>
+<button id="btn-undo" disabled class="rec-ctrl-btn bg-white border-2 border-slate-200 text-slate-800">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>訂正
+</button>
+<button id="btn-cancel" class="rec-ctrl-btn bg-rose-50 border-2 border-rose-100 text-rose-600">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>中止
 </button>
 </div>
 
-<div class="flex gap-2">
-<button id="btn-undo" disabled class="flex-1 flex justify-center items-center gap-2 bg-white border-2 border-slate-200 text-slate-800 min-h-[52px] rounded-2xl text-[15px] font-black disabled:opacity-40 active:scale-95 transition-transform shadow-sm">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
-訂正（1手戻る）
+<div id="row-st" class="rec-row">
+<div class="rec-row-label"><span class="step-no">1</span>サーブ</div>
+<div class="rec-row-btns">
+<button id="btn-st-1" class="btn-st choice rec-choice font-display text-[26px] font-bold text-slate-500" data-val="1">1st</button>
+<button id="btn-st-2" class="btn-st choice rec-choice font-display text-[26px] font-bold text-slate-500" data-val="2">2nd</button>
+<button id="btn-df" class="rec-choice rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-600 flex flex-col items-center justify-center active:scale-95 transition-transform">
+<span class="font-display text-[22px] font-bold leading-none">DF</span>
+<span class="text-[10px] font-black mt-0.5 whitespace-nowrap">ダブルフォルト</span>
 </button>
-<button id="btn-cancel" class="flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 border-2 border-rose-100 px-4 min-h-[52px] rounded-2xl text-sm font-black active:scale-95 transition-transform hover:bg-rose-100">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-中止
+</div>
+</div>
+<div id="row-fm" class="rec-row">
+<div class="rec-row-label"><span class="step-no">2</span>展開</div>
+<div class="rec-row-btns">
+<button id="btn-fm-cross_left" class="btn-fm choice rec-choice flex flex-col items-center justify-center text-slate-500" data-val="cross_left">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></svg><span class="text-[11px] font-black mt-0.5">正クロス</span>
 </button>
+<button id="btn-fm-straight" class="btn-fm choice rec-choice flex flex-col items-center justify-center text-slate-500" data-val="straight">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg><span class="text-[11px] font-black mt-0.5">ストレート</span>
+</button>
+<button id="btn-fm-cross_right" class="btn-fm choice rec-choice flex flex-col items-center justify-center text-slate-500" data-val="cross_right">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg><span class="text-[11px] font-black mt-0.5">逆クロス</span>
+</button>
+</div>
+</div>
+<p class="text-[10px] font-bold text-slate-400 text-center leading-tight shrink-0">展開は同じボタンを再タップで「展開なし」</p>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<div class="card p-3">
-<div class="flex items-center gap-2 mb-2 px-1">
-<span class="step-no">1</span>
-<span class="text-sm font-black text-slate-800">サーブ</span>
+<!-- ポイント入力（右半分：ボタンを押すと次の入力画面に切り替わる） -->
+<div id="flow" class="flow">
+<div class="flow-head">
+<button id="flow-back" class="flow-back hidden">‹ 戻る</button>
+<span id="flow-title" class="flow-title">得点者</span>
+<div id="flow-crumbs" class="flow-crumbs"></div>
 </div>
-<div class="grid grid-cols-3 gap-2">
-<button id="btn-st-1" class="btn-st choice h-16 font-display text-[28px] font-bold text-slate-500" data-val="1">1st</button>
-<button id="btn-st-2" class="btn-st choice h-16 font-display text-[28px] font-bold text-slate-500" data-val="2">2nd</button>
-<button id="btn-df" class="h-16 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-600 flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-rose-100">
-<span class="font-display text-[26px] font-bold leading-none">DF</span>
-<span class="text-[11px] font-black mt-1 whitespace-nowrap">ダブルフォルト</span>
-</button>
-</div>
-</div>
-<div class="card p-3">
-<div class="flex items-center gap-2 mb-2 px-1">
-<span class="step-no">2</span>
-<span class="text-sm font-black text-slate-800">展開</span>
-<span class="text-[11px] font-bold text-slate-400 truncate">同じボタンを再タップで「展開なし」</span>
-</div>
-<div class="grid grid-cols-3 gap-2">
-<button id="btn-fm-cross_left" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="cross_left">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></svg><span class="text-xs font-black mt-0.5">正クロス</span>
-</button>
-<button id="btn-fm-straight" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="straight">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg><span class="text-xs font-black mt-0.5">ストレート</span>
-</button>
-<button id="btn-fm-cross_right" class="btn-fm choice h-16 flex flex-col items-center justify-center text-slate-500" data-val="cross_right">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg><span class="text-xs font-black mt-0.5">逆クロス</span>
-</button>
-</div>
-</div>
-</div>
-
-<div class="rec-pad space-y-2">
-<p class="pt-hint flex items-center justify-center gap-1.5 text-[13px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-xl py-2 px-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-サーブと展開を選ぶと入力できます
-</p>
-<div class="grid grid-cols-2 gap-2 sm:gap-4 h-[58vh] min-h-[520px]">
-<div class="bg-blue-50 rounded-3xl border border-blue-100 flex flex-col overflow-hidden">
-<div class="shrink-0 bg-blue-600 text-white px-3 py-2 text-center">
-<div class="text-[15px] font-black leading-tight">自チームに +1</div>
-</div>
-<div class="overflow-y-auto custom-scrollbar flex-1 p-2 sm:p-3 pb-4">
-<p class="pt-sub text-blue-900">自チームが獲得したポイント</p>
-<div id="us-pts" class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-4"></div>
-<p class="pt-sub text-blue-900 pt-3 border-t border-blue-200">相手のミスによるポイント</p>
-<div id="us-miss"></div>
-</div>
-</div>
-<div class="bg-rose-50 rounded-3xl border border-rose-100 flex flex-col overflow-hidden">
-<div class="shrink-0 bg-rose-600 text-white px-3 py-2 text-center">
-<div class="text-[15px] font-black leading-tight">相手に +1</div>
-</div>
-<div class="overflow-y-auto custom-scrollbar flex-1 p-2 sm:p-3 pb-4">
-<p class="pt-sub text-rose-900">相手チームが獲得したポイント</p>
-<div id="opp-pts" class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-4"></div>
-<p class="pt-sub text-rose-900 pt-3 border-t border-rose-200">自チームのミスによるポイント</p>
-<div id="opp-miss"></div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- リアルタイム分析セクション -->
-<div class="bg-[#0b1b34] p-4 sm:p-5 rounded-3xl shadow-xl mt-4">
-<h3 class="flex items-center gap-2 mb-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#d4f53c]"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-<span class="font-display text-lg font-extrabold italic tracking-wide text-white">LIVE ANALYTICS</span>
-<span class="text-xs text-slate-400 font-bold">リアルタイム分析</span>
-</h3>
-<div id="live-stats-container">
-<p class="text-sm text-slate-400 font-bold text-center py-4">ポイントが記録されると表示されます</p>
-</div>
+<div id="flow-stage" class="flow-stage"></div>
+<div id="flow-alert" class="flow-alert hidden"></div>
+<div id="flow-dialog" class="flow-dialog hidden"></div>
 </div>
 </div>
 
@@ -478,20 +558,6 @@ FINAL GAME
 </div>
 </div>
 
-<!-- 選手選択モーダル (自チーム・相手チーム共通) -->
-<div id="modal-player-select" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-<div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl mb-2">
-<div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-blue-600 grid place-items-center mb-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-</div>
-<p id="modal-player-select-title" class="text-center text-lg font-black text-slate-900 mb-5">対象の選手を選択</p>
-<div class="grid grid-cols-2 gap-3">
-<button id="btn-sel-p1" class="min-h-[88px] bg-slate-50 text-slate-800 border-2 border-slate-200 p-4 rounded-2xl font-black text-lg active:scale-95 active:border-blue-500 transition-transform break-all"></button>
-<button id="btn-sel-p2" class="min-h-[88px] bg-slate-50 text-slate-800 border-2 border-slate-200 p-4 rounded-2xl font-black text-lg active:scale-95 active:border-blue-500 transition-transform break-all"></button>
-</div>
-<button id="btn-sel-cancel" class="mt-4 w-full min-h-[48px] text-slate-500 font-bold text-sm underline active:text-slate-700">キャンセル</button>
-</div>
-</div>
 <!-- 入力中止確認モーダル -->
 <div id="modal-cancel-confirm" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
 <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center mb-2">
@@ -512,7 +578,11 @@ FINAL GAME
 <p class="eyebrow text-blue-600">PLAYER ANALYTICS</p>
 <h2 class="text-2xl font-black text-slate-900 leading-tight">個人分析</h2>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="card p-4">
+<label for="sel-player-season" class="label">シーズン</label>
+<select id="sel-player-season" class="field"></select>
+</div>
 <div class="card p-4">
 <label for="sel-player" class="label">対象の自チーム選手</label>
 <select id="sel-player" class="field">
@@ -541,7 +611,11 @@ FINAL GAME
 <p class="eyebrow text-rose-600">SCOUTING</p>
 <h2 class="text-2xl font-black text-slate-900 leading-tight">スカウティング</h2>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="card p-4">
+<label for="sel-opponent-season" class="label">シーズン</label>
+<select id="sel-opponent-season" class="field"></select>
+</div>
 <div class="card p-4">
 <label for="sel-opponent" class="label">対象の相手選手</label>
 <select id="sel-opponent" class="field">
@@ -572,10 +646,8 @@ FINAL GAME
 </div>
 <div class="card p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
 <div class="sm:w-64">
-<label for="sel-team-period" class="label">表示期間</label>
-<select id="sel-team-period" class="field">
-<option value="ALL">通算（すべて）</option>
-</select>
+<label for="sel-team-period" class="label">シーズン</label>
+<select id="sel-team-period" class="field"></select>
 </div>
 <div class="grid grid-cols-2 gap-2">
 <button id="btn-csv-matches" class="flex items-center justify-center gap-1.5 text-xs font-black text-blue-700 bg-blue-50 border border-blue-100 px-3 min-h-[44px] rounded-xl hover:bg-blue-100 active:scale-95">
@@ -588,6 +660,7 @@ FINAL GAME
 </button>
 </div>
 </div>
+<p id="team-season-note" class="hidden text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"></p>
 <div id="team-stats" class="grid grid-cols-2 gap-3 hidden">
 <div class="bg-[#0b1b34] text-white p-4 rounded-2xl shadow-lg">
 <p class="text-xs font-bold text-slate-300 mb-1">チーム勝率（対外戦）</p>
@@ -606,6 +679,14 @@ FINAL GAME
 </h3>
 <div id="team-tactics" class="space-y-4"></div>
 </div>
+<!-- ラリー数の分析（新形式のデータのみ） -->
+<div id="team-rally" class="card p-5 hidden space-y-4">
+<h3 class="sec-title">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"></path><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"></path><path d="M7 21.9l-4-4 4-4"></path><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"></path></svg></span>
+ラリー数の分析<span class="text-xs font-bold text-slate-400">（新形式のデータのみ）</span>
+</h3>
+<div id="team-rally-body" class="space-y-4"></div>
+</div>
 <!-- ペア別勝率＆対戦校勝率のコンテナ -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden" id="team-rank-container">
 <div id="team-pair-rank" class="card p-5">
@@ -623,11 +704,19 @@ FINAL GAME
 <div id="school-list" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1"></div>
 </div>
 </div>
-<div class="flex items-center gap-2 px-1 pt-2">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-slate-500"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
-<h3 class="text-base font-black text-slate-700">試合履歴</h3>
 </div>
-<div id="team-list" class="space-y-3"></div>
+
+<!-- ===== 3.5 試合履歴画面 ===== -->
+<div id="view-history" class="hidden space-y-4">
+<div class="px-1">
+<p class="eyebrow text-blue-600">MATCH HISTORY</p>
+<h2 class="text-2xl font-black text-slate-900 leading-tight">試合履歴</h2>
+</div>
+<div class="card p-4">
+<label for="sel-history-season" class="label">シーズン</label>
+<select id="sel-history-season" class="field"></select>
+</div>
+<div id="history-list" class="space-y-3"></div>
 </div>
 
 <!-- ===== 4. 部員管理画面（管理者のみ） ===== -->
@@ -651,8 +740,59 @@ FINAL GAME
 <p id="members-nendo" class="text-xs font-bold text-slate-400 mb-4 ml-10"></p>
 <div id="member-list" class="space-y-5"></div>
 </div>
+<!-- シーズン管理（管理者） -->
+<div class="card p-5">
+<h3 class="sec-title mb-1">
+<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
+シーズン管理
+</h3>
+<p class="text-xs font-bold text-slate-400 mb-4 ml-10 leading-relaxed">試合日が「開始日」以降の試合は、そのシーズンとして集計されます（次のシーズンの開始日の前日まで）。過去のシーズンは各画面のシーズン選択からアーカイブとして閲覧できます。</p>
+<div id="season-list" class="space-y-2 mb-4"></div>
+<div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 space-y-3">
+<p class="text-xs font-black text-slate-600">シーズンを追加</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label for="season-name" class="label">シーズン名</label>
+<input id="season-name" type="text" maxlength="30" class="field on-tint" placeholder="例：2027シーズン">
+</div>
+<div>
+<label for="season-start" class="label">開始日</label>
+<input id="season-start" type="date" class="field on-tint">
+</div>
+</div>
+<label class="flex items-start gap-2 text-xs font-bold text-slate-600 leading-snug">
+<input id="season-legacy" type="checkbox" class="w-5 h-5 mt-px shrink-0">
+旧形式データのシーズン（Ver3以前の入力方式で記録した試合を、旧方式のまま集計してアーカイブ表示する）
+</label>
+<button id="btn-season-add" class="w-full bg-blue-600 text-white min-h-[48px] rounded-2xl font-black text-sm active:scale-95 transition-transform">追加する</button>
+</div>
+</div>
 </div>
 </main>
+
+<!-- 試合の概要（下から出るモーダル：下にスワイプで閉じる） -->
+<div id="modal-match" class="hidden sheet-wrap">
+<div id="mm-backdrop" class="sheet-backdrop"></div>
+<div id="mm-sheet" class="sheet" role="dialog" aria-modal="true">
+<div id="mm-grab" class="sheet-grab">
+<span class="sheet-handle"></span>
+<div id="mm-head"></div>
+</div>
+<div id="mm-body" class="sheet-body custom-scrollbar"></div>
+</div>
+</div>
+
+<!-- いいねした部員の一覧 -->
+<div id="modal-likers" class="hidden fixed inset-0 z-[110] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+<div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl mb-2">
+<p class="flex items-center gap-2 text-base font-black text-slate-900">
+<svg viewBox="0 0 24 24" class="w-6 h-6"><path fill="#f43f5e" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+いいねした部員<span id="likers-count" class="font-display text-lg text-rose-600"></span>
+</p>
+<div id="likers-list" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar mt-3 pr-1"></div>
+<button id="btn-likers-close" class="mt-4 w-full min-h-[48px] bg-slate-100 text-slate-700 rounded-2xl font-black text-sm active:scale-95 transition-transform">閉じる</button>
+</div>
+</div>
 
 <!-- 部員情報の編集モーダル（管理者） -->
 <div id="modal-member-edit" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
@@ -713,6 +853,10 @@ FINAL GAME
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
 <span class="text-[11px] mt-1 font-black">チーム</span>
 </button>
+<button id="nav-history" class="nav-btn flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="history">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+<span class="text-[11px] mt-1 font-black">試合履歴</span>
+</button>
 <button id="nav-members" class="nav-btn hidden relative flex flex-col items-center min-w-[60px] px-2 py-1.5 rounded-xl transition-all text-slate-400" data-val="members">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 <span class="text-[11px] mt-1 font-black">部員管理</span>
@@ -762,6 +906,12 @@ const db = getFirestore(app);
 const MATCH_PATH = ['artifacts', appId, 'public', 'data', 'matches'];
 const matchesCol = () => collection(db, ...MATCH_PATH);
 const matchDoc = (id) => doc(db, ...MATCH_PATH, id);
+// シーズン設定（管理者が編集）・いいね（部員が1人1回）
+const SETTINGS_PATH = ['artifacts', appId, 'public', 'data', 'settings'];
+const LIKES_PATH = ['artifacts', appId, 'public', 'data', 'likes'];
+const seasonsDoc = () => doc(db, ...SETTINGS_PATH, 'seasons');
+const likesCol = () => collection(db, ...LIKES_PATH);
+const likeDoc = (id) => doc(db, ...LIKES_PATH, id);
 
 // =====================================================================
 // 定数
@@ -780,12 +930,31 @@ const COLORS = {
   fm: { cross_left: '#3b82f6', straight: '#10b981', cross_right: '#a855f7', none: '#94a3b8' },
   palette: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#84cc16', '#64748b']
 };
-const POINT_TYPES = ['FP', 'BP', 'FV', 'BV', 'FR', 'BR', 'SM', 'SA', 'FL', 'BL'];
-const MISS_GROUPS = {
-  'ネット': ['FPN', 'BPN', 'FVN', 'BVN', 'SMN', 'FRN'],
-  'バック': ['FPB', 'BPB', 'FLB', 'BLB', 'FVB', 'BVB', 'SMB', 'FRB', 'BRB'],
-  'サイド': ['FPS', 'BPS', 'FLS', 'BLS', 'FVS', 'BVS', 'FRS', 'BRS', 'SMS']
+// ---------- ポイント入力（Ver4：新形式） ----------
+// 保存形式は従来どおり（type / code / hitter / winnerSide ...）。新しい情報は項目を追加して保存する
+//   finish : 決まり方  rally : ラリー数  shot : ショット  scorer : 得点者（相手のミスのとき。hitter はミスした選手）
+// 相手のミスの code は従来と同じく「ショット＋ミスの内容（B/S/N）」（例：FPB）
+const MATCH_FMT = 2;  // Ver4 以降の入力方式で記録した試合の目印（旧形式は集計から除外）
+const SHOTS = ['FS', 'BS', 'FP', 'BP', 'FL', 'BL', 'FV', 'BV', 'SM', 'NI', 'FOUL'];
+const NO_KIND_SHOTS = ['NI', 'FOUL'];  // ミスの内容（アウト・ネット）を選ばないショット
+const MISS_KINDS = [
+  { id: 'B', label: 'バックアウト' },
+  { id: 'S', label: 'サイドアウト' },
+  { id: 'N', label: 'ネット' }
+];
+const FINISHES = {
+  service_ace: 'サービスエース', receive_ace: 'レシーブエース', stroke_ace: 'ストロークエース',
+  opp_miss: '相手のミス', df: 'ダブルフォルト'
 };
+const ACE_FINISHES = ['service_ace', 'receive_ace', 'stroke_ace'];
+const RALLIES = { le2: '2ラリー以内', ge3: '3ラリー以上' };
+const RALLY_CLASSES = [
+  { id: 'ace', label: 'サービス／レシーブエース', color: '#8b5cf6' },
+  { id: 'le2', label: '2ラリー以内', color: '#0ea5e9' },
+  { id: 'ge3', label: '3ラリー以上', color: '#f59e0b' }
+];
+const RANK_MIN_POINTS = 10;  // ラリー数ランキングの対象：自力得点がこの点数以上の選手
+const HEART_COLORS = ['#f43f5e', '#ec4899', '#fb7185', '#e11d48', '#db2777', '#f472b6'];
 const DF_CODE = 'W';
 const DRAFT_KEY = `st-analytics-draft-${appId}`;
 // 記録途中の試合として端末に一時保存する項目
@@ -808,12 +977,14 @@ const State = {
   //                          firstSrv = 各ペアがサービスゲームで最初に打つ選手
   ...initialServeState(),
   st: null, fm: null,
-  pendingPoint: null, pendingCandidates: [],
   user: null, role: null,  // role: 'admin' | 'member'（Firestore の members コレクションで管理）
   me: null, unsubMe: null,           // 自分の部員登録
   members: [], unsubMembers: null,   // 部員一覧（承認済み部員のみ閲覧可）
   editingMember: null,
-  matches: [], unsubMatches: null, saving: false
+  matches: [], unsubMatches: null, saving: false,
+  seasons: [], unsubSeasons: null,   // シーズン設定 [{ id, name, start, legacy }]
+  likes: [], unsubLikes: null,       // いいね [{ id, matchId, email, name, createdAt }]
+  openMatchId: null, mmTab: 'stats', lastLiked: null
 };
 
 // =====================================================================
@@ -836,6 +1007,31 @@ const isInternal = (m) => m.t === INTERNAL_MATCH;
 // ダブルフォルト(W)は保存形式上 type:'point' だが、分析上は「サーブ側のミス」として扱う
 const isMissPoint = (p) => p.type === 'miss' || p.code === DF_CODE;
 const byCountDesc = (a, b) => b.count - a.count;
+const isNewFmt = (m) => m.fmt === MATCH_FMT;
+// ラリー数の区分：サービス／レシーブエース → 'ace'、ストロークエース・相手のミス → 入力したラリー数
+const rallyClass = (p) => (p.finish === 'service_ace' || p.finish === 'receive_ace') ? 'ace'
+  : ((p.finish === 'stroke_ace' || p.finish === 'opp_miss') && RALLIES[p.rally]) ? p.rally : null;
+
+// ポイントの内容を文章にする（試合経過・確認画面で共通）
+const Desc = {
+  serve: (p) => p.code === DF_CODE ? 'DF' : p.serveStatus === 1 ? '1st' : p.serveStatus === 2 ? '2nd' : '-',
+  kind(p) {
+    if (!p.shot || !p.code || p.code.length <= p.shot.length) return '';
+    const k = MISS_KINDS.find(x => x.id === p.code.slice(p.shot.length));
+    return k ? k.label : '';
+  },
+  of(p) {
+    switch (p.finish) {
+      case 'service_ace': return { who: p.hitter || '', what: 'サービスエース', detail: '' };
+      case 'receive_ace': return { who: p.hitter || '', what: 'レシーブエース', detail: p.shot || '' };
+      case 'stroke_ace': return { who: p.hitter || '', what: 'ストロークエース', detail: [RALLIES[p.rally], p.shot].filter(Boolean).join('・') };
+      case 'opp_miss': return { who: p.scorer || '', what: '相手のミス', detail: `${p.hitter || ''}：${[RALLIES[p.rally], p.shot, Desc.kind(p)].filter(Boolean).join('・')}` };
+      case 'df': return { who: p.hitter || '', what: 'ダブルフォルト', detail: '' };
+    }
+    if (p.code === DF_CODE) return { who: p.hitter || '', what: 'ダブルフォルト', detail: '' };
+    return { who: p.hitter || '', what: p.type === 'miss' ? 'ミス' : '得点', detail: Utils.codeLabel(p.code) };
+  }
+};
 
 const Utils = {
   getNendo: (dateStr) => {
@@ -876,8 +1072,11 @@ const ICONS = {
   alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
   pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
-  check: '<polyline points="20 6 9 17 4 12"/>'
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  repeat: '<path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"/><path d="M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"/>'
 };
+const HEART_PATH = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
 const ico = (name, cls = 'w-4 h-4') =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls} shrink-0" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
@@ -1068,7 +1267,131 @@ const Charts = {
 
   options: (items, placeholder) =>
     (placeholder ? `<option value="${esc(placeholder.value)}">${esc(placeholder.label)}</option>` : '') +
-    items.map(it => `<option value="${esc(it.value)}">${esc(it.label)}</option>`).join('')
+    items.map(it => `<option value="${esc(it.value)}">${esc(it.label)}</option>`).join(''),
+
+  // ラリー数の区分ごとの件数 → 円グラフ
+  rallyPie(counts) {
+    const data = RALLY_CLASSES.filter(r => counts[r.id]).map(r => ({ label: r.label, count: counts[r.id], color: r.color }));
+    return Charts.pie(data, data.reduce((n, d) => n + d.count, 0));
+  },
+
+  // ラリー数の区分ごとの件数 → 横棒（試合概要用）
+  rallyBar(counts) {
+    const total = RALLY_CLASSES.reduce((n, r) => n + (counts[r.id] || 0), 0);
+    if (!total) return '<p class="text-xs text-slate-400 font-bold">データなし</p>';
+    return `
+      <div class="flex h-4 rounded-full overflow-hidden bg-slate-100">${RALLY_CLASSES.map(r => counts[r.id]
+        ? `<div style="width:${counts[r.id] / total * 100}%;background:${r.color}"></div>` : '').join('')}</div>
+      <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5">${RALLY_CLASSES.map(r => `
+        <span class="text-[11px] font-bold text-slate-600 flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${r.color}"></span>${r.label}
+        <span class="font-display text-sm font-bold text-slate-800">${((counts[r.id] || 0) / total * 100).toFixed(0)}%</span><span class="text-slate-400">(${counts[r.id] || 0})</span></span>`).join('')}</div>`;
+  },
+
+  // 割合ランキング（ラリー数の3種ランキング）rows = [{ name, n, total }]
+  shareRank: (rows, color) => rows
+    .map(r => ({ ...r, rate: r.total ? r.n / r.total : 0 }))
+    .sort((a, b) => b.rate - a.rate || b.total - a.total)
+    .map((r, idx) => `
+      <div class="flex justify-between items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-6 h-6 rounded-lg grid place-items-center font-display text-xs font-extrabold shrink-0 ${idx < 3 ? 'bg-[#0b1b34] text-[#d4f53c]' : 'bg-slate-200 text-slate-500'}">${idx + 1}</span>
+          <span class="text-sm font-black text-slate-800 truncate">${esc(r.name)}</span>
+        </div>
+        <div class="text-right shrink-0 leading-tight">
+          <div class="font-display text-base font-extrabold" style="color:${color}">${(r.rate * 100).toFixed(1)}%</div>
+          <div class="text-[11px] font-bold text-slate-400">${r.n} / ${r.total}点</div>
+        </div>
+      </div>`)
+    .join('') || `<p class="text-xs text-slate-400 font-bold">対象の選手がいません（自力得点${RANK_MIN_POINTS}点以上）</p>`,
+
+  // ラリー数 × ショット別 ミスランキング（obj のキーは "le2|FP" 形式）
+  rallyShotRank: (obj, total) => Object.entries(obj)
+    .map(([k, count]) => {
+      const [r, s] = k.split('|');
+      return { r: RALLIES[r] || r, s, count, pct: (count / total * 100).toFixed(1) };
+    })
+    .sort(byCountDesc)
+    .map(p => `
+      <div><div class="flex justify-between items-baseline gap-2 text-xs font-bold text-slate-700 mb-1"><span class="min-w-0 truncate"><span class="text-slate-400">[${esc(p.r)}]</span> ${esc(p.s)}</span><span class="shrink-0 text-rose-600"><span class="font-display text-sm font-bold">${p.pct}%</span> <span class="text-[11px]">(${p.count})</span></span></div>
+      <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-rose-500 h-full rounded-full" style="width: ${p.pct}%"></div></div></div>`)
+    .join('') || '<p class="text-sm text-slate-400 font-bold">データがありません（新形式の「相手のミス」の入力で記録されます）</p>'
+};
+
+// =====================================================================
+// シーズン（管理者が開始日を設定。過去のシーズンはアーカイブとして閲覧）
+// =====================================================================
+// ・未設定のとき：新形式（Ver4以降）の試合＝「現在のシーズン」、それ以外＝「旧形式データ（アーカイブ）」
+// ・設定済みのとき：試合日が開始日以降のシーズンに入る（最初の開始日より前は「シーズン設定前のデータ」）
+// ・通常のシーズンは新形式の試合だけを集計。「旧形式データのシーズン」は旧方式のまま集計する
+const Seasons = {
+  configured: () => (State.seasons || []).filter(s => s && s.id && s.start)
+    .slice().sort((a, b) => a.start.localeCompare(b.start)),
+  matchDate: (m) => String(m.date || m.createdAt || '').slice(0, 10),
+
+  idOf(m) {
+    const list = Seasons.configured();
+    if (!list.length) return isNewFmt(m) ? '__new' : '__legacy';
+    const d = Seasons.matchDate(m);
+    let id = '__before';
+    list.forEach(s => { if (s.start <= d) id = s.id; });
+    return id;
+  },
+
+  // 選択肢（新しい順）
+  options() {
+    const list = Seasons.configured();
+    if (!list.length) {
+      const opts = [{ id: '__new', name: '現在のシーズン', legacy: false }];
+      if (State.matches.some(m => !isNewFmt(m))) opts.push({ id: '__legacy', name: '旧形式データ', legacy: true });
+      return opts;
+    }
+    const opts = list.slice().reverse().map(s => ({ id: s.id, name: s.name, start: s.start, legacy: !!s.legacy }));
+    if (State.matches.some(m => Seasons.idOf(m) === '__before')) opts.push({ id: '__before', name: 'シーズン設定前のデータ', legacy: true });
+    return opts;
+  },
+
+  get(id) {
+    if (id === '__before') return { id, name: 'シーズン設定前のデータ', legacy: true };
+    if (id === '__legacy') return { id, name: '旧形式データ', legacy: true };
+    if (id === '__new') return { id, name: '現在のシーズン', legacy: false };
+    if (id === '__all_new') return { id, name: '全シーズン', legacy: false };
+    const s = Seasons.configured().find(x => x.id === id);
+    return s ? { ...s, legacy: !!s.legacy } : null;
+  },
+
+  // 既定：今日を含むシーズン
+  defaultId() {
+    const list = Seasons.configured();
+    if (!list.length) return '__new';
+    const today = todayLocal();
+    let cur = null;
+    list.forEach(s => { if (s.start <= today) cur = s.id; });
+    return cur || list[list.length - 1].id;
+  },
+
+  label: (s) => s.name + (s.legacy ? '（アーカイブ）' : ''),
+
+  // そのシーズンの全試合（試合履歴・CSV 用）
+  matches(id) {
+    if (id === '__all_new') return State.matches.filter(isNewFmt);
+    return State.matches.filter(m => Seasons.idOf(m) === id);
+  },
+
+  // 集計に使う試合（通常のシーズンは新形式のみ）
+  statsMatches(id) {
+    const s = Seasons.get(id);
+    const ms = Seasons.matches(id);
+    return (s && s.legacy) ? ms : ms.filter(isNewFmt);
+  },
+
+  fillSelect(sel, withAllNew = false) {
+    const cur = sel.value;
+    const items = Seasons.options().map(s => ({ value: s.id, label: Seasons.label(s) }));
+    if (withAllNew) items.push({ value: '__all_new', label: '全シーズン（新形式のみ）' });
+    sel.innerHTML = Charts.options(items);
+    sel.value = items.some(i => i.value === cur) ? cur : Seasons.defaultId();
+    if (!sel.value && items.length) sel.value = items[0].value;
+  }
 };
 
 // =====================================================================
@@ -1149,6 +1472,17 @@ const Logic = {
       const before = { ...s.sc, isFinal: s.sc.g1 + s.sc.g2 === gc - 1 };
       s = Logic.nextScore({ ...s, isUsSrv: p.isOurServe }, p.winnerSide, gc, m.type === 'doubles');
       return before;
+    });
+  },
+
+  // 試合経過用：各ポイントの直前・直後のスコア
+  replayFull(m) {
+    let s = { sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, isUsSrv: true, ...initialServeState() };
+    const gc = Number(m.gc) || 7;
+    return (m.pts || []).map(p => {
+      const before = { ...s.sc, isFinal: s.sc.g1 + s.sc.g2 === gc - 1 };
+      s = Logic.nextScore({ ...s, isUsSrv: p.isOurServe }, p.winnerSide, gc, m.type === 'doubles');
+      return { p, before, after: { ...s.sc } };
     });
   },
 
@@ -1279,6 +1613,26 @@ const UI = {
         <p class="text-xs font-black text-slate-500 mb-2">${gp.title}<span class="font-display text-sm text-slate-400 ml-1">${gp.list.length}</span><span class="text-slate-400">名</span></p>
         <div class="space-y-2">${[...gp.list].sort(sortFn).map(row).join('')}</div>
       </div>`).join('') || '<p class="text-sm font-bold text-slate-400">登録済みの部員はいません</p>';
+    UI.renderSeasonAdmin();
+  },
+
+  // ---------- シーズン管理（管理者） ----------
+  renderSeasonAdmin() {
+    const list = Seasons.configured().slice().reverse();
+    if (!$('season-start').value) $('season-start').value = todayLocal();
+    $('season-list').innerHTML = list.map(s => {
+      const n = State.matches.filter(m => Seasons.idOf(m) === s.id).length;
+      return `
+        <div class="flex justify-between items-center bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-100 gap-2">
+          <div class="min-w-0">
+            <p class="text-sm font-black text-slate-800 truncate">${esc(s.name)}
+              ${s.legacy ? '<span class="text-[11px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md ml-1">旧形式</span>' : ''}
+              ${s.id === Seasons.defaultId() ? '<span class="text-[11px] bg-[#0b1b34] text-[#d4f53c] px-1.5 py-0.5 rounded-md ml-1">現在</span>' : ''}</p>
+            <p class="text-[11px] font-bold text-slate-400"><span class="font-display text-xs">${esc(s.start.replace(/-/g, '/'))}</span> 〜 ／ ${n}試合</p>
+          </div>
+          <button data-season-del="${esc(s.id)}" class="shrink-0 flex items-center gap-1 text-xs font-black text-rose-600 bg-white border border-slate-200 px-3 min-h-[38px] rounded-xl active:scale-95">${ico('trash', 'w-3.5 h-3.5')}削除</button>
+        </div>`;
+    }).join('') || `<p class="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-100 rounded-xl p-3 leading-relaxed">シーズンは未設定です。設定するまでは「新形式（Ver4以降）で記録した試合＝現在のシーズン」「それ以外＝旧形式データ（アーカイブ）」として自動で分けて表示しています。</p>`;
   },
 
   openMemberEdit(email) {
@@ -1300,23 +1654,9 @@ const UI = {
     $('nav-members-badge').classList.toggle('hidden', !n);
   },
 
-  initPointsButtons() {
-    // 試合中でも押し間違えないよう、ボタンは高さ52px・文字20pxの大きさで統一
-    const ptBtn = (side, code) => `<button class="pt-btn pt-key w-full ${side === 1 ? 'bg-blue-600' : 'bg-rose-600'} text-white shadow-md active:scale-95 disabled:opacity-25 disabled:shadow-none transition-transform" disabled data-side="${side}" data-type="point" data-code="${code}">${code}</button>`;
-    const missBtn = (side, code) => `<button class="pt-btn pt-key w-full bg-white border-2 ${side === 1 ? 'border-blue-200 text-blue-900' : 'border-rose-200 text-rose-900'} shadow-sm active:scale-95 disabled:opacity-25 transition-transform" disabled data-side="${side}" data-type="miss" data-code="${code}">${code}</button>`;
-    const missBlock = (side) => Object.entries(MISS_GROUPS).map(([g, codes]) => `
-      <div class="mb-3"><div class="text-xs font-black ${side === 1 ? 'text-blue-800 bg-blue-100' : 'text-rose-800 bg-rose-100'} px-2.5 py-0.5 rounded-md inline-block mb-1.5">${g}</div>
-      <div class="grid grid-cols-2 gap-1.5 sm:gap-2">${codes.map(c => missBtn(side, c)).join('')}</div></div>`).join('');
-
-    $('us-pts').innerHTML = POINT_TYPES.map(c => ptBtn(1, c)).join('');
-    $('opp-pts').innerHTML = POINT_TYPES.map(c => ptBtn(2, c)).join('');
-    $('us-miss').innerHTML = missBlock(1);   // 相手のミス → 自チームの得点
-    $('opp-miss').innerHTML = missBlock(2);  // 自チームのミス → 相手の得点
-  },
-
   switchNav(v) {
     if (v === 'members' && State.role !== 'admin') v = 'input';
-    ['input', 'player', 'opponent', 'team', 'members'].forEach(id => {
+    ['input', 'player', 'opponent', 'team', 'history', 'members'].forEach(id => {
       $('view-' + id).classList.toggle('hidden', id !== v);
       const nav = $('nav-' + id);
       const on = id === v;
@@ -1331,6 +1671,7 @@ const UI = {
 
   renderCurrentView() {
     if (State.view === 'team') UI.renderTeam();
+    if (State.view === 'history') UI.renderHistory();
     if (State.view === 'player') UI.renderPlayerSelect();
     if (State.view === 'opponent') UI.renderOpponentSelect();
     if (State.view === 'members') UI.renderMembers();
@@ -1366,13 +1707,10 @@ const UI = {
 
   updateScoreBoard() {
     const isFinal = (State.sc.g1 + State.sc.g2 === State.gc - 1);
-    const board = $('sc-board');
-    board.classList.toggle('border-4', isFinal);
-    board.classList.toggle('border-yellow-500', isFinal);
-    board.classList.toggle('shadow-yellow-500/30', isFinal);
-    // .hidden は !important のため style.display では表示できない → class で切り替える
-    $('badge-final').classList.toggle('hidden', !isFinal);
-    $('badge-normal').classList.toggle('hidden', isFinal);
+    $('sc-board').classList.toggle('is-final', isFinal);
+    const lane = $('srv-lane-text');
+    lane.textContent = isFinal ? 'FINAL GAME' : '◀ スワイプ・タップでサーブ権を切替 ▶';
+    lane.classList.toggle('final', isFinal);
 
     $('disp-us-names').textContent = Utils.usNames(State);
     $('disp-opp-name').textContent = Utils.oppDisplay(State);
@@ -1380,17 +1718,16 @@ const UI = {
     $('disp-p1').textContent = State.sc.p1;
     $('disp-g2').textContent = State.sc.g2;
     $('disp-p2').textContent = State.sc.p2;
-    $('srv-us').classList.toggle('hidden', !State.isUsSrv);
-    $('srv-opp').classList.toggle('hidden', State.isUsSrv);
+    Serve.place();
     $('server-name').textContent = App.currentServer();
     $('server-side').textContent = State.isUsSrv ? '（自チーム）' : '（相手）';
-    $('server-side').className = `text-xs font-black ${State.isUsSrv ? 'text-blue-600' : 'text-rose-600'}`;
+    $('server-side').className = `text-[10px] font-black ${State.isUsSrv ? 'text-blue-600' : 'text-rose-600'}`;
     $('btn-swap-server').classList.toggle('hidden', State.type !== 'doubles');
 
-    const canRecord = State.st !== null && State.fm !== null;
-    document.querySelectorAll('.pt-btn').forEach(b => { b.disabled = !canRecord; });
     UI.setActive('.btn-st', v => Number(v) === State.st, 'text-slate-500');
     UI.setActive('.btn-fm', v => v === State.fm, 'text-slate-500');
+    if (State.st !== null) $('row-st').classList.remove('need');
+    if (State.fm !== null) $('row-fm').classList.remove('need');
 
     $('btn-undo').disabled = State.his.length === 0;
     UI.renderLiveStats();
@@ -1399,7 +1736,7 @@ const UI = {
   renderLiveStats() {
     const container = $('live-stats-container');
     if (State.pts.length === 0) {
-      container.innerHTML = '<p class="text-sm text-slate-400 font-bold text-center py-4">ポイントが記録されると表示されます</p>';
+      container.textContent = 'LIVE：ポイントが記録されると表示されます';
       return;
     }
     let ptsCount = 0, missCount = 0;
@@ -1409,20 +1746,18 @@ const UI = {
       if (miss && p.winnerSide === 2) missCount++;
     });
     container.innerHTML = `
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
-          <div class="text-xs text-emerald-300 font-black mb-1">自チーム自力得点</div>
-          <div class="font-display text-4xl font-extrabold text-white leading-none">${ptsCount}</div>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
-          <div class="text-xs text-rose-300 font-black mb-1">自チームミス失点</div>
-          <div class="font-display text-4xl font-extrabold text-white leading-none">${missCount}</div>
-        </div>
-      </div>`;
+      <span class="text-emerald-300">自チーム自力得点</span> <span class="font-display text-[15px] font-extrabold text-white">${ptsCount}</span>
+      <span class="mx-2 text-slate-500">|</span>
+      <span class="text-rose-300">自チームミス失点</span> <span class="font-display text-[15px] font-extrabold text-white">${missCount}</span>`;
   },
 
   showStep(step) {
     ['meta', 'rec', 'sum'].forEach(s => $('step-' + s).classList.toggle('hidden', s !== step));
+    // スコア記録中だけ横向き専用画面（ヘッダー・メニューを隠す）
+    const rec = step === 'rec';
+    document.body.classList.toggle('rec-mode', rec);
+    if (rec) Flow.reset();
+    else Orient.exit();
   },
 
   showSummary() {
@@ -1438,7 +1773,7 @@ const UI = {
     UI.showStep('meta');
     Object.assign(State, {
       sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, pts: [], his: [],
-      st: null, fm: null, isUsSrv: true, pendingPoint: null, pendingCandidates: [],
+      st: null, fm: null, isUsSrv: true,
       ...initialServeState()
     });
     ['in-t', 'in-p1', 'in-p1-grade', 'in-p2', 'in-p2-grade', 'in-opp-p1-grade', 'in-opp-p2-grade',
@@ -1452,50 +1787,21 @@ const UI = {
   },
 
   // ---------- チーム ----------
-  updateTeamFilterOptions() {
-    const sel = $('sel-team-period');
-    const current = sel.value;
-    const nendos = [...new Set(State.matches.map(m => Utils.getNendo(m.date || m.createdAt)).filter(Boolean))]
-      .sort((a, b) => b - a);
-    sel.innerHTML = Charts.options(nendos.map(n => ({ value: n, label: `${n}年度` })), { value: 'ALL', label: '通算（すべて）' });
-    if (nendos.map(String).includes(current)) sel.value = current;
-  },
-
-  // チーム画面で選択中の期間の試合（画面表示とCSV出力で共通）
+  // チーム画面で選択中のシーズンの全試合（CSV出力用）
   teamFilteredMatches() {
-    const period = $('sel-team-period').value;
-    return period === 'ALL'
-      ? State.matches
-      : State.matches.filter(m => String(Utils.getNendo(m.date || m.createdAt)) === period);
+    return Seasons.matches($('sel-team-period').value);
   },
 
   renderTeam() {
-    UI.updateTeamFilterOptions();
-    const filtered = UI.teamFilteredMatches();
+    const sel = $('sel-team-period');
+    Seasons.fillSelect(sel);
+    const all = Seasons.matches(sel.value);
+    const filtered = Seasons.statsMatches(sel.value);  // 集計対象（通常のシーズンは新形式のみ）
+    const excluded = all.length - filtered.length;
+    $('team-season-note').textContent = `※旧形式で記録された ${excluded} 試合は、このシーズンの集計から除外しています（「試合履歴」で閲覧できます）`;
+    $('team-season-note').classList.toggle('hidden', !excluded);
 
-    $('team-list').innerHTML = filtered.map(m => {
-      const p1Text = m.p1 + (m.p1_grade ? `(${m.p1_grade})` : '');
-      const p2Text = m.p2 ? ' / ' + m.p2 + (m.p2_grade ? `(${m.p2_grade})` : '') : '';
-      const oppText = (isInternal(m) && m.opp_p1) ? m.opp_p1 + (m.opp_p2 ? ' / ' + m.opp_p2 : '') : m.opp;
-      const win = m.winner === 1;
-      return `
-        <div class="card p-4 flex justify-between items-center gap-3 border-l-4 ${win ? 'border-l-emerald-500' : 'border-l-rose-500'}">
-          <div class="flex-1 min-w-0">
-            <p class="text-xs font-bold text-slate-400 mb-1 truncate"><span class="font-display text-sm font-bold text-slate-500 mr-1">${esc(Utils.fmtDate(m))}</span>${esc(m.t || '交流戦')}</p>
-            <p class="text-[15px] font-black text-slate-900 break-all leading-snug">${esc(p1Text + p2Text)}</p>
-            <p class="text-xs font-bold text-rose-600 break-all mt-0.5">vs ${esc(oppText)}</p>
-          </div>
-          <div class="flex flex-col items-end gap-1 shrink-0">
-            <div class="flex items-center gap-2">
-              <span class="font-display text-xs px-2 py-0.5 rounded-md font-extrabold tracking-wider text-white ${win ? 'bg-emerald-500' : 'bg-rose-500'}">${win ? 'WIN' : 'LOSE'}</span>
-              <span class="font-display font-extrabold text-3xl text-slate-900 leading-none">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
-            </div>
-            ${App.canDelete(m) ? `<button data-delete-id="${esc(m.id)}" class="flex items-center gap-1 text-xs font-bold text-slate-400 mt-1 px-2 py-1.5 rounded-lg hover:bg-rose-50 hover:text-rose-600">${ico('trash', 'w-3.5 h-3.5')}削除</button>` : ''}
-          </div>
-        </div>`;
-    }).join('') || '<div class="py-10 text-center text-slate-400 font-black">該当する試合はありません</div>';
-
-    ['team-stats', 'team-rank-container', 'team-common-stats'].forEach(id => $(id).classList.remove('hidden'));
+    ['team-stats', 'team-rank-container', 'team-common-stats', 'team-rally'].forEach(id => $(id).classList.remove('hidden'));
 
     // 勝率・試合数は対外戦のみ
     const official = filtered.filter(m => !isInternal(m));
@@ -1524,17 +1830,129 @@ const UI = {
     });
     $('pair-list').innerHTML = Charts.winRateRank(pairs);
     $('school-list').innerHTML = Charts.winRateRank(schools);
+
+    UI.renderTeamRally(filtered);
+  },
+
+  // ラリー数の割合（チーム全体）と3種のランキング（自チーム選手のみ・割合順）
+  renderTeamRally(ms) {
+    const newMs = ms.filter(isNewFmt);
+    const body = $('team-rally-body');
+    if (!newMs.length) {
+      body.innerHTML = '<p class="text-sm text-slate-400 font-bold">新形式で記録された試合がまだありません（ラリー数は Ver4 の入力方式から記録されます）</p>';
+      return;
+    }
+    const gain = { ace: 0, le2: 0, ge3: 0 }, lose = { le2: 0, ge3: 0 }, per = {};
+    newMs.forEach(m => {
+      const internal = isInternal(m);
+      (m.pts || []).forEach(p => {
+        const r = rallyClass(p);
+        if (!r) return;
+        const usWin = p.winnerSide === 1;
+        if (usWin || internal) gain[r]++;                                   // 自チームの得点
+        if (p.finish === 'opp_miss' && (!usWin || internal)) lose[r]++;     // 自チームのミスによる失点
+        if (ACE_FINISHES.includes(p.finish) && (usWin || internal) && p.hitter) {  // 選手の自力得点
+          const s = per[p.hitter] || (per[p.hitter] = { ace: 0, le2: 0, ge3: 0, total: 0 });
+          s[r]++;
+          s.total++;
+        }
+      });
+    });
+    const eligible = Object.entries(per).filter(([, s]) => s.total >= RANK_MIN_POINTS);
+    const rank = (c) => Charts.shareRank(eligible.map(([name, s]) => ({ name, n: s[c.id], total: s.total })), c.color);
+    body.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100"><h4 class="text-[13px] font-black text-blue-800 flex items-center gap-1.5">${ico('trendUp')}得点のラリー数 割合</h4>${Charts.rallyPie(gain)}</div>
+        <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-100"><h4 class="text-[13px] font-black text-rose-800 flex items-center gap-1.5">${ico('alertCircle')}ミス失点のラリー数 割合</h4>${Charts.rallyPie(lose)}</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${RALLY_CLASSES.map(c => `
+        <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50/60">
+          <h4 class="text-[13px] font-black text-slate-800 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>${c.label} 率 ランキング</h4>
+          <p class="text-[11px] font-bold text-slate-400 mb-3">自力得点に占める割合</p>
+          <div class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1">${rank(c)}</div>
+        </div>`).join('')}</div>
+      <p class="text-[11px] font-bold text-slate-400 leading-relaxed">※ランキングは自チーム選手のみ。自力得点（サービス／レシーブ／ストロークエース）が${RANK_MIN_POINTS}点以上の選手が対象です。「相手のミス」による得点は、上の割合グラフにのみ含みます。</p>`;
+  },
+
+  // ---------- 試合履歴 ----------
+  renderHistory() {
+    const sel = $('sel-history-season');
+    Seasons.fillSelect(sel);
+    const list = Seasons.matches(sel.value);
+    $('history-list').innerHTML = list.map(UI.historyCard).join('')
+      || '<div class="py-10 text-center text-slate-400 font-black">該当する試合はありません</div>';
+    State.lastLiked = null;
+  },
+
+  historyCard(m) {
+    const p1Text = m.p1 + (m.p1_grade ? `(${m.p1_grade})` : '');
+    const p2Text = m.p2 ? ' / ' + m.p2 + (m.p2_grade ? `(${m.p2_grade})` : '') : '';
+    const oppText = (isInternal(m) && m.opp_p1) ? m.opp_p1 + (m.opp_p2 ? ' / ' + m.opp_p2 : '') : m.opp;
+    const win = m.winner === 1;
+    const likes = Likes.of(m.id);
+    const mine = likes.some(l => l.email === App.myEmail());
+    return `
+      <div class="card p-4 border-l-4 ${win ? 'border-l-emerald-500' : 'border-l-rose-500'} cursor-pointer active:scale-[.99] transition-transform" data-open-id="${esc(m.id)}">
+        <div class="flex justify-between items-center gap-3">
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-slate-400 mb-1 truncate"><span class="font-display text-sm font-bold text-slate-500 mr-1">${esc(Utils.fmtDate(m))}</span>${esc(m.t || '交流戦')}</p>
+            <p class="text-[15px] font-black text-slate-900 break-all leading-snug">${esc(p1Text + p2Text)}</p>
+            <p class="text-xs font-bold text-rose-600 break-all mt-0.5">vs ${esc(oppText)}</p>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xs px-2 py-0.5 rounded-md font-extrabold tracking-wider text-white ${win ? 'bg-emerald-500' : 'bg-rose-500'}">${win ? 'WIN' : 'LOSE'}</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 leading-none">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
+            </div>
+            ${isNewFmt(m) ? '' : '<span class="text-[10px] font-black text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-md">旧形式</span>'}
+            ${App.canDelete(m) ? `<button data-delete-id="${esc(m.id)}" class="flex items-center gap-1 text-xs font-bold text-slate-400 mt-1 px-2 py-1.5 rounded-lg hover:bg-rose-50 hover:text-rose-600">${ico('trash', 'w-3.5 h-3.5')}削除</button>` : ''}
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-1 min-w-0">
+            <button data-like-id="${esc(m.id)}" class="like-btn ${mine ? 'liked' : ''} ${State.lastLiked === m.id ? 'pop' : ''}" aria-label="いいね" aria-pressed="${mine}">${ico('heart', 'w-[22px] h-[22px]')}</button>
+            ${UI.likeStack(m.id, likes)}
+          </div>
+          <span class="text-[11px] font-bold text-slate-400 shrink-0">タップで試合の概要 ›</span>
+        </div>
+      </div>`;
+  },
+
+  // 押された数だけハートが重なっていく表示（ハートには押した人の頭文字）
+  likeStack(matchId, likes) {
+    if (!likes.length) return '<span class="text-xs font-bold text-slate-400 ml-1">いいね 0</span>';
+    const shown = likes.slice(0, 6);
+    const hearts = shown.map((l, i) => `
+      <span class="h" style="z-index:${10 - i}"><svg viewBox="0 0 24 24"><path fill="${HEART_COLORS[i % HEART_COLORS.length]}" d="${HEART_PATH}"/></svg><span>${esc(Array.from(l.name || '?')[0] || '?')}</span></span>`).join('');
+    return `<button data-likers-id="${esc(matchId)}" class="like-stack" aria-label="いいねした部員を見る">${hearts}${likes.length > shown.length ? `<span class="text-[11px] font-black text-rose-400 ml-1">+${likes.length - shown.length}</span>` : ''}<span class="like-count">${likes.length}</span></button>`;
+  },
+
+  showLikers(matchId) {
+    const likes = Likes.of(matchId);
+    $('likers-count').textContent = likes.length;
+    $('likers-list').innerHTML = likes.map((l, i) => `
+      <div class="flex items-center gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+        <span class="relative w-8 h-8 shrink-0"><svg viewBox="0 0 24 24" class="w-8 h-8"><path fill="${HEART_COLORS[i % HEART_COLORS.length]}" d="${HEART_PATH}"/></svg><span class="absolute inset-0 grid place-items-center pb-0.5 text-[11px] font-black text-white">${esc(Array.from(l.name || '?')[0] || '?')}</span></span>
+        <span class="text-sm font-black text-slate-800 truncate flex-1">${esc(l.name || l.email)}</span>
+        <span class="font-display text-xs text-slate-400 shrink-0">${esc((l.createdAt || '').slice(0, 10).replace(/-/g, '/'))}</span>
+      </div>`).join('') || '<p class="text-sm font-bold text-slate-400">まだいいねはありません</p>';
+    $('modal-likers').classList.remove('hidden');
   },
 
   // ---------- 個人（自チーム）分析 ----------
+  playerSeasonMatches() {
+    return Seasons.statsMatches($('sel-player-season').value);
+  },
+
   playerMatches(name) {
-    return State.matches.filter(m => m.p1 === name || m.p2 === name || m.opp_p1 === name || m.opp_p2 === name);
+    return UI.playerSeasonMatches().filter(m => m.p1 === name || m.p2 === name || m.opp_p1 === name || m.opp_p2 === name);
   },
 
   renderPlayerSelect() {
+    Seasons.fillSelect($('sel-player-season'));
     const sel = $('sel-player');
     const current = sel.value;
-    const players = [...new Set(State.matches.flatMap(m =>
+    const players = [...new Set(UI.playerSeasonMatches().flatMap(m =>
       (isInternal(m) ? [m.p1, m.p2, m.opp_p1, m.opp_p2] : [m.p1, m.p2]).filter(Boolean)
     ))].sort();
     sel.innerHTML = Charts.options(players.map(p => ({ value: p, label: p })), { value: '', label: '-- 選択 --' });
@@ -1553,6 +1971,28 @@ const UI = {
       { value: 'ALL', label: '全ての試合' });
     selM.value = pm.some(m => m.id === currentM) ? currentM : 'ALL';
     UI.renderPlayerStats();
+  },
+
+  // ラリー数 × ショット別のミス集計（新形式の「相手のミス」で hitter = ミスした選手）
+  rallyShotMiss(matches, name) {
+    const obj = {};
+    let total = 0;
+    matches.forEach(m => (m.pts || []).forEach(p => {
+      if (p.hitter !== name || p.finish !== 'opp_miss' || !RALLIES[p.rally] || !p.shot) return;
+      const k = `${p.rally}|${p.shot}`;
+      obj[k] = (obj[k] || 0) + 1;
+      total++;
+    }));
+    return { obj, total };
+  },
+
+  rallyShotCard(matches, name) {
+    const { obj, total } = UI.rallyShotMiss(matches, name);
+    return `
+      <div class="card p-5">
+        <h3 class="sec-title mb-3"><span class="sec-ico red">${ico('zap')}</span>ラリー数 × ショット別 ミスランキング</h3>
+        <div class="space-y-3 max-h-72 overflow-y-auto pr-2 custom-scrollbar">${Charts.rallyShotRank(obj, total)}</div>
+      </div>`;
   },
 
   renderPlayerStats() {
@@ -1596,6 +2036,7 @@ const UI = {
         <h3 class="sec-title"><span class="sec-ico">${ico('chart')}</span>個人の戦術傾向</h3>
         ${Charts.tactics(pts, miss)}
       </div>
+      ${UI.rallyShotCard(pm, selP)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="card p-5">
           <h3 class="sec-title mb-3"><span class="sec-ico">${ico('swords')}</span>相手選手 相性ランキング（対外戦）</h3>
@@ -1613,15 +2054,19 @@ const UI = {
   // 選択値は「選手名 + 所属校」の組。同姓同名の別校選手を混同しない
   opponentKey: (name, school) => JSON.stringify([name, school || '']),
   parseOpponentKey: (key) => { try { return JSON.parse(key); } catch (e) { return ['', '']; } },
+  opponentSeasonMatches() {
+    return Seasons.statsMatches($('sel-opponent-season').value).filter(m => !isInternal(m));
+  },
   opponentMatches(name, school) {
-    return State.matches.filter(m => !isInternal(m) && (m.opp || '') === school && (m.opp_p1 === name || m.opp_p2 === name));
+    return UI.opponentSeasonMatches().filter(m => (m.opp || '') === school && (m.opp_p1 === name || m.opp_p2 === name));
   },
 
   renderOpponentSelect() {
+    Seasons.fillSelect($('sel-opponent-season'), true);
     const sel = $('sel-opponent');
     const current = sel.value;
     const map = new Map();
-    State.matches.filter(m => !isInternal(m)).forEach(m => {
+    UI.opponentSeasonMatches().forEach(m => {
       [m.opp_p1, m.opp_p2].filter(Boolean).forEach(name => {
         map.set(UI.opponentKey(name, m.opp), `${name} (${m.opp || ''})`);
       });
@@ -1670,8 +2115,657 @@ const UI = {
       <div class="card p-5 space-y-4">
         <h3 class="sec-title"><span class="sec-ico red">${ico('chart')}</span>相手選手の戦術傾向</h3>
         ${Charts.tactics(pts, miss)}
-      </div>`;
+      </div>
+      ${UI.rallyShotCard(pm, name)}`;
     container.classList.remove('hidden');
+  }
+};
+
+// =====================================================================
+// サーブ権マーク（タップ・スワイプで移動）
+// =====================================================================
+const Serve = {
+  suppressClick: false,
+  BALL: 26,
+  place() {
+    $('srv-ball').style.left = State.isUsSrv ? '0px' : `calc(100% - ${Serve.BALL}px)`;
+  },
+  bind() {
+    const board = $('sc-board'), ball = $('srv-ball'), lane = $('srv-lane');
+    let sx = null, base = 0, moved = false, pid = null;
+    board.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      sx = e.clientX; moved = false; pid = e.pointerId;
+      base = State.isUsSrv ? 0 : lane.clientWidth - Serve.BALL;
+    });
+    board.addEventListener('pointermove', e => {
+      if (sx === null || e.pointerId !== pid) return;
+      const dx = e.clientX - sx;
+      if (!moved) {
+        if (Math.abs(dx) < 10) return;
+        moved = true;
+        ball.classList.add('dragging');
+        try { board.setPointerCapture(pid); } catch (err) { /* ignore */ }
+      }
+      const max = lane.clientWidth - Serve.BALL;
+      ball.style.left = Math.min(max, Math.max(0, base + dx)) + 'px';
+    });
+    const end = () => {
+      if (sx === null) return;
+      sx = null;
+      if (!moved) return;  // 移動していなければ通常のタップ（チーム側のタップで切替）
+      ball.classList.remove('dragging');
+      Serve.suppressClick = true;
+      setTimeout(() => { Serve.suppressClick = false; }, 300);
+      const max = lane.clientWidth - Serve.BALL;
+      const left = parseFloat(ball.style.left) || 0;
+      App.setServe(left < max / 2);
+    };
+    board.addEventListener('pointerup', end);
+    board.addEventListener('pointercancel', end);
+  }
+};
+
+// =====================================================================
+// 画面の向き（Android などは横向きに固定。iPhone は縦向きのとき案内を表示）
+// =====================================================================
+const Orient = {
+  entered: false,
+  async enter() {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;  // パソコンでは何もしない
+    try {
+      if (document.fullscreenEnabled && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        Orient.entered = true;
+      }
+      await screen.orientation.lock('landscape');
+    } catch (e) { /* 非対応の端末は「横向きにしてください」の案内で対応 */ }
+  },
+  exit() {
+    try { screen.orientation?.unlock?.(); } catch (e) { /* ignore */ }
+    if (Orient.entered && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    Orient.entered = false;
+  }
+};
+
+// =====================================================================
+// ポイント入力フロー（右半分）
+//   得点者 → 決まり方 → （ショット等） → 確認 → 確定
+// =====================================================================
+const Flow = {
+  step: 'scorer', stack: [], d: {}, busy: false, dialogOpen: false, alertTimer: null,
+  TITLES: { scorer: '得点者', finish: '決まり方', misser: 'ミスした選手', rally: 'ラリー数', shot: 'ショット', missKind: 'ミスの内容' },
+  KEYS: { scorer: ['team', 'scorer'], finish: ['finish'], misser: ['misser'], rally: ['rally'], shot: ['shot'], missKind: ['kind'] },
+
+  other: (team) => team === 'us' ? 'opp' : 'us',
+  names(team) {
+    const n = App.teamNames(team);
+    return State.type === 'doubles' ? n : [n[0]];
+  },
+  // ボタンの色：相手のミスでミスした選手を選んだ後は、ミスした側の色
+  tone() {
+    const d = Flow.d;
+    return d.finish === 'opp_miss' && d.misser ? Flow.other(d.team) : d.team;
+  },
+  btn: (team, act, val, inner, style = '') =>
+    `<button type="button" class="fbtn ${team}" data-act="${act}" data-val="${esc(val)}" ${style ? `style="${style}"` : ''}>${inner}</button>`,
+
+  html(step) {
+    const d = Flow.d;
+    const grid = (cols, rows, inner) =>
+      `<div class="flow-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))">${inner}</div>`;
+    const nameBtns = (team, act) => Flow.names(team)
+      .map((n, i) => Flow.btn(team, act, `${team}:${i}`, `<span class="text-[17px] leading-tight name-wrap px-1">${esc(n)}</span>`)).join('');
+
+    if (step === 'scorer') {
+      const col = (team) => `
+        <div class="flex flex-col gap-1.5 min-h-0">
+          <p class="flow-sub ${team}">${team === 'us' ? '自チーム' : '相手'}</p>
+          <div class="flow-grid" style="grid-template-rows:repeat(${Flow.names(team).length},minmax(0,1fr))">${nameBtns(team, 'scorer')}</div>
+        </div>`;
+      return `<div class="grid grid-cols-2 gap-2 flex-1 min-h-0">${col('us')}${col('opp')}</div>`;
+    }
+    if (step === 'finish') {
+      // サービスエースはサーブ側のチーム、レシーブエースはレシーブ側のチームだけ選べる（入力ミス防止）
+      const serving = d.team === (State.isUsSrv ? 'us' : 'opp');
+      const blocked = { service_ace: !serving, receive_ace: serving };
+      const items = ['service_ace', 'receive_ace', 'stroke_ace', 'opp_miss'];
+      return grid(2, 2, items.map(v => blocked[v]
+        ? `<button type="button" class="fbtn ${d.team}" disabled><span class="text-[17px]">${FINISHES[v]}</span><small>${v === 'service_ace' ? 'サーブ側のみ' : 'レシーブ側のみ'}</small></button>`
+        : Flow.btn(d.team, 'finish', v, `<span class="text-[17px]">${FINISHES[v]}</span>`)).join(''));
+    }
+    if (step === 'misser') {
+      const ot = Flow.other(d.team);
+      return `<p class="flow-sub ${ot}">${ot === 'us' ? '自チーム' : '相手'}の選手</p>
+        <div class="flow-grid" style="grid-template-rows:repeat(${Flow.names(ot).length},minmax(0,1fr))">${nameBtns(ot, 'misser')}</div>`;
+    }
+    const t = Flow.tone();
+    if (step === 'rally') {
+      return grid(2, 1, Object.entries(RALLIES).map(([v, l]) => Flow.btn(t, 'rally', v, `<span class="text-[19px]">${l}</span>`)).join(''));
+    }
+    if (step === 'shot') {
+      return grid(4, 3, SHOTS.map(s => Flow.btn(t, 'shot', s, `<span class="shot">${s}</span>`)).join(''));
+    }
+    if (step === 'missKind') {
+      return grid(1, 3, MISS_KINDS.map(k => Flow.btn(t, 'missKind', k.id, `<span class="text-[18px]">${k.label}</span>`)).join(''));
+    }
+    return '';
+  },
+
+  head() {
+    const d = Flow.d;
+    $('flow-title').textContent = Flow.TITLES[Flow.step] || '';
+    $('flow-back').classList.toggle('hidden', !Flow.stack.length);
+    const chips = [];
+    if (d.scorer) chips.push(d.scorer);
+    if (d.finish) chips.push(FINISHES[d.finish]);
+    if (d.misser) chips.push(`${d.misser}のミス`);
+    if (d.rally) chips.push(RALLIES[d.rally]);
+    if (d.shot) chips.push(d.shot);
+    $('flow-crumbs').innerHTML = chips.slice(-3).map(c => `<span class="flow-crumb">${esc(c)}</span>`).join('');
+  },
+
+  // 画面の切り替え mode: none | push（プッシュ遷移） | drill（ドリルダウン） | back
+  swap(html, mode) {
+    const stage = $('flow-stage');
+    const panel = document.createElement('div');
+    panel.className = 'flow-panel';
+    panel.innerHTML = html;
+    const old = stage.querySelector('.flow-panel:not(.leaving)');
+    if (mode === 'none' || !old) {
+      stage.innerHTML = '';
+      stage.appendChild(panel);
+      Flow.busy = false;
+      return;
+    }
+    Flow.busy = true;
+    old.classList.add('leaving');
+    if (mode === 'push') { old.classList.add('anim-push-out'); panel.classList.add('anim-push-in'); }
+    else if (mode === 'drill') { old.classList.add('anim-drill-under'); panel.classList.add('anim-drill-in'); }
+    else { old.classList.add('anim-back-out'); panel.classList.add('anim-back-in'); }
+    stage.appendChild(panel);
+    setTimeout(() => {
+      stage.querySelectorAll('.flow-panel.leaving').forEach(p => p.remove());
+      panel.className = 'flow-panel';
+      Flow.busy = false;
+    }, 340);
+  },
+
+  // モーフィング：押したボタンが右半分いっぱいに広がり、次のメニューに変わる
+  morph(btn, html) {
+    const stage = $('flow-stage');
+    const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    const blob = document.createElement('div');
+    blob.className = 'morph-blob';
+    blob.style.background = Flow.tone() === 'us' ? 'var(--us)' : 'var(--opp)';
+    Object.assign(blob.style, { left: (br.left - sr.left) + 'px', top: (br.top - sr.top) + 'px', width: br.width + 'px', height: br.height + 'px' });
+    stage.appendChild(blob);
+    Flow.busy = true;
+    blob.getBoundingClientRect();  // 初期位置を確定させてからアニメーション
+    Object.assign(blob.style, { left: '0px', top: '0px', width: sr.width + 'px', height: sr.height + 'px', borderRadius: '0px' });
+    setTimeout(() => {
+      stage.querySelectorAll('.flow-panel').forEach(p => p.remove());
+      const panel = document.createElement('div');
+      panel.className = 'flow-panel anim-morph-in';
+      panel.innerHTML = html;
+      stage.insertBefore(panel, blob);
+      blob.style.opacity = '0';
+      setTimeout(() => { blob.remove(); panel.className = 'flow-panel'; Flow.busy = false; }, 240);
+    }, 280);
+  },
+
+  go(step, mode, btn) {
+    Flow.stack.push(Flow.step);
+    Flow.step = step;
+    Flow.head();
+    if (mode === 'morph') Flow.morph(btn, Flow.html(step));
+    else Flow.swap(Flow.html(step), mode);
+  },
+
+  back() {
+    if (Flow.busy) return;
+    if (Flow.dialogOpen) { Flow.cancelDialog(); return; }
+    const prev = Flow.stack.pop();
+    if (!prev) return;
+    (Flow.KEYS[prev] || []).forEach(k => { delete Flow.d[k]; });
+    Flow.step = prev;
+    Flow.head();
+    Flow.swap(Flow.html(prev), 'back');
+  },
+
+  reset() {
+    clearTimeout(Flow.alertTimer);
+    Flow.d = {};
+    Flow.stack = [];
+    Flow.step = 'scorer';
+    Flow.busy = false;
+    Flow.closeDialog();
+    $('flow-alert').classList.add('hidden');
+    $('flow').classList.remove('shake');
+    Flow.swap(Flow.html('scorer'), 'none');
+    Flow.head();
+  },
+
+  // サーブ・展開が未選択：エラー表示＋右画面をシェイク
+  warn() {
+    const missing = [];
+    if (State.st === null) missing.push('①サーブ');
+    if (State.fm === null) missing.push('②展開');
+    const el = $('flow');
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    const a = $('flow-alert');
+    a.innerHTML = `${ico('alert', 'w-5 h-5')}<span>先に左側の${missing.join('と')}を選択してください</span>`;
+    a.classList.remove('hidden');
+    $('row-st').classList.toggle('need', State.st === null);
+    $('row-fm').classList.toggle('need', State.fm === null);
+    clearTimeout(Flow.alertTimer);
+    Flow.alertTimer = setTimeout(() => {
+      a.classList.add('hidden');
+      $('row-st').classList.remove('need');
+      $('row-fm').classList.remove('need');
+    }, 2400);
+  },
+
+  // ボタンを押した色を見せてから次へ
+  later(fn) {
+    Flow.busy = true;
+    setTimeout(() => { Flow.busy = false; fn(); }, 150);
+  },
+
+  pick(btn) {
+    if (Flow.busy || Flow.dialogOpen) return;
+    const { act, val } = btn.dataset;
+    const d = Flow.d;
+    if (act === 'scorer' && (State.st === null || State.fm === null)) { Flow.warn(); return; }
+    btn.classList.add('is-picked');
+    switch (act) {
+      case 'scorer': {
+        const [team, idx] = val.split(':');
+        d.team = team;
+        d.scorer = Flow.names(team)[Number(idx)] || '';
+        Flow.later(() => Flow.go('finish', 'push'));
+        break;
+      }
+      case 'finish':
+        d.finish = val;
+        if (val === 'service_ace') Flow.later(Flow.openConfirm);
+        else if (val === 'receive_ace') Flow.go('shot', 'morph', btn);
+        else if (val === 'stroke_ace') Flow.later(() => Flow.go('rally', 'drill'));
+        else Flow.later(() => Flow.go('misser', 'push'));
+        break;
+      case 'misser': {
+        const [team, idx] = val.split(':');
+        d.misser = Flow.names(team)[Number(idx)] || '';
+        Flow.later(() => Flow.go('rally', 'drill'));
+        break;
+      }
+      case 'rally':
+        d.rally = val;
+        Flow.go('shot', 'morph', btn);
+        break;
+      case 'shot':
+        d.shot = val;
+        if (d.finish === 'opp_miss' && !NO_KIND_SHOTS.includes(val)) Flow.go('missKind', 'morph', btn);
+        else Flow.later(Flow.openConfirm);
+        break;
+      case 'missKind':
+        d.kind = val;
+        Flow.later(Flow.openConfirm);
+        break;
+    }
+  },
+
+  // ダブルフォルト（左の①サーブの DF ボタン）
+  openDF() {
+    if (Flow.busy) return;
+    Flow.reset();
+    Flow.d = { df: true };
+    $('btn-df').classList.add('df-on');
+    Flow.openConfirm();
+  },
+
+  openConfirm() {
+    const d = Flow.d;
+    const teamLabel = (t) => t === 'us' ? '自チーム' : '相手';
+    let team, rows;
+    if (d.df) {
+      team = State.isUsSrv ? 'opp' : 'us';
+      rows = [
+        ['得点者', `${Flow.names(team).join(' / ')}（${teamLabel(team)}）`],
+        ['決まり方', 'ダブルフォルト'],
+        ['サーバー', App.currentServer()]
+      ];
+    } else {
+      team = d.team;
+      rows = [
+        ['サーブ', State.st === 1 ? '1st' : '2nd'],
+        ['展開', Utils.fmLabel(State.fm || 'none')],
+        ['得点者', `${d.scorer}（${teamLabel(team)}）`],
+        ['決まり方', FINISHES[d.finish]]
+      ];
+      if (d.finish === 'opp_miss') rows.push(['ミスした相手', d.misser]);
+      if (d.rally) rows.push(['ラリー数', RALLIES[d.rally]]);
+      if (d.shot) rows.push(['ショット', d.shot]);
+      if (d.finish === 'opp_miss') rows.push(['ミスの内容', d.kind ? MISS_KINDS.find(k => k.id === d.kind).label : '―']);
+    }
+    const us = team === 'us';
+    $('flow-dialog').innerHTML = `
+      <div class="flow-card">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black text-slate-400">確認</span>
+          <span class="text-lg font-black ${us ? 'text-blue-700' : 'text-rose-700'}">${teamLabel(team)}に +1</span>
+        </div>
+        <div class="cf-list">${rows.map(([k, v]) => `<div class="cf-row"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <button type="button" data-cf="cancel" class="cf-btn cancel">キャンセル</button>
+          <button type="button" data-cf="ok" class="cf-btn ok text-white ${us ? 'bg-blue-600' : 'bg-rose-600'}">確定</button>
+        </div>
+      </div>`;
+    $('flow-dialog').classList.remove('hidden');
+    Flow.dialogOpen = true;
+  },
+
+  closeDialog() {
+    $('flow-dialog').classList.add('hidden');
+    $('flow-dialog').innerHTML = '';
+    $('btn-df').classList.remove('df-on');
+    Flow.dialogOpen = false;
+  },
+
+  // キャンセル：DF は入力をやめる。通常は最後の画面に戻って選び直せる
+  cancelDialog() {
+    const wasDF = !!Flow.d.df;
+    Flow.closeDialog();
+    if (wasDF) { Flow.reset(); return; }
+    if (Flow.d.finish === 'service_ace') delete Flow.d.finish;
+    else if (Flow.step === 'shot') delete Flow.d.shot;
+    else if (Flow.step === 'missKind') delete Flow.d.kind;
+    $('flow-stage').querySelectorAll('.is-picked').forEach(b => b.classList.remove('is-picked'));
+    Flow.head();
+  },
+
+  buildPoint() {
+    const d = Flow.d;
+    const server = App.currentServer() || '';
+    if (d.df) {
+      // ダブルフォルト：保存形式は従来どおり（type:'point', code:'W', 打球者＝サーバー）
+      return { type: 'point', code: DF_CODE, serveStatus: 2, formation: 'none',
+               winnerSide: State.isUsSrv ? 2 : 1, isOurServe: State.isUsSrv, server, hitter: server, finish: 'df' };
+    }
+    const p = { type: 'point', code: '', serveStatus: State.st, formation: State.fm || 'none',
+                winnerSide: d.team === 'us' ? 1 : 2, isOurServe: State.isUsSrv, server,
+                hitter: d.scorer || '', finish: d.finish };
+    if (d.finish === 'service_ace') p.code = 'SA';
+    else { p.code = d.shot; p.shot = d.shot; }
+    if (d.rally) p.rally = d.rally;
+    if (d.finish === 'opp_miss') {
+      p.type = 'miss';
+      p.code = d.shot + (d.kind || '');
+      p.hitter = d.misser || '';  // 従来どおり hitter はミスした選手
+      p.scorer = d.scorer || '';
+    }
+    return p;
+  },
+
+  commit() {
+    const p = Flow.buildPoint();
+    Flow.closeDialog();
+    App.recordPoint(p);
+    if (!$('step-rec').classList.contains('hidden')) Flow.reset();
+  }
+};
+
+// =====================================================================
+// いいね（1人1回・もう一度押すと取り消し）
+// =====================================================================
+const Likes = {
+  of: (matchId) => State.likes.filter(l => l.matchId === matchId)
+    .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')),
+
+  async toggle(matchId, btn) {
+    const email = App.myEmail();
+    if (!email) return;
+    const id = `${matchId}__${email}`;
+    const mine = State.likes.some(l => l.id === id);
+    try {
+      if (mine) {
+        await deleteDoc(likeDoc(id));
+      } else {
+        Likes.burst(btn);
+        State.lastLiked = matchId;
+        await setDoc(likeDoc(id), { matchId, email, name: State.me?.name || State.user?.displayName || email, createdAt: new Date().toISOString() });
+      }
+    } catch (e) {
+      console.error('[LIKE]', e);
+      alert(e.code === 'permission-denied'
+        ? 'いいねできませんでした（Firestore のルールが未更新の可能性があります。管理者に連絡してください）'
+        : 'いいねに失敗しました（' + (e.code || e.message) + '）');
+    }
+  },
+
+  // ハートから粒がはじける演出
+  burst(el) {
+    const r = el.getBoundingClientRect();
+    const box = document.createElement('div');
+    box.className = 'burst';
+    box.style.left = (r.left + r.width / 2) + 'px';
+    box.style.top = (r.top + r.height / 2) + 'px';
+    const colors = ['#f43f5e', '#fb7185', '#ec4899', '#f59e0b', '#d4f53c', '#a855f7'];
+    box.innerHTML = '<b></b>' + Array.from({ length: 14 }, (_, i) => {
+      const a = (Math.PI * 2 * i) / 14 + Math.random() * 0.35;
+      const dist = 26 + Math.random() * 22;
+      return `<i style="--dx:${(Math.cos(a) * dist).toFixed(1)}px;--dy:${(Math.sin(a) * dist).toFixed(1)}px;background:${colors[i % colors.length]}"></i>`;
+    }).join('');
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 800);
+  }
+};
+
+// =====================================================================
+// 試合の概要（下から出るモーダル。「試合経過」「スタッツ」）
+// =====================================================================
+const MatchView = {
+  open(id) {
+    State.openMatchId = id;
+    State.mmTab = 'stats';  // 既定はスタッツ
+    MatchView.render();
+    const wrap = $('modal-match');
+    wrap.classList.remove('hidden');
+    $('mm-body').scrollTop = 0;
+    wrap.getBoundingClientRect();  // 初期位置（画面下）を確定させてから表示アニメーション
+    wrap.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  },
+
+  close() {
+    const wrap = $('modal-match');
+    if (wrap.classList.contains('hidden')) return;
+    wrap.classList.remove('open');
+    $('mm-sheet').style.transform = '';
+    document.body.style.overflow = '';
+    State.openMatchId = null;
+    setTimeout(() => { if (!State.openMatchId) wrap.classList.add('hidden'); }, 320);
+  },
+
+  render() {
+    const m = State.matches.find(x => x.id === State.openMatchId);
+    if (!m) { MatchView.close(); return; }
+    const win = m.winner === 1;
+    const tab = (id, label) => `<button type="button" data-tab="${id}" class="seg-btn ${State.mmTab === id ? 'btn-active' : 'text-slate-500'}">${label}</button>`;
+    $('mm-head').innerHTML = `
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-slate-400 truncate"><span class="font-display text-sm font-bold text-slate-500 mr-1">${esc(Utils.fmtDate(m))}</span>${esc(m.t || '交流戦')}</p>
+          <p class="text-[15px] font-black text-slate-900 truncate">${esc(Utils.usNames(m))}</p>
+          <p class="text-xs font-bold text-rose-600 truncate">vs ${esc(Utils.oppDisplay(m))}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="font-display text-xs px-2 py-0.5 rounded-md font-extrabold tracking-wider text-white ${win ? 'bg-emerald-500' : 'bg-rose-500'}">${win ? 'WIN' : 'LOSE'}</span>
+          <span class="font-display font-extrabold text-3xl text-slate-900 leading-none">${Number(m.finalScore?.g1) || 0}-${Number(m.finalScore?.g2) || 0}</span>
+        </div>
+      </div>
+      <div class="seg mt-3">${tab('flow', '試合経過')}${tab('stats', 'スタッツ')}</div>`;
+    $('mm-body').innerHTML = State.mmTab === 'stats' ? MatchView.stats(m) : MatchView.progress(m);
+  },
+
+  oppNames: (m) => [m.opp_p1 || '相手1', ...(m.type === 'doubles' ? [m.opp_p2 || '相手2'] : [])],
+
+  stats(m) {
+    const pts = m.pts || [];
+    const fresh = isNewFmt(m);
+    const sec = (title, icon, body, red) => `
+      <div class="card p-4"><h3 class="sec-title mb-3"><span class="sec-ico ${red ? 'red' : ''}">${ico(icon)}</span>${title}</h3>${body}</div>`;
+    const out = [];
+    const w1 = pts.filter(p => p.winnerSide === 1).length, w2 = pts.filter(p => p.winnerSide === 2).length;
+    const tot = w1 + w2;
+    out.push(sec('獲得ポイント', 'chart', `
+      <div class="flex justify-between items-end mb-1.5">
+        <div><span class="text-xs font-black text-blue-700">自チーム</span> <span class="font-display text-3xl font-extrabold text-blue-600">${w1}</span></div>
+        <div class="text-right"><span class="font-display text-3xl font-extrabold text-rose-600">${w2}</span> <span class="text-xs font-black text-rose-700">相手</span></div>
+      </div>
+      <div class="flex h-3 rounded-full overflow-hidden bg-slate-100">
+        <div class="bg-blue-500" style="width:${tot ? w1 / tot * 100 : 50}%"></div><div class="bg-rose-500" style="width:${tot ? w2 / tot * 100 : 50}%"></div>
+      </div>`));
+
+    if (!fresh) {
+      out.push('<p class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">この試合は旧形式で記録されているため、「決まり方」「ラリー数」の記録はありません。</p>');
+    } else {
+      const fc = (side) => {
+        const c = {};
+        pts.forEach(p => { if (p.winnerSide === side && p.finish) c[p.finish] = (c[p.finish] || 0) + 1; });
+        return c;
+      };
+      const c1 = fc(1), c2 = fc(2);
+      const label = { ...FINISHES, df: '相手のダブルフォルト' };
+      out.push(sec('得点の決まり方', 'target', `
+        <table class="mm-table"><thead><tr><th>決まり方</th><th class="text-blue-600">自チーム</th><th class="text-rose-600">相手</th></tr></thead>
+        <tbody>${Object.keys(FINISHES).map(k => `<tr><td>${label[k]}</td><td class="num text-blue-700">${c1[k] || 0}</td><td class="num text-rose-700">${c2[k] || 0}</td></tr>`).join('')}</tbody></table>`));
+
+      const rc = (side) => {
+        const c = { ace: 0, le2: 0, ge3: 0 };
+        pts.forEach(p => { if (p.winnerSide === side) { const r = rallyClass(p); if (r) c[r]++; } });
+        return c;
+      };
+      out.push(sec('得点のラリー数 割合', 'repeat', `
+        <p class="text-xs font-black text-blue-700 mb-1.5">自チーム</p>${Charts.rallyBar(rc(1))}
+        <p class="text-xs font-black text-rose-700 mt-4 mb-1.5">相手</p>${Charts.rallyBar(rc(2))}`));
+    }
+
+    // サーブ（選手別）
+    const pct = (a, b) => b ? (a / b * 100).toFixed(0) + '%' : '-';
+    const players = [...[m.p1, m.p2].filter(Boolean).map(n => [n, 1]), ...MatchView.oppNames(m).map(n => [n, 2])];
+    const srvRows = players.map(([n, side]) => {
+      const s = Logic.serveStats([m], n);
+      if (!s.tot) return '';
+      return `<tr><td class="${side === 1 ? 'text-blue-700' : 'text-rose-700'}">${esc(n)}</td><td class="num">${s.tot}</td><td class="num">${pct(s.in1, s.tot)}</td><td class="num">${s.df}</td><td class="num">${pct(s.won1, s.in1)}</td><td class="num">${pct(s.won2, s.att2 - s.df)}</td></tr>`;
+    }).join('');
+    out.push(sec('サーブ', 'ball', srvRows
+      ? `<div class="overflow-x-auto"><table class="mm-table"><thead><tr><th>選手</th><th>本数</th><th>1st入</th><th>DF</th><th>1st得点率</th><th>2nd得点率</th></tr></thead><tbody>${srvRows}</tbody></table></div>`
+      : '<p class="text-sm text-slate-400 font-bold">サーバーの記録がありません</p>'));
+
+    // 選手別 得点・ミス
+    const plRows = players.map(([n, side]) => {
+      const own = pts.filter(p => p.hitter === n && p.winnerSide === side && !isMissPoint(p)).length;
+      const miss = pts.filter(p => p.hitter === n && p.winnerSide !== side && isMissPoint(p)).length;
+      const df = pts.filter(p => p.hitter === n && p.code === DF_CODE).length;
+      return `<tr><td class="${side === 1 ? 'text-blue-700' : 'text-rose-700'}">${esc(n)}</td><td class="num">${own}</td><td class="num">${miss}</td><td class="num">${df}</td></tr>`;
+    }).join('');
+    out.push(sec('選手別 得点・ミス', 'users', `
+      <table class="mm-table"><thead><tr><th>選手</th><th>自力得点</th><th>ミス</th><th>うちDF</th></tr></thead><tbody>${plRows}</tbody></table>`));
+
+    // ミスの内訳（新形式：ラリー数 × ショット）
+    if (fresh) {
+      const blocks = players.map(([n, side]) => {
+        const { obj, total } = UI.rallyShotMiss([m], n);
+        if (!total) return '';
+        return `<div><p class="text-xs font-black ${side === 1 ? 'text-blue-700' : 'text-rose-700'} mb-2">${esc(n)}</p><div class="space-y-2">${Charts.rallyShotRank(obj, total)}</div></div>`;
+      }).join('');
+      out.push(sec('ミスの内訳（ラリー数 × ショット）', 'zap', blocks ? `<div class="space-y-4">${blocks}</div>` : '<p class="text-sm text-slate-400 font-bold">ミスの記録はありません</p>', true));
+    }
+    return `<div class="space-y-3">${out.join('')}</div>`;
+  },
+
+  progress(m) {
+    const rows = Logic.replayFull(m);
+    if (!rows.length) return '<p class="py-10 text-center text-slate-400 font-black">ポイントの記録がありません</p>';
+    const games = [];
+    rows.forEach((r, i) => {
+      const g = r.before.g1 + r.before.g2;
+      (games[g] || (games[g] = { no: g + 1, final: r.before.isFinal, pts: [] })).pts.push({ ...r, no: i + 1 });
+    });
+    return `<div class="space-y-3">${games.filter(Boolean).map(g => {
+      const last = g.pts[g.pts.length - 1];
+      const gw = last.after.g1 > last.before.g1 ? 1 : last.after.g2 > last.before.g2 ? 2 : 0;
+      const result = gw
+        ? `<span class="${gw === 1 ? 'text-blue-600' : 'text-rose-600'}">${gw === 1 ? '自チーム' : '相手'}が取得</span><span class="font-display text-base text-slate-800 ml-1.5">${last.after.g1}-${last.after.g2}</span>`
+        : '<span class="text-slate-400">途中</span>';
+      return `
+        <div class="card overflow-hidden">
+          <div class="flex items-center justify-between gap-2 px-4 py-2 ${g.final ? 'bg-[#0b1b34] text-[#d4f53c]' : 'bg-slate-50 text-slate-700'} border-b border-slate-100">
+            <span class="font-display text-base font-extrabold tracking-wider">GAME ${g.no}${g.final ? '・FINAL' : ''}</span>
+            <span class="text-xs font-black">${result}</span>
+          </div>
+          <div class="px-4">${g.pts.map(r => {
+            const p = r.p;
+            const a = r.before.p1 + (p.winnerSide === 1 ? 1 : 0), b = r.before.p2 + (p.winnerSide === 2 ? 1 : 0);
+            const d = Desc.of(p);
+            const us = p.winnerSide === 1;
+            return `
+              <div class="flex items-start gap-2.5 py-2 border-b border-slate-100 last:border-0">
+                <span class="font-display text-[17px] font-extrabold w-12 shrink-0 text-center leading-tight ${us ? 'text-blue-600' : 'text-rose-600'}">${a}-${b}</span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[13px] font-black text-slate-800 leading-snug">${esc(d.who)} <span class="${us ? 'text-blue-700' : 'text-rose-700'}">${esc(d.what)}</span>${d.detail ? ` <span class="text-slate-500 font-bold">${esc(d.detail)}</span>` : ''}</p>
+                  <p class="text-[11px] font-bold text-slate-400 mt-0.5">サーブ ${Desc.serve(p)}・${esc(Utils.fmLabel(p.formation || 'none'))}${p.server ? '・サーバー ' + esc(p.server) : ''}</p>
+                </div>
+              </div>`;
+          }).join('')}</div>
+        </div>`;
+    }).join('')}</div>`;
+  },
+
+  // 下にスワイプで閉じる（ヘッダー部分、または一番上までスクロールした本文から）
+  bindDrag() {
+    const sheet = $('mm-sheet'), body = $('mm-body');
+    let startY = null, dy = 0, active = false, startT = 0;
+    const begin = (y, fromBody) => {
+      if (fromBody && body.scrollTop > 0) return;
+      startY = y; dy = 0; active = false; startT = Date.now();
+    };
+    const move = (y, e) => {
+      if (startY === null) return;
+      dy = y - startY;
+      if (!active) {
+        if (dy > 6) { active = true; sheet.classList.add('dragging'); }
+        else if (dy < -6) { startY = null; return; }
+        else return;
+      }
+      if (e.cancelable) e.preventDefault();
+      sheet.style.transform = `translateY(${Math.max(0, dy)}px)`;
+    };
+    const end = () => {
+      if (startY === null) return;
+      startY = null;
+      sheet.classList.remove('dragging');
+      if (!active) return;
+      const fast = dy / Math.max(1, Date.now() - startT) > 0.6;
+      if (dy > 120 || (fast && dy > 40)) MatchView.close();
+      else sheet.style.transform = '';
+    };
+    sheet.addEventListener('touchstart', e => begin(e.touches[0].clientY, !e.target.closest('#mm-grab')), { passive: true });
+    sheet.addEventListener('touchmove', e => move(e.touches[0].clientY, e), { passive: false });
+    sheet.addEventListener('touchend', end);
+    sheet.addEventListener('touchcancel', end);
+    // パソコン：ヘッダー部分をマウスで下にドラッグ
+    $('mm-grab').addEventListener('mousedown', e => {
+      if (e.target.closest('button')) return;
+      begin(e.clientY, false);
+      const mm = ev => move(ev.clientY, ev);
+      const mu = () => { end(); window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', mu); };
+      window.addEventListener('mousemove', mm);
+      window.addEventListener('mouseup', mu);
+    });
   }
 };
 
@@ -1681,7 +2775,6 @@ const UI = {
 const App = {
   init() {
     UI.initDropdowns();
-    UI.initPointsButtons();
     $('in-date').value = todayLocal();
     Events.bind();
     App.restoreDraft();
@@ -1763,8 +2856,13 @@ const App = {
   stopData() {
     if (State.unsubMatches) { State.unsubMatches(); State.unsubMatches = null; }
     if (State.unsubMembers) { State.unsubMembers(); State.unsubMembers = null; }
+    if (State.unsubSeasons) { State.unsubSeasons(); State.unsubSeasons = null; }
+    if (State.unsubLikes) { State.unsubLikes(); State.unsubLikes = null; }
+    MatchView.close();
     State.matches = [];
     State.members = [];
+    State.seasons = [];
+    State.likes = [];
     State.role = null;
     $('nav-members').classList.add('hidden');
     $('user-display').textContent = '';
@@ -1832,6 +2930,8 @@ const App = {
     App.showAuth('ok');
     App.subscribeMatches();
     App.subscribeMembers();
+    App.subscribeSeasons();
+    App.subscribeLikes();
     UI.renderCurrentView();
   },
 
@@ -1952,6 +3052,7 @@ const App = {
           (b.date || b.createdAt || '').localeCompare(a.date || a.createdAt || '') ||
           (b.createdAt || '').localeCompare(a.createdAt || ''));
       UI.renderCurrentView();
+      if (State.openMatchId) MatchView.render();
     }, err => {
       console.error('[DB] 読み込みエラー', err);
       showError(err.code === 'permission-denied'
@@ -1959,6 +3060,70 @@ const App = {
         : '【読み込みエラー】' + (err.code || err.message));
       State.unsubMatches = null;
     });
+  },
+
+  // シーズン設定（未設定・読み込めない場合は、新形式／旧形式で自動的に分けて表示）
+  subscribeSeasons() {
+    if (State.unsubSeasons) return;
+    State.unsubSeasons = onSnapshot(seasonsDoc(), snap => {
+      const d = snap.exists() ? snap.data() : null;
+      State.seasons = Array.isArray(d?.list) ? d.list.filter(s => s && s.id && s.start) : [];
+      UI.renderCurrentView();
+    }, err => {
+      console.warn('[SEASON] 読み込みエラー（Firestore のルールが未更新の可能性）', err.code);
+      State.unsubSeasons = null;
+    });
+  },
+
+  subscribeLikes() {
+    if (State.unsubLikes) return;
+    State.unsubLikes = onSnapshot(likesCol(), snap => {
+      State.likes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (State.view === 'history') UI.renderHistory();
+    }, err => {
+      console.warn('[LIKE] 読み込みエラー（Firestore のルールが未更新の可能性）', err.code);
+      State.unsubLikes = null;
+    });
+  },
+
+  // ---------- シーズン管理（管理者） ----------
+  async saveSeasons(list) {
+    try {
+      await setDoc(seasonsDoc(), { list, updatedBy: App.myEmail(), updatedAt: new Date().toISOString() });
+      return true;
+    } catch (err) {
+      console.error('[SEASON] 保存エラー', err);
+      alert(err.code === 'permission-denied'
+        ? '保存できませんでした（Firestore のルールが未更新、または管理者権限がありません）'
+        : '保存に失敗しました（' + (err.code || err.message) + '）');
+      return false;
+    }
+  },
+
+  async addSeason() {
+    const name = $('season-name').value.trim();
+    const start = $('season-start').value;
+    const legacy = $('season-legacy').checked;
+    if (!name) { alert('シーズン名を入力してください'); return; }
+    if (!start) { alert('開始日を入力してください'); return; }
+    const list = Seasons.configured();
+    if (list.some(s => s.start === start)) { alert('同じ開始日のシーズンが既にあります'); return; }
+    if (!confirm(`「${name}」（${start.replace(/-/g, '/')} 〜）を追加しますか？${legacy ? '\n※旧形式データのシーズンとして集計します' : ''}`)) return;
+    const ok = await App.saveSeasons([...list, { id: 's' + Date.now(), name, start, legacy }]);
+    if (ok) { $('season-name').value = ''; $('season-legacy').checked = false; }
+  },
+
+  async deleteSeason(id) {
+    const s = Seasons.configured().find(x => x.id === id);
+    if (!s || !confirm(`シーズン「${s.name}」を削除しますか？\n（試合データは削除されません。所属するシーズンが変わるだけです）`)) return;
+    await App.saveSeasons(Seasons.configured().filter(x => x.id !== id));
+  },
+
+  // サーブ権の切替（タップ・スワイプ共通）
+  setServe(isUs) {
+    State.isUsSrv = isUs;
+    UI.updateScoreBoard();
+    Draft.save('rec');
   },
 
   restoreDraft() {
@@ -2014,6 +3179,7 @@ const App = {
     const internal = App.readMeta();
     const err = App.validateMeta(internal);
     if (err) { alert(err); return; }
+    Orient.enter();  // 対応端末は横向きに固定（ボタン操作の中で呼ぶ必要がある）
     Object.assign(State, { sc: { p1: 0, p2: 0, g1: 0, g2: 0 }, pts: [], his: [], st: null, fm: null, isUsSrv: true, ...initialServeState() });
     UI.showStep('rec');
     UI.updateScoreBoard();
@@ -2041,18 +3207,6 @@ const App = {
     if (State.sc.p1 + State.sc.p2 === 0) State.firstSrv = { ...State.firstSrv, [team]: State.srvIdx[team] };
     UI.updateScoreBoard();
     Draft.save('rec');
-  },
-
-  // 打った選手を確定して記録（ダブルスはモーダルで選択）
-  commitWithHitter(p, team, title) {
-    const names = App.teamNames(team);
-    if (State.type !== 'doubles') { App.recordPoint({ ...p, hitter: names[0] }); return; }
-    State.pendingPoint = p;
-    State.pendingCandidates = names;
-    $('modal-player-select-title').textContent = title;
-    $('btn-sel-p1').textContent = names[0];
-    $('btn-sel-p2').textContent = names[1];
-    $('modal-player-select').classList.remove('hidden');
   },
 
   recordPoint(p) {
@@ -2102,13 +3256,14 @@ const App = {
       opp_p2: State.opp_p2, opp_p2_grade: State.opp_p2_grade,
       pts: State.pts,
       finalScore: State.sc,
-      winner: State.sc.g1 > State.sc.g2 ? 1 : 2
+      winner: State.sc.g1 > State.sc.g2 ? 1 : 2,
+      fmt: MATCH_FMT  // 新形式（Ver4）の目印
     };
     try {
       await addDoc(matchesCol(), m);
       alert('保存しました。');
       UI.resetToMeta();
-      UI.switchNav('team');
+      UI.switchNav('history');
     } catch (e) {
       console.error('[DB] 保存エラー', e);
       alert((e.code === 'permission-denied'
@@ -2175,8 +3330,8 @@ const Csv = {
   },
 
   fileName(kind) {
-    const period = $('sel-team-period').value;
-    const label = period === 'ALL' ? '通算' : `${period}年度`;
+    const s = Seasons.get($('sel-team-period').value);
+    const label = (s ? s.name : 'シーズン').replace(/[\\/:*?"<>|\s]/g, '_');
     return `ST-ANALYTICS_${kind}_${label}_${todayLocal()}.csv`;
   },
 
@@ -2224,7 +3379,7 @@ const Csv = {
     const header = ['試合ID', '試合日', '大会名・試合種別', '種目', '自チーム選手', '相手チーム', '相手選手',
       'ポイント番号', 'ゲーム番号', 'ファイナルゲーム', '自チームゲーム数(前)', '相手ゲーム数(前)',
       '自チームポイント(前)', '相手ポイント(前)', 'サーブ側', 'サーバー', 'サーブ', '展開',
-      '区分', 'コード', '打球者', '打球者の所属', 'ポイント獲得'];
+      '区分', 'コード', '打球者', '打球者の所属', 'ポイント獲得', '決まり方', 'ラリー数', '得点者'];
     const rows = [];
     matches.forEach(m => {
       const before = Logic.replay(m);
@@ -2240,7 +3395,10 @@ const Csv = {
           isDF ? 'DF' : p.serveStatus === 1 ? '1st' : p.serveStatus === 2 ? '2nd' : '',
           Utils.fmLabel(p.formation || 'none'),
           isDF ? 'ダブルフォルト' : p.type === 'miss' ? 'ミス' : '得点',
-          p.code || '', p.hitter || '', side(Csv.hitterSide(p)), side(p.winnerSide)
+          p.code || '', p.hitter || '', side(Csv.hitterSide(p)), side(p.winnerSide),
+          // Ver4 で追加（旧形式のデータは空欄）。得点者：相手のミスは入力した得点者、エースは打球者
+          FINISHES[p.finish] || '', RALLIES[p.rally] || '',
+          p.finish === 'opp_miss' ? (p.scorer || '') : ACE_FINISHES.includes(p.finish) ? (p.hitter || '') : ''
         ]);
       });
     });
@@ -2267,9 +3425,10 @@ const Events = {
     on('in-t', 'change', UI.toggleInnerMatchUI);
     on('btn-start', 'click', App.startMatch);
 
-    // サーブ権の手動切替
-    on('area-us-srv', 'click', () => { State.isUsSrv = true; UI.updateScoreBoard(); Draft.save('rec'); });
-    on('area-opp-srv', 'click', () => { State.isUsSrv = false; UI.updateScoreBoard(); Draft.save('rec'); });
+    // サーブ権の手動切替（チーム側のタップ、またはボールのスワイプ）
+    on('area-us-srv', 'click', () => { if (!Serve.suppressClick) App.setServe(true); });
+    on('area-opp-srv', 'click', () => { if (!Serve.suppressClick) App.setServe(false); });
+    Serve.bind();
 
     // サーブ・展開
     document.querySelectorAll('.btn-st').forEach(b =>
@@ -2281,42 +3440,21 @@ const Events = {
         UI.updateScoreBoard();
       }));
 
-    // ダブルフォルト（保存形式は従来通り type:'point', code:'W'）
-    // 打球者 = サーバー本人なので選手選択は不要
-    on('btn-df', 'click', () => {
-      const server = App.currentServer();
-      if (!confirm(`${server} のダブルフォルトを記録しますか？`)) return;
-      App.recordPoint({ type: 'point', code: DF_CODE, serveStatus: 2, formation: 'none',
-                        winnerSide: State.isUsSrv ? 2 : 1, isOurServe: State.isUsSrv,
-                        server, hitter: server });
-    });
+    // ダブルフォルト：右半分に確認画面を表示（保存形式は従来通り type:'point', code:'W'、打球者＝サーバー）
+    on('btn-df', 'click', Flow.openDF);
     on('btn-swap-server', 'click', App.swapServer);
 
-    // 得点・ミスボタン
-    document.querySelectorAll('.pt-btn').forEach(b => {
-      b.addEventListener('click', e => {
-        const { side: sideStr, type, code } = e.currentTarget.dataset;
-        const side = Number(sideStr);
-        const p = { type, code, serveStatus: State.st, formation: State.fm || 'none', winnerSide: side,
-                    isOurServe: State.isUsSrv, server: App.currentServer() };
-        // 得点 → 得点した側の選手 / ミス → 失点した側の選手
-        const team = (type === 'point') === (side === 1) ? 'us' : 'opp';
-        App.commitWithHitter(p, team, type === 'point' ? '誰の得点？' : '誰のミス？');
-      });
+    // ポイント入力フロー（右半分）
+    on('flow-stage', 'click', e => {
+      const b = e.target.closest('[data-act]');
+      if (b) Flow.pick(b);
     });
-
-    // 選手選択モーダル（表示テキストではなく候補の番号で確定する）
-    const pick = (idx) => {
-      $('modal-player-select').classList.add('hidden');
-      const p = State.pendingPoint;
-      State.pendingPoint = null;
-      if (p) App.recordPoint({ ...p, hitter: State.pendingCandidates[idx] || '' });
-    };
-    on('btn-sel-p1', 'click', () => pick(0));
-    on('btn-sel-p2', 'click', () => pick(1));
-    on('btn-sel-cancel', 'click', () => {
-      $('modal-player-select').classList.add('hidden');
-      State.pendingPoint = null;
+    on('flow-back', 'click', Flow.back);
+    on('flow-dialog', 'click', e => {
+      const b = e.target.closest('[data-cf]');
+      if (!b) return;
+      if (b.dataset.cf === 'ok') Flow.commit();
+      else Flow.cancelDialog();
     });
 
     // 訂正・中止
@@ -2347,17 +3485,22 @@ const Events = {
 
     // 部員管理（管理者）
     on('view-members', 'click', e => {
-      const t = e.target.closest('[data-approve],[data-reject],[data-edit]');
+      const t = e.target.closest('[data-approve],[data-reject],[data-edit],[data-season-del]');
       if (!t) return;
       if (t.dataset.approve) App.approveMember(t.dataset.approve);
       else if (t.dataset.reject) App.rejectMember(t.dataset.reject);
       else if (t.dataset.edit) UI.openMemberEdit(t.dataset.edit);
+      else if (t.dataset.seasonDel) App.deleteSeason(t.dataset.seasonDel);
     });
+    on('btn-season-add', 'click', App.addSeason);
     on('btn-edit-save', 'click', App.saveMemberEdit);
     on('btn-edit-cancel', 'click', () => $('modal-member-edit').classList.add('hidden'));
     on('btn-edit-delete', 'click', App.deleteMember);
 
     // 分析画面
+    on('sel-player-season', 'change', UI.renderPlayerSelect);
+    on('sel-opponent-season', 'change', UI.renderOpponentSelect);
+    on('sel-history-season', 'change', UI.renderHistory);
     on('sel-player', 'change', UI.updatePlayerMatchSelect);
     on('sel-player-match', 'change', UI.renderPlayerStats);
     on('sel-opponent', 'change', UI.updateOpponentMatchSelect);
@@ -2368,11 +3511,30 @@ const Events = {
     on('btn-csv-matches', 'click', Csv.exportMatches);
     on('btn-csv-points', 'click', Csv.exportPoints);
 
-    // 削除（試合履歴はイベント委譲で1か所にまとめる）
-    on('team-list', 'click', e => {
-      const btn = e.target.closest('[data-delete-id]');
-      if (btn) App.deleteMatch(btn.dataset.deleteId);
+    // 試合履歴（いいね・いいねした人・削除・概要表示をイベント委譲で1か所にまとめる）
+    on('history-list', 'click', e => {
+      const like = e.target.closest('[data-like-id]');
+      if (like) { Likes.toggle(like.dataset.likeId, like); return; }
+      const likers = e.target.closest('[data-likers-id]');
+      if (likers) { UI.showLikers(likers.dataset.likersId); return; }
+      const del = e.target.closest('[data-delete-id]');
+      if (del) { App.deleteMatch(del.dataset.deleteId); return; }
+      const card = e.target.closest('[data-open-id]');
+      if (card) MatchView.open(card.dataset.openId);
     });
+    on('btn-likers-close', 'click', () => $('modal-likers').classList.add('hidden'));
+    on('modal-likers', 'click', e => { if (e.target.id === 'modal-likers') $('modal-likers').classList.add('hidden'); });
+
+    // 試合の概要（下から出るモーダル）
+    on('mm-backdrop', 'click', MatchView.close);
+    on('mm-head', 'click', e => {
+      const t = e.target.closest('[data-tab]');
+      if (!t || State.mmTab === t.dataset.tab) return;
+      State.mmTab = t.dataset.tab;
+      MatchView.render();
+      $('mm-body').scrollTop = 0;
+    });
+    MatchView.bindDrag();
     on('btn-delete-player-match', 'click', () => App.deleteMatch($('sel-player-match').value));
     on('btn-delete-opponent-match', 'click', () => App.deleteMatch($('sel-opponent-match').value));
   }
